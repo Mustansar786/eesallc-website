@@ -1,22 +1,25 @@
+"use client";
+
 import Link from "next/link";
 import { EesaLogo } from "@/components/brand/EesaLogo";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { footerNav } from "@/data/navigation";
+import { getExtra } from "@/i18n/extra";
 import { mailtoHref, siteConfig } from "@/config/site";
 
-const steps = [
-  { n: "01", label: "Tell us the outcome" },
-  { n: "02", label: "Map the architecture" },
-  { n: "03", label: "Build with engineers and AI" },
-  { n: "04", label: "Hand over a system you can own" },
-];
-
 export function Footer() {
+  const { locale, messages } = usePreferences();
+  const extra = getExtra(locale);
   const infoHref = mailtoHref(siteConfig.email);
   const supportHref = mailtoHref(siteConfig.supportEmail);
+  const steps = messages.footer.steps.map((label, index) => ({
+    n: `0${index + 1}`,
+    label,
+  }));
 
   return (
-    <footer className="relative overflow-hidden bg-[#111113] text-white">
-      <div className="pointer-events-none absolute -right-10 top-10 hidden lg:block">
+    <footer className="site-footer relative overflow-hidden">
+      <div className="pointer-events-none absolute -end-10 top-10 hidden lg:block">
         <svg viewBox="0 0 420 280" className="h-[22rem] w-[32rem]" aria-hidden="true">
           <defs>
             <radialGradient id="eesa-footer-glow" cx="62%" cy="48%" r="42%">
@@ -33,12 +36,11 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:pb-24 lg:pt-24">
         <div className="max-w-5xl">
           <h2 className="font-heading text-[clamp(32px,5vw,56px)] font-medium tracking-[-0.04em] text-white">
-            Start building with EESA
+            {messages.footer.title}
             <span className="text-signal">.</span>
           </h2>
           <p className="mt-4 max-w-xl text-[18px] leading-[1.6] text-white/65">
-            Share the outcome, constraints, and current tools. We will help you map a practical
-            architecture for software, AI, cloud, or enterprise operations.
+            {messages.footer.copy}
           </p>
           <ol className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-white/75 lg:flex-nowrap">
             {steps.map((step, index) => (
@@ -54,7 +56,7 @@ export function Footer() {
               href="/contact/"
               className="btn-white inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold"
             >
-              Let&apos;s Talk <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
+              {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
             </Link>
             <a
               href={siteConfig.whatsappUrl}
@@ -62,10 +64,10 @@ export function Footer() {
               rel="noopener noreferrer"
               className="text-[15px] font-medium text-[#ffffffb8] hover:text-white"
             >
-              WhatsApp us
+              {messages.footer.whatsapp}
             </a>
             {infoHref ? (
-              <a href={infoHref} className="text-[15px] font-medium text-[#ffffffb8] hover:text-white">
+              <a href={infoHref} dir="ltr" className="text-[15px] font-medium text-[#ffffffb8] hover:text-white">
                 {siteConfig.email}
               </a>
             ) : null}
@@ -76,42 +78,53 @@ export function Footer() {
           <div>
             <EesaLogo variant="dark" />
             <p className="mt-4 text-sm leading-6 text-white/60">
-              Software, AI, cloud, and enterprise systems for organisations in the UAE, GCC, and
-              international markets.
+              {messages.footer.blurb}
             </p>
             {infoHref ? (
-              <a href={infoHref} className="mt-4 block text-sm text-white hover:underline">
+              <a href={infoHref} dir="ltr" className="mt-4 block text-sm text-white hover:underline">
                 {siteConfig.email}
               </a>
             ) : null}
             {supportHref ? (
-              <a href={supportHref} className="mt-1 block text-sm text-white/75 hover:text-white">
+              <a href={supportHref} dir="ltr" className="mt-1 block text-sm text-white/75 hover:text-white">
                 {siteConfig.supportEmail}
               </a>
             ) : null}
-            <a href={siteConfig.phoneTel} className="mt-1 block text-sm font-semibold text-white">
+            <a href={siteConfig.phoneTel} dir="ltr" className="mt-1 block text-sm font-semibold text-white">
               {siteConfig.phoneDisplay}
             </a>
           </div>
-          <FooterColumn title="Services" links={footerNav.services} />
-          <FooterColumn title="Company" links={footerNav.company} />
+          <FooterColumn
+            title={messages.footer.services}
+            links={footerNav.services.map((link) => ({
+              href: link.href,
+              label: extra.footerServices[link.href] ?? link.label,
+            }))}
+          />
+          <FooterColumn
+            title={messages.footer.company}
+            links={footerNav.company.map((link) => ({
+              href: link.href,
+              label: extra.footerCompany[link.href] ?? link.label,
+            }))}
+          />
           <div>
-            <p className="text-sm font-semibold">Contact</p>
+            <p className="text-sm font-semibold">{messages.footer.contact}</p>
             <div className="mt-3 space-y-2 text-sm text-white/70">
               <Link href="/contact/" className="block hover:text-white">
-                Project enquiry
+                {messages.footer.enquiry}
               </Link>
               {infoHref ? (
-                <a href={infoHref} className="block hover:text-white">
+                <a href={infoHref} dir="ltr" className="block hover:text-white">
                   {siteConfig.email}
                 </a>
               ) : null}
               {supportHref ? (
-                <a href={supportHref} className="block hover:text-white">
+                <a href={supportHref} dir="ltr" className="block hover:text-white">
                   {siteConfig.supportEmail}
                 </a>
               ) : null}
-              <a href={siteConfig.phoneTel} className="block hover:text-white">
+              <a href={siteConfig.phoneTel} dir="ltr" className="block hover:text-white">
                 {siteConfig.phoneDisplay}
               </a>
               <a
@@ -127,8 +140,10 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[#ffffff1f] pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.copyrightYear} {siteConfig.legalName}. All rights reserved.</p>
-          <p>Engineered for UAE, GCC, and international teams.</p>
+          <p>
+            © {siteConfig.copyrightYear} {siteConfig.legalName}. {messages.footer.rights}
+          </p>
+          <p>{messages.footer.engineered}</p>
         </div>
       </div>
     </footer>

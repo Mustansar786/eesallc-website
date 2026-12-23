@@ -71,7 +71,7 @@ export function ServiceDemo({ id }: { id: string }) {
   return (
     <div className="relative min-h-[340px] pb-8">
       <div className="relative rounded-[18px] bg-white p-5 pt-7 text-[#0b0b0c] shadow-[0_24px_60px_rgba(0,0,0,.35)]">
-        <span className="absolute -top-3 left-4 rounded-full bg-obsidian px-3 py-1 text-[11px] font-medium text-white shadow-lg">
+        <span className="absolute -top-3 start-4 rounded-full bg-obsidian px-3 py-1 text-[11px] font-medium text-white shadow-lg">
           Senior architect · Reviews every step
         </span>
         <div className="flex items-start gap-3">
@@ -107,7 +107,7 @@ export function ServiceDemo({ id }: { id: string }) {
         </div>
       </div>
 
-      <div className="relative z-10 -mt-5 ml-8 rounded-[16px] border border-[#e6e6ea] bg-white p-4 pb-8 text-[#0b0b0c] shadow-[0_20px_50px_rgba(0,0,0,.3)] sm:ml-14">
+      <div className="relative z-10 -mt-5 ms-8 rounded-[16px] border border-[#e6e6ea] bg-white p-4 pb-8 text-[#0b0b0c] shadow-[0_20px_50px_rgba(0,0,0,.3)] sm:ms-14">
         <p className="text-[13px] font-semibold">Next steps</p>
         <div className="mt-2 space-y-2">
           {demo.next.map((item) => (
@@ -116,7 +116,7 @@ export function ServiceDemo({ id }: { id: string }) {
             </div>
           ))}
         </div>
-        <span className="absolute -bottom-3 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink shadow-md">
+        <span className="absolute -bottom-3 end-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink shadow-md">
           {demo.action}
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
         </span>

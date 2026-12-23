@@ -5,8 +5,11 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Phone, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { services } from "@/data/services";
 import { solutions } from "@/data/solutions";
+import { localizeService, localizeSolution } from "@/i18n/content";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +23,11 @@ function subscribe() {
 }
 
 function MobileNavPanel({ onClose }: { onClose: () => void }) {
+  const { locale, messages, theme, setTheme } = usePreferences();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const localizedServices = services.map((service) => localizeService(service, locale));
+  const localizedSolutions = solutions.map((solution) => localizeSolution(solution, locale));
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -41,12 +47,12 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
       <button
         type="button"
         className="absolute inset-0 bg-[rgba(11,11,12,0.18)]"
-        aria-label="Close menu"
+        aria-label={messages.mobile.close}
         onClick={onClose}
       />
       <motion.aside
         id="mobile-navigation"
-        className="absolute inset-x-[clamp(20px,4.5vw,96px)] top-[82px] flex max-h-[calc(100dvh-96px)] flex-col overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]"
+        className="mobile-drawer absolute inset-x-[clamp(20px,4.5vw,96px)] top-[82px] flex max-h-[calc(100dvh-96px)] flex-col overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 8 }}
@@ -56,8 +62,27 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
         aria-label="Mobile navigation"
       >
         <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <LanguageSwitcher inline />
+            <div className="theme-inline" role="group" aria-label={messages.prefs.theme}>
+              <button
+                type="button"
+                className={cn(theme === "light" && "is-active")}
+                onClick={() => setTheme("light")}
+              >
+                {messages.prefs.light}
+              </button>
+              <button
+                type="button"
+                className={cn(theme === "dark" && "is-active")}
+                onClick={() => setTheme("dark")}
+              >
+                {messages.prefs.dark}
+              </button>
+            </div>
+          </div>
           <Link href="/" onClick={onClose} className="block py-3 text-base font-medium">
-            Home
+            {messages.mobile.home}
           </Link>
           <button
             type="button"
@@ -65,12 +90,12 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
             aria-expanded={servicesOpen}
             onClick={() => setServicesOpen((value) => !value)}
           >
-            Services
+            {messages.nav.services}
             <ChevronDown className={cn("h-4 w-4 transition", servicesOpen && "rotate-180")} />
           </button>
           {servicesOpen ? (
             <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
-              {services.map((service) => (
+              {localizedServices.map((service) => (
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}/`}
@@ -85,7 +110,7 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
                 onClick={onClose}
                 className="block rounded-[12px] px-3 py-2 text-sm font-semibold text-ink"
               >
-                All services
+                {messages.mobile.allServices}
               </Link>
             </div>
           ) : null}
@@ -95,12 +120,12 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
             aria-expanded={solutionsOpen}
             onClick={() => setSolutionsOpen((value) => !value)}
           >
-            Solutions
+            {messages.nav.solutions}
             <ChevronDown className={cn("h-4 w-4 transition", solutionsOpen && "rotate-180")} />
           </button>
           {solutionsOpen ? (
             <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
-              {solutions.map((solution) => (
+              {localizedSolutions.map((solution) => (
                 <Link
                   key={solution.slug}
                   href={`/solutions/#${solution.slug}`}
@@ -115,23 +140,24 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
                 onClick={onClose}
                 className="block rounded-xl px-3 py-2 text-sm font-semibold text-ink"
               >
-                All solutions
+                {messages.mobile.allSolutions}
               </Link>
             </div>
           ) : null}
           <Link href="/industries/" onClick={onClose} className="block py-3 text-base font-medium">
-            Industries
+            {messages.nav.industries}
           </Link>
           <Link href="/about/" onClick={onClose} className="block py-3 text-base font-medium">
-            About
+            {messages.nav.about}
           </Link>
           <Link href="/contact/" onClick={onClose} className="block py-3 text-base font-medium">
-            Contact
+            {messages.nav.contact}
           </Link>
         </nav>
         <div className="space-y-2 border-t border-line p-4">
           <a
             href={siteConfig.phoneTel}
+            dir="ltr"
             className="flex items-center justify-center gap-2 rounded-full border border-line py-2.5 text-sm font-semibold"
           >
             <Phone className="h-4 w-4" /> {siteConfig.phoneDisplay}
@@ -142,14 +168,14 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 rounded-full border border-line py-2.5 text-sm font-semibold"
           >
-            <MessageCircle className="h-4 w-4 text-ink" /> WhatsApp
+            <MessageCircle className="h-4 w-4 text-ink" /> {messages.mobile.whatsapp}
           </a>
           <Link
             href="/contact/"
             onClick={onClose}
-            className="btn-primary flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold text-white"
+            className="btn-primary flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold"
           >
-            Let&apos;s Talk <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
+            {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
           </Link>
         </div>
       </motion.aside>

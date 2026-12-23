@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
@@ -20,6 +20,15 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const antiFlashScript = `(function(){try{var t=localStorage.getItem("eesa-theme");var l=localStorage.getItem("eesa-lang");var theme=t==="dark"?"dark":"light";var lang=l==="ar"?"ar":"en";var d=document.documentElement;d.dataset.theme=theme;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";d.style.colorScheme=theme;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -59,8 +68,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interTight.variable} ${jetbrains.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-[#f3f4f6] text-ink">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${interTight.variable} ${jetbrains.variable} ${plexArabic.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: antiFlashScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-page text-ink">
         <JsonLd />
         <Providers>
           <Header />

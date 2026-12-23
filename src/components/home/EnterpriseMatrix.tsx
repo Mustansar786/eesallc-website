@@ -2,48 +2,12 @@
 
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
-const modules = [
-  {
-    id: "erp",
-    title: "ERP",
-    copy: "Core operations, approvals, and cross-department records in one modular system.",
-    preview: ["Procurement queue", "Month-end close", "Role matrix"],
-  },
-  {
-    id: "crm",
-    title: "CRM",
-    copy: "Accounts, pipelines, and service history shared by sales and support.",
-    preview: ["Open opportunities", "Renewal watch", "Account notes"],
-  },
-  {
-    id: "hr",
-    title: "HR & Payroll",
-    copy: "People records, leave, attendance, and payroll workflows with clear controls.",
-    preview: ["Headcount view", "Leave approvals", "Payroll draft"],
-  },
-  {
-    id: "finance",
-    title: "Accounting & Finance",
-    copy: "Invoicing, expenses, ledgers, and reporting aligned to how finance actually works.",
-    preview: ["Invoice run", "Expense policy", "Cash position"],
-  },
-  {
-    id: "inventory",
-    title: "Inventory",
-    copy: "Stock, warehouses, purchasing, and fulfilment visibility across locations.",
-    preview: ["SKU health", "Reorder alerts", "Transfer status"],
-  },
-  {
-    id: "api",
-    title: "Enterprise APIs",
-    copy: "Connectors for Dynamics 365, Sage, ERPNext, Xero, and the tools already in use.",
-    preview: ["Sync jobs", "Webhook health", "Error queue"],
-  },
-];
-
 export function EnterpriseMatrix() {
+  const { messages } = usePreferences();
+  const modules = messages.enterprise.modules;
   const [active, setActive] = useState(modules[0].id);
   const current = modules.find((item) => item.id === active) ?? modules[0];
 
@@ -51,9 +15,9 @@ export function EnterpriseMatrix() {
     <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <SectionHeading
-        eyebrow="Enterprise solutions"
-        title="The operating systems behind the business."
-        description="Select a module to preview the kind of operational surface we design for enterprise teams."
+        eyebrow={messages.enterprise.eyebrow}
+        title={messages.enterprise.title}
+        description={messages.enterprise.description}
       />
       <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -63,7 +27,7 @@ export function EnterpriseMatrix() {
               type="button"
               onClick={() => setActive(item.id)}
               className={cn(
-                "rounded-3xl border p-5 text-left transition",
+                "rounded-3xl border p-5 text-start transition",
                 active === item.id
                   ? "border-obsidian bg-mist"
                   : "border-[#e6e6ea] bg-white hover:border-obsidian/20",
@@ -76,7 +40,7 @@ export function EnterpriseMatrix() {
         </div>
         <div className="rounded-[22px] bg-obsidian p-5 text-white">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
-            Module preview
+            {messages.enterprise.preview}
           </p>
           <h3 className="mt-2 text-xl font-semibold">{current.title}</h3>
           <div className="mt-4 space-y-2">

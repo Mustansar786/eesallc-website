@@ -1,34 +1,13 @@
-import { EesaMark } from "@/components/brand/EesaLogo";
+"use client";
 
-const diagrams: Record<string, { title: string; nodes: string[] }> = {
-  "software-development": {
-    title: "Product delivery loop",
-    nodes: ["Discover", "Design", "Build", "Release"],
-  },
-  "ai-automation": {
-    title: "Grounded AI loop",
-    nodes: ["Retrieve", "Reason", "Act", "Review"],
-  },
-  "cloud-devops": {
-    title: "Cloud operating loop",
-    nodes: ["Architect", "Provision", "Deploy", "Observe"],
-  },
-  "ui-ux-product-engineering": {
-    title: "Product craft loop",
-    nodes: ["Research", "Prototype", "Engineer", "Optimise"],
-  },
-  "enterprise-solutions": {
-    title: "Enterprise integration loop",
-    nodes: ["Map", "Model", "Integrate", "Operate"],
-  },
-  "dedicated-development": {
-    title: "Squad operating loop",
-    nodes: ["Align", "Embed", "Deliver", "Transfer"],
-  },
-};
+import { EesaMark } from "@/components/brand/EesaLogo";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { getExtra } from "@/i18n/extra";
 
 export function ServiceDiagram({ slug }: { slug: string }) {
-  const diagram = diagrams[slug] ?? diagrams["software-development"];
+  const { locale } = usePreferences();
+  const extra = getExtra(locale);
+  const diagram = extra.diagrams[slug] ?? extra.diagrams["software-development"];
 
   return (
     <div className="rounded-[22px] bg-obsidian p-6 text-white">

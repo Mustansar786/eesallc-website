@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { technologies, techFilters } from "@/data/technologies";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 export function TechStack() {
+  const { messages } = usePreferences();
   const [filter, setFilter] = useState<(typeof techFilters)[number]>("All");
   const visible =
     filter === "All" ? technologies : technologies.filter((item) => item.category === filter);
@@ -13,9 +15,9 @@ export function TechStack() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
       <SectionHeading
-        eyebrow="Technology stack"
-        title="Tools chosen for the job, not for a slide."
-        description="Filter the platforms we commonly engineer with across product, AI, cloud, and enterprise work."
+        eyebrow={messages.homeRest.stackEyebrow}
+        title={messages.homeRest.stackTitle}
+        description={messages.homeRest.stackDescription}
       />
       <div className="mt-8 flex flex-wrap gap-2">
         {techFilters.map((item) => (

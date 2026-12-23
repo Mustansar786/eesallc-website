@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { services } from "@/data/services";
 import { getPracticePalette } from "@/data/palette";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { localizeService } from "@/i18n/content";
 import { cn } from "@/lib/utils";
 
 const icons = {
@@ -47,22 +49,24 @@ const itemIcons: LucideIcon[] = [
 ];
 
 const tints = [
-  { bg: "#e3ecff", ink: "#2f4fa8" },
-  { bg: "#dff3e6", ink: "#22744a" },
-  { bg: "#ece6ff", ink: "#5b43b5" },
-  { bg: "#fbefd4", ink: "#8a5a12" },
+  { bg: "var(--tint-build-bg)", ink: "var(--tint-build-fg)" },
+  { bg: "var(--tint-grow-bg)", ink: "var(--tint-grow-fg)" },
+  { bg: "var(--tint-create-bg)", ink: "var(--tint-create-fg)" },
+  { bg: "var(--tint-run-bg)", ink: "var(--tint-run-fg)" },
 ];
 
 export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
+  const { locale, messages } = usePreferences();
+  const localized = services.map((service) => localizeService(service, locale));
   const [active, setActive] = useState(services[0].id);
-  const current = services.find((service) => service.id === active) ?? services[0];
+  const current = localized.find((service) => service.id === active) ?? localized[0];
   const currentPalette = getPracticePalette(current.id);
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]">
+    <div className="mega-panel overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]">
       <div className="grid gap-0 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
-        <div className="border-b border-[#e6e6ea] bg-[#fafafa] p-3 lg:border-b-0 lg:border-r">
-          {services.map((service) => {
+        <div className="mega-rail border-b border-[#e6e6ea] bg-[#fafafa] p-3 lg:border-b-0 lg:border-e">
+          {localized.map((service) => {
             const Icon = icons[service.id as keyof typeof icons];
             const selected = service.id === active;
             const palette = getPracticePalette(service.id);
@@ -74,7 +78,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                 onFocus={() => setActive(service.id)}
                 className={cn(
                   "mb-1 flex w-full items-start gap-3 rounded-[12px] px-3 py-2.5 text-left transition",
-                  selected ? "bg-[#e3ecff]" : "hover:bg-white",
+                  selected ? "bg-[var(--tint-build-bg)]" : "hover:bg-white",
                 )}
               >
                 <span
@@ -84,7 +88,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                   <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
-                  <span className={cn("block whitespace-nowrap text-[14px] font-semibold", selected ? "text-[#2f4fa8]" : "text-ink")}>
+                  <span className={cn("block whitespace-nowrap text-[14px] font-semibold", selected ? "text-[var(--tint-build-fg)]" : "text-ink")}>
                     {service.shortTitle}
                   </span>
                   <span className="mt-0.5 block text-[12px] text-ink-muted">
@@ -131,7 +135,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-[#e6e6ea] bg-[#fafafa] p-4 lg:border-l lg:border-t-0">
+        <div className="mega-rail space-y-3 border-t border-[#e6e6ea] bg-[#fafafa] p-4 lg:border-s lg:border-t-0">
           <Link
             href="/services/ai-automation/"
             onClick={onNavigate}
@@ -150,8 +154,8 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
               </div>
             </div>
             <div className="p-3">
-              <p className="text-sm font-semibold text-ink">AI Agents & Automation Blueprint</p>
-              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+              <p className="text-sm font-semibold text-ink">{messages.mega.aiBlueprint}</p>
+              <p className="mt-1 text-xs font-medium text-ink">{messages.mega.seeBlueprint}</p>
             </div>
           </Link>
           <Link
@@ -172,35 +176,35 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
               </div>
             </div>
             <div className="p-3">
-              <p className="text-sm font-semibold text-ink">Enterprise ERP & Cloud Modernization</p>
-              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+              <p className="text-sm font-semibold text-ink">{messages.mega.erpBlueprint}</p>
+              <p className="mt-1 text-xs font-medium text-ink">{messages.mega.seeBlueprint}</p>
             </div>
           </Link>
           <div className="rounded-[18px] bg-obsidian p-4 text-white">
-            <p className="text-sm font-semibold">FREE · 30-minute discovery call</p>
+            <p className="text-sm font-semibold">{messages.mega.discovery}</p>
             <p className="mt-1 text-xs leading-5 text-white/70">
-              Tell us the outcome. We will map architecture, risks, and a practical next step.
+              {messages.mega.discoveryCopy}
             </p>
             <Link
               href="/contact/"
               onClick={onNavigate}
-              className="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink"
+              className="mega-keep-white mt-3 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink"
             >
-              Contact <ArrowRight className="h-3 w-3" />
+              {messages.mega.contact} <ArrowRight className="rtl-flip h-3 w-3" />
             </Link>
           </div>
         </div>
       </div>
       <div className="flex flex-col items-start justify-between gap-3 border-t border-[#e6e6ea] bg-white px-5 py-3 sm:flex-row sm:items-center">
         <p className="text-sm text-ink-secondary">
-          Not sure where your project fits? Describe your goal and we&apos;ll map the architecture.
+          {messages.mega.unsureService}
         </p>
         <Link
           href="/contact/"
           onClick={onNavigate}
           className="btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
         >
-          Let&apos;s Talk <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
+          {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
         </Link>
       </div>
     </div>

@@ -3,31 +3,38 @@
 import { useEffect, useState } from "react";
 import { Bot, Check, Cpu, Workflow } from "lucide-react";
 import { EesaMark } from "@/components/brand/EesaLogo";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { statusPills } from "@/data/palette";
 import { cn } from "@/lib/utils";
 
-const tabs = [
-  { id: "web", label: "Web App", prompt: "Ship a tenant-ready SaaS analytics web app." },
-  { id: "ai", label: "AI Agent", prompt: "Launch a support agent grounded in policy docs." },
-  { id: "erp", label: "ERP", prompt: "Automate multi-entity ERP approvals." },
-] as const;
+const tabIds = ["web", "ai", "erp"] as const;
 
-const reelCards = [
-  { title: "Bank reconciliation", subtitle: "Ledger matched to statement lines", tone: "#e3ecff", ink: "#2f4fa8" },
-  { title: "Data pipeline", subtitle: "Events landed and quality-checked", tone: "#dff3e6", ink: "#22744a" },
-  { title: "Cloud release", subtitle: "Preview promoted after checks", tone: "#ece6ff", ink: "#5b43b5" },
-  { title: "E-invoice sync", subtitle: "Approval posted to finance", tone: "#fbefd4", ink: "#8a5a12" },
+const reelTones = [
+  { tone: "var(--tint-build-bg)", ink: "var(--tint-build-fg)" },
+  { tone: "var(--tint-grow-bg)", ink: "var(--tint-grow-fg)" },
+  { tone: "var(--tint-create-bg)", ink: "var(--tint-create-fg)" },
+  { tone: "var(--tint-run-bg)", ink: "var(--tint-run-fg)" },
 ];
 
-const workflowRows = [
-  { key: "api", label: "api · contract checks", pill: statusPills.active, status: "Live" },
-  { key: "rag", label: "rag · grounded retrieval", pill: statusPills.done, status: "Ready" },
-  { key: "cloud", label: "cloud · release train", pill: statusPills.create, status: "Queued" },
-  { key: "erp", label: "erp · invoice sync", pill: statusPills.run, status: "Review" },
-];
+const rowPills = [statusPills.active, statusPills.done, statusPills.create, statusPills.run];
 
 export function IntelligenceHub() {
-  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("web");
+  const { messages } = usePreferences();
+  const tabs = tabIds.map((id) => ({
+    id,
+    label: messages.hub.tabs[id],
+    prompt: messages.hub.prompts[id],
+  }));
+  const reelCards = messages.hub.reel.map((card, index) => ({
+    ...card,
+    ...reelTones[index],
+  }));
+  const workflowRows = messages.hub.rows.map((row, index) => ({
+    ...row,
+    pill: rowPills[index],
+  }));
+
+  const [tab, setTab] = useState<(typeof tabIds)[number]>("web");
   const [typed, setTyped] = useState("");
   const [rowIndex, setRowIndex] = useState(0);
   const current = tabs.find((item) => item.id === tab) ?? tabs[0];
@@ -46,8 +53,8 @@ export function IntelligenceHub() {
     }, 26);
     const cycle = window.setTimeout(() => {
       setTab((value) => {
-        const index = tabs.findIndex((item) => item.id === value);
-        return tabs[(index + 1) % tabs.length].id;
+        const index = tabIds.findIndex((item) => item === value);
+        return tabIds[(index + 1) % tabIds.length];
       });
     }, 4200);
     return () => {
@@ -62,7 +69,7 @@ export function IntelligenceHub() {
       setRowIndex((value) => (value + 1) % workflowRows.length);
     }, 2200);
     return () => window.clearInterval(id);
-  }, []);
+  }, [workflowRows.length]);
 
   const loop = [...reelCards, ...reelCards];
 
@@ -81,20 +88,20 @@ export function IntelligenceHub() {
               <Workflow className="h-3 w-3" strokeWidth={1.75} />
             </span>
           </span>
-          EXPERTS · review every architecture
+          {messages.hub.experts}
         </span>
       </div>
 
       <div className="relative grid items-center gap-3 lg:grid-cols-[270px_minmax(0,1fr)_370px]">
         <svg
-          className="pointer-events-none absolute inset-x-[250px] top-1/2 hidden h-8 -translate-y-1/2 lg:block"
+          className="hub-links pointer-events-none absolute inset-x-[250px] top-1/2 hidden h-8 -translate-y-1/2 lg:block"
           viewBox="0 0 520 32"
           aria-hidden="true"
         >
           <path
             d="M8 16 H200"
             className="hb-flow"
-            stroke="rgba(11, 11, 12, 0.65)"
+            stroke="var(--hub-connector-left)"
             strokeWidth="2"
             strokeLinecap="round"
             fill="none"
@@ -129,29 +136,31 @@ export function IntelligenceHub() {
             </div>
             <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#22744a]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#22744a]" />
-              Connected
+              {messages.hub.connected}
             </span>
           </div>
           <p className="mt-2.5 truncate rounded-[10px] bg-mist px-2.5 py-1.5 text-[12px] text-ink">
             {typed}
-            <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-obsidian align-middle" />
+            <span className="ms-0.5 inline-block h-3 w-px animate-pulse bg-obsidian align-middle" />
           </p>
-          <p className="mt-2 font-mono text-[10px] text-ink-muted">Used EESA · Routed to senior engineer</p>
+          <p className="mt-2 font-mono text-[10px] text-ink-muted">{messages.hub.usedEesa}</p>
         </div>
 
         <div className="relative z-10 mx-auto flex h-[138px] w-[138px] items-center justify-center">
-          <span className="absolute -left-[86px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
-            FROM YOUR BRIEF
+          <span className="absolute -start-[86px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
+            {messages.hub.fromBrief}
           </span>
-          <span className="absolute -right-[58px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
-            SHIPPED
+          <span className="absolute -end-[58px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
+            {messages.hub.shipped}
           </span>
-          <span className="pulse-ring absolute inset-0 rounded-full border border-[#e4e4e8]" />
-          <span className="absolute inset-[6px] rounded-full border border-[#e4e4e8]" />
-          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border border-[#e4e4e8] bg-[#f3f4f6]">
+          <span className="pulse-ring hub-ring absolute inset-0 rounded-full border" />
+          <span className="hub-ring absolute inset-[6px] rounded-full border" />
+          <div className="hub-core relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border">
             <EesaMark className="h-6" />
-            <p className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-ink">EESA ENGINE</p>
-            <p className="mt-0.5 text-[10px] text-ink-muted">engineers + AI</p>
+            <p className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-ink" dir="ltr">
+              {messages.hub.engine}
+            </p>
+            <p className="mt-0.5 text-[10px] text-ink-muted">{messages.hub.engineSub}</p>
           </div>
         </div>
 
@@ -186,9 +195,9 @@ export function IntelligenceHub() {
         <div className="flex items-center justify-between">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-ink">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
-            AI & ENGINEERING WORKFLOWS
+            {messages.hub.workflows}
           </p>
-          <p className="font-mono text-[10px] text-ink-muted">4 WORKFLOWS</p>
+          <p className="font-mono text-[10px] text-ink-muted">{messages.hub.workflowCount}</p>
         </div>
         <div className="mt-1.5 space-y-1">
           {workflowRows.map((row, index) => (
@@ -199,12 +208,14 @@ export function IntelligenceHub() {
                 index === rowIndex ? "bg-mist" : "",
               )}
             >
-              <span className="font-mono text-[11px] text-ink-secondary">{row.label}</span>
+              <span className="font-mono text-[11px] text-ink-secondary" dir="ltr">
+                {row.label}
+              </span>
               <span
                 className="status-soft rounded-full px-2 py-0.5 text-[10px] font-medium"
                 style={{ background: row.pill.bg, color: row.pill.ink }}
               >
-                {index === rowIndex ? "Active" : row.status}
+                {index === rowIndex ? messages.hub.active : row.status}
               </span>
             </div>
           ))}

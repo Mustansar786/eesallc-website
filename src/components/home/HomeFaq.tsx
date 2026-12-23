@@ -1,18 +1,23 @@
+"use client";
+
 import { Accordion } from "@/components/ui/Accordion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homeFaqs } from "@/data/faqs";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { localizeHomeFaqs } from "@/i18n/content";
 
 export function HomeFaq() {
+  const { locale, messages } = usePreferences();
+
   return (
     <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading
-          eyebrow="FAQ"
-          title="Straight answers before a first conversation."
-          description="Practical notes for UAE, GCC, and international teams considering a software, AI, or cloud engagement."
+          eyebrow={messages.homeRest.faqEyebrow}
+          title={messages.homeRest.faqTitle}
+          description={messages.homeRest.faqDescription}
         />
-        <Accordion items={homeFaqs} />
+        <Accordion items={localizeHomeFaqs(locale)} />
       </div>
       </div>
     </section>

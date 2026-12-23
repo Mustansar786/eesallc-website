@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PreferencesProvider } from "@/components/layout/PreferencesProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,5 +33,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <PreferencesProvider>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </PreferencesProvider>
+  );
 }

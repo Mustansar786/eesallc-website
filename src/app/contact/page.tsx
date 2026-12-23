@@ -1,6 +1,4 @@
-import { PageHero } from "@/components/pages/PageHero";
-import { ContactForm } from "@/components/pages/ContactForm";
-import { mailtoHref, siteConfig } from "@/config/site";
+import { ContactContent } from "@/components/pages/ContactContent";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -11,60 +9,5 @@ export const metadata = createMetadata({
 });
 
 export default function ContactPage() {
-  const infoHref = mailtoHref(siteConfig.email);
-  const supportHref = mailtoHref(siteConfig.supportEmail);
-
-  return (
-    <>
-      <PageHero
-        eyebrow="Contact"
-        title="Tell us the outcome. We will help map the architecture."
-        description="Email, call, or WhatsApp the team directly, or prepare a structured enquiry. We work with organisations in the UAE, GCC, and international markets."
-      />
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
-        <aside className="space-y-4">
-          <a
-            href={infoHref ?? "mailto:info@eesallc.com"}
-            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
-          >
-            <p className="text-[13px] font-medium text-ink-muted">General inquiries</p>
-            <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.email}</p>
-          </a>
-          <a
-            href={supportHref ?? "mailto:support@eesallc.com"}
-            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
-          >
-            <p className="text-[13px] font-medium text-ink-muted">Technical support</p>
-            <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.supportEmail}</p>
-          </a>
-          <a
-            href={siteConfig.phoneTel}
-            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
-          >
-            <p className="text-[13px] font-medium text-ink-muted">Phone</p>
-            <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.phoneDisplay}</p>
-          </a>
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
-          >
-            <p className="text-[13px] font-medium text-ink-muted">WhatsApp</p>
-            <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.phoneDisplay}</p>
-          </a>
-          <div className="tr-card rounded-[22px] bg-white p-5">
-            <h2 className="text-lg font-semibold text-ink">What happens next</h2>
-            <ol className="mt-3 space-y-2 text-sm leading-6 text-ink-secondary">
-              <li>01 · We review the outcome and constraints.</li>
-              <li>02 · We suggest discovery or a scoped next step.</li>
-              <li>03 · Architecture and delivery stay visible throughout.</li>
-            </ol>
-            <p className="mt-4 text-xs text-ink-muted">{siteConfig.legalName}</p>
-          </div>
-        </aside>
-        <ContactForm />
-      </section>
-    </>
-  );
+  return <ContactContent />;
 }

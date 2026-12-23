@@ -6,6 +6,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EesaLogo } from "@/components/brand/EesaLogo";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { MegaMenuServices } from "@/components/nav/MegaMenuServices";
 import { MegaMenuSolutions } from "@/components/nav/MegaMenuSolutions";
 import { MobileNav } from "@/components/nav/MobileNav";
@@ -16,6 +19,7 @@ type MegaKey = "services" | "solutions" | null;
 
 export function Header() {
   const pathname = usePathname();
+  const { messages } = usePreferences();
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState<MegaKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,6 +29,16 @@ export function Header() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const servicesId = useId();
   const solutionsId = useId();
+
+  const navLabel = (href: string, fallback: string) => {
+    if (href === "/") return messages.nav.home;
+    if (href.startsWith("/services")) return messages.nav.services;
+    if (href.startsWith("/solutions")) return messages.nav.solutions;
+    if (href.startsWith("/industries")) return messages.nav.industries;
+    if (href.startsWith("/about")) return messages.nav.about;
+    if (href.startsWith("/contact")) return messages.nav.contact;
+    return fallback;
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -90,11 +104,11 @@ export function Header() {
             scrolled ? "shadow-[inset_0_1px_#ffffffe6,0_30px_60px_-24px_#14141e4d]" : "",
           )}
         >
-          <Link href="/" aria-label="EESA home" className="inline-flex h-10 shrink-0 items-center leading-none">
+          <Link href="/" aria-label="EESA home" className="inline-flex h-10 shrink-0 items-center leading-none" dir="ltr">
             <EesaLogo />
           </Link>
 
-          <nav className="ml-5 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="ms-5 hidden items-center gap-0.5 lg:flex" aria-label={messages.nav.primary}>
             {primaryNav
               .filter((item) => item.href !== "/")
               .map((item) => {
@@ -109,7 +123,7 @@ export function Header() {
                       <button
                         type="button"
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[14px] font-medium text-[#0b0b0c] transition hover:text-ink",
+                          "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[14px] font-medium text-ink transition hover:text-ink",
                           expanded
                             ? "border-[#0b0b0c] bg-white text-ink"
                             : "border-transparent hover:bg-white/70",
@@ -119,7 +133,7 @@ export function Header() {
                         aria-haspopup="true"
                         onClick={() => setMega(expanded ? null : item.mega ?? null)}
                       >
-                        {item.label}
+                        {navLabel(item.href, item.label)}
                         <ChevronDown className={cn("h-3.5 w-3.5 transition", expanded && "rotate-180")} />
                       </button>
                     </div>
@@ -136,10 +150,10 @@ export function Header() {
                       "rounded-full border px-3 py-1.5 text-[14px] font-medium transition hover:text-ink",
                       active
                         ? "border-[#0b0b0c] bg-white text-ink"
-                        : "border-transparent text-[#0b0b0c] hover:bg-white/70",
+                        : "border-transparent text-ink hover:bg-white/70",
                     )}
                   >
-                    {item.label}
+                    {navLabel(item.href, item.label)}
                   </Link>
                 );
               })}
@@ -147,18 +161,20 @@ export function Header() {
 
           <div className="flex-1" />
 
-          <div className="flex items-center gap-2">
+          <div className="hdr-right">
+            <LanguageSwitcher />
+            <ThemeToggle />
             <Link
               href="/contact/"
-              className="btn-primary hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-white sm:inline-flex"
+              className="btn-primary hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium sm:inline-flex"
             >
-              Let&apos;s Talk
+              {messages.nav.letsTalk}
               <span className="pulse-dot signal-dot h-2.5 w-2.5 rounded-full" />
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line leading-none lg:hidden"
-              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line leading-none lg:hidden"
+              aria-label={mobileOpen ? messages.nav.closeMenu : messages.nav.openMenu}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMobileOpen((value) => !value)}

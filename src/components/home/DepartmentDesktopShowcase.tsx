@@ -15,6 +15,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { getExtra } from "@/i18n/extra";
 import { cn } from "@/lib/utils";
 
 type TabId =
@@ -51,8 +53,8 @@ const tabs: Tab[] = [
     app: "Editor",
     live: "EESA agent · Active",
     icon: Code2,
-    tone: "#e3ecff",
-    ink: "#2f4fa8",
+    tone: "var(--tint-build-bg)",
+    ink: "var(--tint-build-fg)",
     role: "SE",
     decision: "Human decision · Senior engineer",
     approval: "Approved the pull request",
@@ -65,8 +67,8 @@ const tabs: Tab[] = [
     app: "Agent Studio",
     live: "AI at work",
     icon: Bot,
-    tone: "#ece6ff",
-    ink: "#5b43b5",
+    tone: "var(--tint-create-bg)",
+    ink: "var(--tint-create-fg)",
     role: "AI",
     decision: "Human decision · AI lead",
     approval: "Approved the grounded reply",
@@ -79,8 +81,8 @@ const tabs: Tab[] = [
     app: "Cluster",
     live: "EESA agent · Active",
     icon: Cloud,
-    tone: "#dff3e6",
-    ink: "#22744a",
+    tone: "var(--tint-grow-bg)",
+    ink: "var(--tint-grow-fg)",
     role: "CL",
     decision: "Human decision · Cloud engineer",
     approval: "Approved the production release",
@@ -93,8 +95,8 @@ const tabs: Tab[] = [
     app: "Canvas",
     live: "AI at work",
     icon: Palette,
-    tone: "#ece6ff",
-    ink: "#5b43b5",
+    tone: "var(--tint-create-bg)",
+    ink: "var(--tint-create-fg)",
     role: "UX",
     decision: "Human decision · Product designer",
     approval: "Approved the component system",
@@ -107,8 +109,8 @@ const tabs: Tab[] = [
     app: "ERP Hub",
     live: "EESA agent · Active",
     icon: Layers,
-    tone: "#fbefd4",
-    ink: "#8a5a12",
+    tone: "var(--tint-run-bg)",
+    ink: "var(--tint-run-fg)",
     role: "ER",
     decision: "Human decision · Finance lead",
     approval: "Approved the commercial order",
@@ -121,8 +123,8 @@ const tabs: Tab[] = [
     app: "E-Invoice",
     live: "AI at work",
     icon: Receipt,
-    tone: "#fbefd4",
-    ink: "#8a5a12",
+    tone: "var(--tint-run-bg)",
+    ink: "var(--tint-run-fg)",
     role: "ER",
     decision: "Human decision · Finance lead",
     approval: "Approved the cleared invoice",
@@ -135,8 +137,8 @@ const tabs: Tab[] = [
     app: "Test Suite",
     live: "EESA agent · Active",
     icon: TestTube2,
-    tone: "#e3ecff",
-    ink: "#2f4fa8",
+    tone: "var(--tint-build-bg)",
+    ink: "var(--tint-build-fg)",
     role: "SE",
     decision: "Human decision · Senior engineer",
     approval: "Approved the passing suite",
@@ -149,8 +151,8 @@ const tabs: Tab[] = [
     app: "Roadmap",
     live: "AI at work",
     icon: Users,
-    tone: "#dff3e6",
-    ink: "#22744a",
+    tone: "var(--tint-grow-bg)",
+    ink: "var(--tint-grow-fg)",
     role: "SE",
     decision: "Human decision · Principal consultant",
     approval: "Approved the delivery roadmap",
@@ -171,10 +173,20 @@ const codeLines = [
 ];
 
 export function DepartmentDesktopShowcase() {
+  const { locale, messages } = usePreferences();
+  const extra = getExtra(locale);
+  const localizedTabs = useMemo(
+    () =>
+      tabs.map((tab) => ({
+        ...tab,
+        ...messages.showcase.tabs[tab.id],
+      })),
+    [messages],
+  );
   const [active, setActive] = useState<TabId>("software");
   const [paused, setPaused] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
-  const current = tabs.find((tab) => tab.id === active) ?? tabs[0];
+  const current = localizedTabs.find((tab) => tab.id === active) ?? localizedTabs[0];
 
   useEffect(() => {
     if (paused) return;
@@ -199,9 +211,9 @@ export function DepartmentDesktopShowcase() {
     <section id="team" className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="How the work gets done"
-          title="One engineering desk. Eight live workspaces."
-          description="Each tab opens a different EESA workspace: software, agents, cloud, design, ERP, e-invoicing, QA, and consulting. The scenes are illustrative product demos, not client systems."
+          eyebrow={messages.showcase.eyebrow}
+          title={messages.showcase.title}
+          description={messages.showcase.description}
         />
 
         <div
@@ -210,7 +222,7 @@ export function DepartmentDesktopShowcase() {
           onMouseLeave={() => setPaused(false)}
         >
           <div className="inline-flex min-w-full items-center gap-1.5 rounded-full bg-[#ededf0] p-1.5 sm:min-w-0">
-            {tabs.map((tab) => {
+            {localizedTabs.map((tab) => {
               const Icon = tab.icon;
               const selected = tab.id === active;
               return (
@@ -262,7 +274,7 @@ export function DepartmentDesktopShowcase() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              {tabs.slice(0, 6).map((tab) => (
+              {localizedTabs.slice(0, 6).map((tab) => (
                 <span
                   key={tab.id}
                   className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-mist"
@@ -272,7 +284,7 @@ export function DepartmentDesktopShowcase() {
                 </span>
               ))}
               <span className="rounded-full bg-obsidian px-3 py-1.5 text-[12px] font-semibold text-white">
-                + and any stack you use
+                {extra.anyStack}
               </span>
             </div>
           </div>
@@ -345,7 +357,7 @@ export function DepartmentDesktopShowcase() {
                 <p className="text-[14px] font-medium text-ink">{current.approval}</p>
               </div>
             </div>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#dff3e6] text-[#22744a]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--tint-grow-bg)] text-[var(--tint-grow-fg)]">
               <Check className="h-4 w-4" strokeWidth={2} />
             </span>
           </div>

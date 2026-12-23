@@ -17,7 +17,7 @@ export function Accordion({ items }: { items: Item[] }) {
           <div key={item.q}>
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start sm:px-6"
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : index)}
             >

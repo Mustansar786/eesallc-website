@@ -50,14 +50,14 @@ export function EesaLogo({
     return <EesaMark className={cn("h-9", className)} title={title} />;
   }
 
-  const word = variant === "dark" ? "#FFFFFF" : "#0B0B0C";
-
   return (
-    <span className={cn("inline-flex items-center gap-2.5 leading-none", className)}>
+    <span className={cn("inline-flex items-center gap-2.5 leading-none", className)} dir="ltr">
       <EesaMark className={cn("h-8", markClassName)} />
       <span
-        className="relative font-heading text-[1.35rem] font-bold leading-none tracking-[0.16em]"
-        style={{ color: word }}
+        className={cn(
+          "eesa-wordmark relative font-heading text-[1.35rem] font-bold leading-none tracking-[0.16em]",
+          variant === "dark" && "eesa-wordmark-on-dark",
+        )}
       >
         EESA
         <span className="absolute -right-1 top-0 h-1.5 w-1.5 rounded-full bg-[#E8423E]" />

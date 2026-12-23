@@ -13,7 +13,7 @@ type ButtonProps = {
 };
 
 const styles = {
-  primary: "btn-primary text-white",
+  primary: "btn-primary",
   secondary: "btn-secondary",
   ghost: "bg-transparent text-ink hover:bg-mist",
   light: "bg-white text-ink hover:bg-mist",

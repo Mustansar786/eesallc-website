@@ -16,6 +16,9 @@ import { services } from "@/data/services";
 import { getPracticePalette } from "@/data/palette";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceDemo } from "@/components/home/ServiceDemo";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { localizeService } from "@/i18n/content";
+import { getExtra } from "@/i18n/extra";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +33,9 @@ const icons = {
 };
 
 export function StackedServices() {
+  const { locale, messages } = usePreferences();
+  const extra = getExtra(locale);
+  const localized = services.map((service) => localizeService(service, locale));
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(services[0].id);
 
@@ -63,13 +69,13 @@ export function StackedServices() {
     <section ref={rootRef} className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Featured services"
-          title="Six practices. One delivery standard."
-          description="Scroll through the service stack, or jump from the index. Each practice is a complete offering with its own detail page."
+          eyebrow={messages.stack.eyebrow}
+          title={messages.stack.title}
+          description={messages.stack.description}
         />
 
         <div className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:hidden">
-          {services.map((service) => {
+          {localized.map((service) => {
             const Icon = icons[service.id as keyof typeof icons];
             return (
               <button
@@ -93,7 +99,7 @@ export function StackedServices() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
           <aside className="hidden lg:block">
             <div className="sticky top-28 space-y-1">
-              {services.map((service) => {
+              {localized.map((service) => {
                 const Icon = icons[service.id as keyof typeof icons];
                 const selected = active === service.id;
                 return (
@@ -122,7 +128,7 @@ export function StackedServices() {
           </aside>
 
           <div className="relative pb-[28vh]">
-            {services.map((service, index) => {
+            {localized.map((service, index) => {
               const palette = getPracticePalette(service.id);
               const Icon = icons[service.id as keyof typeof icons];
               const collapsed = index < activeIndex;
@@ -175,7 +181,7 @@ export function StackedServices() {
                         href={`/services/${service.slug}/`}
                         className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-obsidian"
                       >
-                        Explore {service.shortTitle} →
+                        {extra.exploreService} {service.shortTitle}
                       </Link>
                     </div>
                     <ServiceDemo id={service.id} />

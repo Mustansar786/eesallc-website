@@ -1,38 +1,22 @@
-import { SectionHeading } from "@/components/ui/SectionHeading";
+"use client";
 
-const steps = [
-  {
-    n: "01",
-    title: "Discover & Architect",
-    copy: "Clarify the outcome, constraints, systems, and a target architecture before build work expands.",
-  },
-  {
-    n: "02",
-    title: "Design & Prototype",
-    copy: "Shape flows, interfaces, and a clickable prototype so stakeholders align on the product.",
-  },
-  {
-    n: "03",
-    title: "Engineer & Automate",
-    copy: "Build the software, integrations, and AI workflows with reviews, tests, and visible progress.",
-  },
-  {
-    n: "04",
-    title: "Deploy, Scale & Support",
-    copy: "Release to production, document the system, and support growth or a clean handover.",
-  },
-];
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { getExtra } from "@/i18n/extra";
 
 export function Approach() {
+  const { locale, messages } = usePreferences();
+  const extra = getExtra(locale);
+
   return (
     <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Our development approach"
-          title="A clear path from intent to a system you can run."
+          eyebrow={messages.homeRest.approachEyebrow}
+          title={messages.homeRest.approachTitle}
         />
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {steps.map((step) => (
+          {extra.approachSteps.map((step) => (
             <article key={step.n} className="tr-card rounded-[22px] bg-white p-5">
               <p className="font-mono text-sm tabular-nums text-ink-muted">{step.n}</p>
               <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>

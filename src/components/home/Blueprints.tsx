@@ -2,55 +2,32 @@
 
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { usePreferences } from "@/components/layout/PreferencesProvider";
+import { getExtra } from "@/i18n/extra";
 import { cn } from "@/lib/utils";
 
-const blueprints = [
-  {
-    id: "copilot",
-    title: "AI Operations Copilot",
-    summary: "An internal assistant that retrieves SOPs, drafts actions, and routes exceptions to owners.",
-    panels: ["Knowledge sources", "Suggested action", "Approval required"],
-  },
-  {
-    id: "erp",
-    title: "Multi-Entity ERP Command Suite",
-    summary: "A command view across entities for finance, procurement, and inventory exceptions.",
-    panels: ["Entity switcher", "Close checklist", "Exception board"],
-  },
-  {
-    id: "saas",
-    title: "SaaS Analytics Platform",
-    summary: "Tenant-aware dashboards, usage signals, and admin controls for a growing software product.",
-    panels: ["Tenant health", "Usage trend", "Admin roles"],
-  },
-  {
-    id: "logistics",
-    title: "Smart Logistics & Dispatch App",
-    summary: "Dispatch, driver status, and exception handling for teams coordinating live movement.",
-    panels: ["Live jobs", "Driver roster", "Delay alerts"],
-  },
-];
-
 export function Blueprints() {
-  const [active, setActive] = useState(blueprints[0].id);
-  const current = blueprints.find((item) => item.id === active) ?? blueprints[0];
+  const { locale } = usePreferences();
+  const extra = getExtra(locale);
+  const [active, setActive] = useState<string>(extra.blueprints[0].id);
+  const current = extra.blueprints.find((item) => item.id === active) ?? extra.blueprints[0];
 
   return (
     <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Selected solution blueprints"
-          title="Illustrative Solution Blueprints — Concept Architecture"
-          description="These are original concept architectures that show how EESA would structure a solution. They are not client case studies."
+          eyebrow={extra.blueprintsEyebrow}
+          title={extra.blueprintsTitle}
+          description={extra.blueprintsDescription}
         />
         <div className="mt-8 grid gap-3 md:grid-cols-2">
-          {blueprints.map((item) => (
+          {extra.blueprints.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setActive(item.id)}
               className={cn(
-                "rounded-[24px] border p-5 text-left",
+                "rounded-[24px] border p-5 text-start",
                 active === item.id ? "border-obsidian bg-obsidian text-white" : "border-[#e6e6ea] bg-white",
               )}
             >
@@ -63,7 +40,7 @@ export function Blueprints() {
         </div>
         <div className="tr-card mt-6 rounded-[22px] bg-white p-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-            Concept interface
+            {extra.conceptInterface}
           </p>
           <h3 className="mt-2 text-xl font-semibold text-ink">{current.title}</h3>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -72,7 +49,7 @@ export function Blueprints() {
                 <p className="text-sm font-medium text-ink">{panel}</p>
                 <div className="mt-3 space-y-2">
                   <div className="h-2 rounded-full bg-card" />
-                  <div className="h-2 w-4/5 rounded-full bg-[#e3ecff]" />
+                  <div className="h-2 w-4/5 rounded-full bg-[var(--tint-build-bg)]" />
                   <div className="h-2 w-2/3 rounded-full bg-card" />
                 </div>
               </div>
