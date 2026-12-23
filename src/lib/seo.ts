@@ -6,9 +6,10 @@ type PageSeo = {
   title: string;
   description: string;
   path: string;
+  keywords?: string[];
 };
 
-export function createMetadata({ title, description, path }: PageSeo): Metadata {
+export function createMetadata({ title, description, path, keywords }: PageSeo): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = title.includes("EESA")
     ? title
@@ -17,6 +18,7 @@ export function createMetadata({ title, description, path }: PageSeo): Metadata 
   return {
     title: fullTitle,
     description,
+    keywords,
     alternates: { canonical: url },
     openGraph: {
       type: "website",

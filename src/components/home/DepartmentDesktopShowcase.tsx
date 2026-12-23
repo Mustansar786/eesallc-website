@@ -528,6 +528,16 @@ function ErpScene() {
           <span className="rounded-full bg-[#dff3e6] px-2 py-0.5 text-[11px] font-medium text-[#22744a]">Synced</span>
         </div>
         <p className="mt-1 text-[12px] text-ink-muted">Illustrative multi-entity purchase order</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {["Dynamics 365", "Sage", "ERPNext", "Xero", "Custom Middleware API"].map((label) => (
+            <span
+              key={label}
+              className="rounded-full border border-line bg-[#f3f4f6] px-2 py-0.5 text-[10px] font-medium text-ink-secondary"
+            >
+              {label}
+            </span>
+          ))}
+        </div>
         <div className="mt-4 space-y-2">
           <div className="h-2 rounded-full bg-mist" />
           <div className="h-2 w-5/6 rounded-full bg-mist" />
@@ -581,6 +591,16 @@ function InvoiceScene() {
           <p className="text-[12px] text-ink-muted">INV-2048 · illustrative sample</p>
         </div>
         <span className="rounded-full bg-[#dff3e6] px-2 py-0.5 text-[11px] font-medium text-[#22744a]">Cleared</span>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {["Dynamics 365", "Sage", "ERPNext", "Xero", "Custom Middleware API"].map((label) => (
+          <span
+            key={label}
+            className="rounded-full border border-line bg-[#f3f4f6] px-2 py-0.5 text-[10px] font-medium text-ink-secondary"
+          >
+            {label}
+          </span>
+        ))}
       </div>
       <div className="mt-4 grid grid-cols-[72px_minmax(0,1fr)] gap-3">
         <div className="flex h-[72px] items-center justify-center rounded-[8px] border border-dashed border-line text-[10px] text-ink-muted">

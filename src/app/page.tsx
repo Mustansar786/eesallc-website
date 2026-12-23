@@ -16,8 +16,18 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Software Development Company in Dubai & UAE",
   description:
-    "EESA Information Technology LLC is an AI development company in the UAE delivering custom software development, enterprise software solutions, AI automation, SaaS development, and web and mobile app development for GCC and international clients.",
+    "EESA Information Technology LLC is an AI development company in the UAE delivering custom software development, enterprise software solutions, AI automation, SaaS development, and ERP CRM integration services for Microsoft Dynamics 365, Sage, ERPNext, and Xero.",
   path: "/",
+  keywords: [
+    "ERP CRM integration",
+    "Microsoft Dynamics 365 integration",
+    "Sage integration",
+    "ERPNext integration",
+    "Xero integration",
+    "custom middleware integration platform",
+    "UAE",
+    "Dubai",
+  ],
 });
 
 export default function HomePage() {

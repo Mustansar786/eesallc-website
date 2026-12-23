@@ -23,7 +23,7 @@ export const solutions: Solution[] = [
     slug: "enterprise-software",
     title: "Enterprise Software",
     summary:
-      "Secure multi-role platforms for organisations that need permissions, auditability, integrations, and room to grow across departments.",
+      "Secure multi-role platforms with ERP and CRM integrations, including Microsoft Dynamics 365, Sage, ERPNext, and Xero connectors where those systems are already in use.",
     outcomes: [
       "One operating picture across teams",
       "Controlled access to sensitive records",
@@ -47,11 +47,11 @@ export const solutions: Solution[] = [
     slug: "custom-erp-crm",
     title: "Custom ERP & CRM",
     summary:
-      "Sales, finance, inventory, and customer operations designed around your process — packaged where it fits, custom where it must.",
+      "ERP and CRM systems, Microsoft Dynamics 365, Sage, ERPNext, and Xero integrations, plus custom connectivity platforms that sync with third-party tools.",
     outcomes: [
-      "Fewer disconnected spreadsheets",
-      "Shared customer and order history",
-      "Reporting leadership can trust",
+      "Supported ERP and CRM platforms connected cleanly",
+      "Third-party sync for commerce, payments, banks, and e-invoicing",
+      "Custom middleware with retries, reconciliation, and audit logs",
     ],
     relatedServices: ["enterprise-solutions", "software-development"],
   },

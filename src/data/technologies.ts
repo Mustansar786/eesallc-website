@@ -33,6 +33,11 @@ export const technologies: Technology[] = [
   { name: "PostgreSQL", category: "Enterprise & Data" },
   { name: "MongoDB", category: "Enterprise & Data" },
   { name: "ERP Integrations", category: "Enterprise & Data" },
+  { name: "Microsoft Dynamics 365", category: "Enterprise & Data" },
+  { name: "Sage", category: "Enterprise & Data" },
+  { name: "ERPNext", category: "Enterprise & Data" },
+  { name: "Xero", category: "Enterprise & Data" },
+  { name: "Custom Middleware", category: "Enterprise & Data" },
   { name: "Data Pipelines", category: "Enterprise & Data" },
 ];
 
@@ -59,4 +64,8 @@ export const marqueeTechnologies = [
   "OpenAI",
   "LangGraph",
   "PostgreSQL",
+  "Dynamics 365",
+  "Sage",
+  "ERPNext",
+  "Xero",
 ];

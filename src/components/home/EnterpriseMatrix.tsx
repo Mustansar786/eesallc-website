@@ -38,7 +38,7 @@ const modules = [
   {
     id: "api",
     title: "Enterprise APIs",
-    copy: "Stable integrations between ERP, CRM, finance, and the tools already in use.",
+    copy: "Connectors for Dynamics 365, Sage, ERPNext, Xero, and the tools already in use.",
     preview: ["Sync jobs", "Webhook health", "Error queue"],
   },
 ];

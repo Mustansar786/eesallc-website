@@ -28,6 +28,17 @@ export const metadata: Metadata = {
     template: "%s | EESA Information Technology LLC",
   },
   description: siteConfig.description,
+  keywords: [
+    "software development Dubai",
+    "ERP CRM integration",
+    "Microsoft Dynamics 365 integration",
+    "Sage integration",
+    "ERPNext integration",
+    "Xero integration",
+    "custom middleware integration platform",
+    "UAE",
+    "Dubai",
+  ],
   alternates: { canonical: "https://eesallc.com/" },
   openGraph: {
     type: "website",

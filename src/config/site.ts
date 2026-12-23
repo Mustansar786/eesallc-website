@@ -25,7 +25,7 @@ export const siteConfig = {
   locale: "en_AE",
   tagline: "Engineering the Future of Digital Business.",
   description:
-    "EESA Information Technology LLC is a software development and AI company serving the UAE, GCC, and international clients. Custom software, AI automation, cloud, and enterprise solutions.",
+    "EESA Information Technology LLC is a software development and AI company serving the UAE, GCC, and international clients. Custom software, AI automation, cloud, enterprise solutions, and ERP CRM integration services for Microsoft Dynamics 365, Sage, ERPNext, and Xero.",
   phoneDisplay: "+971 50 548 3855",
   phoneTel: "tel:+971505483855",
   phoneE164: "+971505483855",

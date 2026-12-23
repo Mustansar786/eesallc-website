@@ -31,6 +31,19 @@ export async function generateMetadata({
     title: `${service.title} in UAE`,
     description: `${service.summary} Delivered by EESA Information Technology LLC for UAE, GCC, and international clients.`,
     path: `/services/${service.slug}/`,
+    keywords:
+      service.slug === "enterprise-solutions"
+        ? [
+            "ERP CRM integration",
+            "Microsoft Dynamics 365 integration",
+            "Sage integration",
+            "ERPNext integration",
+            "Xero integration",
+            "custom middleware integration platform",
+            "UAE",
+            "Dubai",
+          ]
+        : undefined,
   });
 }
 
@@ -92,6 +105,46 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </div>
+
+        {service.slug === "enterprise-solutions" ? (
+          <section className="tr-card mt-12 rounded-[22px] bg-white p-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+              ERP, CRM & Custom Connectivity
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold text-ink">
+              Integration services for supported ERP and CRM platforms
+            </h2>
+            <p className="mt-3 max-w-3xl text-[15px] leading-7 text-ink-secondary">
+              EESA builds connectors and custom connectivity platforms around Microsoft Dynamics 365,
+              Sage, ERPNext, and Xero, then links those systems to e-commerce, payment gateways, banks,
+              e-invoicing, logistics, CRM and marketing tools, and analytics or BI.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Microsoft Dynamics 365", "Sage", "ERPNext", "Xero", "Custom Middleware API"].map(
+                (label) => (
+                  <span
+                    key={label}
+                    className="rounded-full border border-line bg-[#f3f4f6] px-3 py-1.5 text-sm text-ink-secondary"
+                  >
+                    {label}
+                  </span>
+                ),
+              )}
+            </div>
+            <ul className="mt-5 grid gap-3 md:grid-cols-2">
+              {[
+                "API hubs and webhooks for bi-directional ERP and CRM sync.",
+                "Retry queues, reconciliation, and audit logs for failed or partial updates.",
+                "Monitoring so finance and operations can see connector health.",
+                "Custom middleware when packaged connectors cannot cover the workflow.",
+              ].map((item) => (
+                <li key={item} className="rounded-[12px] bg-mist px-4 py-3 text-sm leading-6 text-ink-secondary">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <div className="mt-12">
           <h2 className="text-2xl font-semibold text-ink">Related industries</h2>

@@ -184,6 +184,7 @@ export function ContactForm() {
         Project Description
         <textarea
           className="mt-1.5 min-h-32 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
+          placeholder="Describe the outcome, current ERP or CRM platforms such as Dynamics 365, Sage, ERPNext, or Xero, and any third-party systems to connect."
           value={values.description}
           onChange={(event) =>
             setValues((current) => ({ ...current, description: event.target.value }))

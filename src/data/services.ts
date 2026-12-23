@@ -348,10 +348,10 @@ export const services: ServiceCategory[] = [
     slug: "enterprise-solutions",
     title: "Enterprise Solutions & Digital Transformation",
     shortTitle: "Enterprise Solutions",
-    subtitle: "ERP, CRM, and operating systems",
+    subtitle: "ERP, CRM, Dynamics 365, Sage, ERPNext, Xero",
     summary:
-      "ERP, CRM, HR and payroll, accounting, inventory, business management systems, integrations, and transformation consulting for growing organisations.",
-    hero: "We connect the systems that run the business — finance, people, inventory, customers, and operations — so leadership can see and act on one reliable picture.",
+      "ERP and CRM systems, Microsoft Dynamics 365, Sage, ERPNext, and Xero integration services, plus custom connectivity platforms for growing organisations.",
+    hero: "We connect ERP and CRM platforms — including Microsoft Dynamics 365, Sage, ERPNext, and Xero — with the finance, commerce, banking, and operations tools already in use.",
     stackTone: "#18150f",
     items: items([
       [
@@ -384,7 +384,7 @@ export const services: ServiceCategory[] = [
       ],
       [
         "Enterprise Integrations",
-        "Connect ERP, CRM, finance, and third-party platforms through stable APIs.",
+        "Connect ERP, CRM, finance, and third-party platforms through stable APIs, webhooks, and custom middleware.",
       ],
       [
         "Digital Transformation Consulting",
@@ -415,6 +415,10 @@ export const services: ServiceCategory[] = [
       {
         q: "Can you integrate with tools we already use?",
         a: "Yes. Enterprise work usually starts by mapping current systems and designing clean integration boundaries.",
+      },
+      {
+        q: "Do you provide Microsoft Dynamics 365, Sage, ERPNext, or Xero integration services?",
+        a: "Yes. We provide integration services and custom connectivity platforms for supported ERP, CRM, and accounting systems, including Microsoft Dynamics 365, Sage, ERPNext, and Xero.",
       },
     ],
   },
@@ -501,5 +505,9 @@ export const serviceSelectOptions = [
     value: service.slug,
     label: service.title,
   })),
+  {
+    value: "erp-crm-integration",
+    label: "ERP / CRM Integration & Custom Connectivity",
+  },
   { value: "other", label: "Other" },
 ];
