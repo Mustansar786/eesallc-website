@@ -91,8 +91,23 @@ export function IntelligenceHub() {
           viewBox="0 0 520 32"
           aria-hidden="true"
         >
-          <path d="M8 16 H200" className="hb-flow" stroke="#0b0b0c" strokeWidth="1.5" fill="none" />
-          <path d="M320 16 H512" className="hb-flow" stroke="#e3261b" strokeWidth="1.5" fill="none" />
+          <path
+            d="M8 16 H200"
+            className="hb-flow"
+            stroke="rgba(11, 11, 12, 0.65)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M320 16 H512"
+            className="hb-flow"
+            stroke="#E8423E"
+            strokeOpacity="0.85"
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+          />
         </svg>
 
         <div className="hb-card relative z-10 h-[120px] w-full rounded-[16px] bg-white p-3 lg:w-[270px]">
@@ -124,16 +139,17 @@ export function IntelligenceHub() {
           <p className="mt-2 font-mono text-[10px] text-ink-muted">Used EESA · Routed to senior engineer</p>
         </div>
 
-        <div className="relative z-10 mx-auto flex h-[138px] w-[138px] items-center justify-center">
+        <div className="relative z-10 mx-auto flex h-[138px] w-[138px] items-center justify-center overflow-visible">
           <span className="absolute -left-[86px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
             FROM YOUR BRIEF
           </span>
           <span className="absolute -right-[58px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
             SHIPPED
           </span>
-          <span className="pulse-ring absolute inset-0 rounded-full border border-[#e4e4e8]" />
-          <span className="absolute inset-[6px] rounded-full border border-[#e4e4e8]" />
-          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border border-[#e4e4e8] bg-[#f3f4f6]">
+          <span className="pulse-ring pulse-ring-a pointer-events-none absolute inset-0 rounded-full" />
+          <span className="pulse-ring pulse-ring-b pointer-events-none absolute inset-0 rounded-full" />
+          <span className="pointer-events-none absolute inset-0 rounded-full border border-[rgba(11,11,12,0.16)]" />
+          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border-[1.25px] border-[rgba(11,11,12,0.29)] bg-[#f3f4f6]">
             <EesaMark className="h-6" />
             <p className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-ink">EESA ENGINE</p>
             <p className="mt-0.5 text-[10px] text-ink-muted">engineers + AI</p>
