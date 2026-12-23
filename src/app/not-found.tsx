@@ -9,12 +9,12 @@ export default function NotFound() {
         The route may have moved. Return home or tell us what you were looking for.
       </p>
       <div className="mt-6 flex justify-center gap-3">
-        <Link href="/" className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/" className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold text-white">
           Home
         </Link>
         <Link
           href="/contact/"
-          className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy"
+          className="btn-secondary rounded-full px-5 py-2.5 text-sm font-semibold"
         >
           Contact
         </Link>

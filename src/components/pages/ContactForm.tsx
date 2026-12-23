@@ -91,7 +91,7 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div className="rounded-[28px] border border-line bg-white p-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-teal-deep">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electric">
           Enquiry summary
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-ink">Ready to send</h2>
@@ -159,7 +159,7 @@ export function ContactForm() {
       <label className="mt-4 block text-sm font-medium text-ink">
         Service Required
         <select
-          className="mt-1.5 w-full rounded-2xl border border-line bg-ground px-3 py-2.5 text-sm outline-none focus:border-teal"
+          className="mt-1.5 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
           value={values.service}
           onChange={(event) => setValues((current) => ({ ...current, service: event.target.value }))}
         >
@@ -175,7 +175,7 @@ export function ContactForm() {
       <label className="mt-4 block text-sm font-medium text-ink">
         Project Description
         <textarea
-          className="mt-1.5 min-h-32 w-full rounded-2xl border border-line bg-ground px-3 py-2.5 text-sm outline-none focus:border-teal"
+          className="mt-1.5 min-h-32 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
           value={values.description}
           onChange={(event) =>
             setValues((current) => ({ ...current, description: event.target.value }))
@@ -217,7 +217,7 @@ function Field({
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 w-full rounded-2xl border border-line bg-ground px-3 py-2.5 text-sm outline-none focus:border-teal"
+        className="mt-1.5 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
       />
       {error ? <span className="mt-1 block text-xs text-red-700">{error}</span> : null}
     </label>

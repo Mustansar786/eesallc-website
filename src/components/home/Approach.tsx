@@ -25,7 +25,7 @@ const steps = [
 
 export function Approach() {
   return (
-    <section className="bg-white py-20">
+    <section className="band-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Our development approach"
@@ -33,8 +33,8 @@ export function Approach() {
         />
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {steps.map((step) => (
-            <article key={step.n} className="rounded-[28px] border border-line bg-ground p-5">
-              <p className="font-mono text-sm text-teal-deep">{step.n}</p>
+            <article key={step.n} className="rounded-[28px] border border-line bg-pearl p-5">
+              <p className="font-mono text-sm tabular-nums text-electric">{step.n}</p>
               <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-secondary">{step.copy}</p>
             </article>

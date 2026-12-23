@@ -4,6 +4,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { PageHero } from "@/components/pages/PageHero";
 import { ServiceDiagram } from "@/components/pages/ServiceDiagram";
 import { getServiceBySlug, services } from "@/data/services";
+import { getPracticePalette } from "@/data/palette";
 import { industries } from "@/data/industries";
 import { createMetadata } from "@/lib/seo";
 
@@ -46,6 +47,7 @@ export default async function ServiceDetailPage({
   const related = industries.filter((industry) =>
     service.relatedIndustries.includes(industry.slug),
   );
+  const palette = getPracticePalette(service.id);
 
   return (
     <>
@@ -53,6 +55,7 @@ export default async function ServiceDetailPage({
         eyebrow={`${service.letter} · Services`}
         title={service.title}
         description={service.hero}
+        accent={palette.orb}
       />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
@@ -64,6 +67,7 @@ export default async function ServiceDetailPage({
                   key={item.slug}
                   id={item.slug}
                   className="scroll-mt-28 rounded-2xl border border-line bg-white p-4"
+                  style={{ borderTop: `3px solid ${palette.orb}` }}
                 >
                   <h3 className="font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-ink-secondary">{item.description}</p>
@@ -112,14 +116,17 @@ export default async function ServiceDetailPage({
           <Accordion items={service.faqs} />
         </div>
 
-        <div className="mt-12 rounded-[28px] bg-navy-950 p-8 text-white">
+        <div
+          className="mt-12 rounded-[28px] p-8 text-white"
+          style={{ background: `linear-gradient(145deg, ${palette.from}, ${palette.to})` }}
+        >
           <h2 className="text-2xl font-semibold">Discuss this service with EESA</h2>
           <p className="mt-2 max-w-2xl text-sm leading-7 text-white/70">
             Share the outcome you need. We will help map scope, architecture, and a practical next step.
           </p>
           <Link
             href="/contact/"
-            className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy"
+            className="btn-primary mt-5 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold text-white"
           >
             Let&apos;s Talk
           </Link>

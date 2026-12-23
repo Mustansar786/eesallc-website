@@ -1,4 +1,5 @@
 import { EesaMark } from "@/components/brand/EesaLogo";
+import { getPracticePalette } from "@/data/palette";
 
 const diagrams: Record<string, { title: string; nodes: string[] }> = {
   "software-development": {
@@ -29,16 +30,24 @@ const diagrams: Record<string, { title: string; nodes: string[] }> = {
 
 export function ServiceDiagram({ slug }: { slug: string }) {
   const diagram = diagrams[slug] ?? diagrams["software-development"];
+  const palette = getPracticePalette(slug);
 
   return (
-    <div className="rounded-[28px] border border-line bg-navy-950 p-6 text-white">
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-teal">{diagram.title}</p>
+    <div
+      className="rounded-[28px] border border-white/10 p-6 text-white"
+      style={{ background: `linear-gradient(145deg, ${palette.from}, ${palette.to})` }}
+    >
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: palette.orb }}>
+        {diagram.title}
+      </p>
       <div className="mt-6 flex flex-col items-center gap-4">
         <EesaMark className="h-10" />
         <div className="grid w-full gap-3 sm:grid-cols-4">
           {diagram.nodes.map((node, index) => (
-            <div key={node} className="rounded-2xl bg-white/8 px-3 py-4 text-center" style={{ background: "rgba(255,255,255,0.08)" }}>
-              <p className="font-mono text-[10px] text-teal">0{index + 1}</p>
+            <div key={node} className="rounded-2xl px-3 py-4 text-center" style={{ background: "rgba(255,255,255,0.1)" }}>
+              <p className="font-mono text-[10px] tabular-nums" style={{ color: palette.chip }}>
+                0{index + 1}
+              </p>
               <p className="mt-1 text-sm font-medium">{node}</p>
             </div>
           ))}

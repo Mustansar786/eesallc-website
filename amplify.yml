@@ -3,7 +3,7 @@ frontend:
   phases:
     preBuild:
       commands:
-        - export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; if command -v nvm >/dev/null 2>&1; then nvm install 22 && nvm use 22; fi
+        - export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; NODE_MAJOR=$(node -p "process.versions.node.split('.')[0]" 2>/dev/null || echo 0); if [ "$NODE_MAJOR" -lt 22 ] && command -v nvm >/dev/null 2>&1; then nvm install 22 --no-default-packages || nvm install 22; nvm use 22; fi
         - node -v && npm -v
         - npm ci
     build:

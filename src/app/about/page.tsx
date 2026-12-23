@@ -35,9 +35,10 @@ export default function AboutPage() {
         title="EESA Information Technology LLC engineers software for businesses that need it to last."
         description="We are a technology partner for custom software, AI automation, cloud platforms, and enterprise systems. Our work is measured by clarity, reliability, and whether the client can operate what we deliver."
       />
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="band-white mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[28px] border border-line bg-white p-6">
+          <article className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6">
+            <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#2D62FF,#0EA5E9)]" />
             <h2 className="text-2xl font-semibold text-ink">What we stand for</h2>
             <p className="mt-3 text-sm leading-7 text-ink-secondary">
               EESA exists to turn operational intent into working systems: products, platforms,
@@ -46,7 +47,8 @@ export default function AboutPage() {
               technology as an isolated exercise.
             </p>
           </article>
-          <article className="rounded-[28px] border border-line bg-white p-6">
+          <article className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6">
+            <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#8B5CF6,#00D4B8)]" />
             <h2 className="text-2xl font-semibold text-ink">How we work</h2>
             <p className="mt-3 text-sm leading-7 text-ink-secondary">
               Engagements typically move through discovery, architecture, design, engineering, and
@@ -58,7 +60,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {principles.map((item) => (
-            <article key={item.title} className="rounded-[24px] bg-white p-5 border border-line">
+            <article key={item.title} className="rounded-[24px] border border-line bg-pearl p-5">
               <h3 className="font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-secondary">{item.copy}</p>
             </article>

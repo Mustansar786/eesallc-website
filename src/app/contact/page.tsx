@@ -22,8 +22,8 @@ export default function ContactPage() {
       />
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <aside className="space-y-4">
-          <div className="rounded-[28px] bg-navy-950 p-6 text-white">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-teal">Direct lines</p>
+          <div className="midnight-band rounded-[28px] p-6 text-white">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">Direct lines</p>
             <a href={siteConfig.phoneTel} className="mt-4 block text-2xl font-semibold">
               {siteConfig.phoneDisplay}
             </a>
@@ -31,7 +31,7 @@ export default function ContactPage() {
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy"
+              className="mt-3 inline-flex rounded-full bg-[linear-gradient(135deg,#16A34A_0%,#25D366_100%)] px-4 py-2 text-sm font-semibold text-white"
             >
               WhatsApp Us
             </a>

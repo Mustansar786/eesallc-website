@@ -36,7 +36,7 @@ export function Blueprints() {
   const current = blueprints.find((item) => item.id === active) ?? blueprints[0];
 
   return (
-    <section className="bg-white py-20">
+    <section className="band-ivory py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Selected solution blueprints"
@@ -51,7 +51,7 @@ export function Blueprints() {
               onClick={() => setActive(item.id)}
               className={cn(
                 "rounded-[24px] border p-5 text-left",
-                active === item.id ? "border-navy bg-navy text-white" : "border-line bg-ground",
+                active === item.id ? "border-transparent text-white btn-primary" : "border-line bg-white",
               )}
             >
               <p className="font-semibold">{item.title}</p>
@@ -62,7 +62,7 @@ export function Blueprints() {
           ))}
         </div>
         <div className="mt-6 rounded-[28px] border border-line bg-ground p-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-teal-deep">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electric">
             Concept interface
           </p>
           <h3 className="mt-2 text-xl font-semibold text-ink">{current.title}</h3>

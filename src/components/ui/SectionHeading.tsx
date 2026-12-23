@@ -20,17 +20,19 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]",
-            invert ? "text-teal" : "text-teal-deep",
+            "mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em]",
+            invert
+              ? "border-white/15 bg-white/5 text-cyan"
+              : "border-electric/20 bg-white/80 text-electric",
           )}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-teal" />
           {eyebrow}
         </p>
       ) : null}
       <h2
         className={cn(
-          "font-heading text-3xl font-semibold tracking-tight sm:text-4xl",
+          "font-heading text-3xl font-semibold tracking-[-0.03em] sm:text-4xl",
           invert ? "text-offwhite" : "text-ink",
         )}
       >

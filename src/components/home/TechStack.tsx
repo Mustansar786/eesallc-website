@@ -25,7 +25,7 @@ export function TechStack() {
             onClick={() => setFilter(item)}
             className={cn(
               "rounded-full px-3 py-1.5 text-sm",
-              filter === item ? "bg-navy text-white" : "bg-white text-ink-secondary border border-line",
+              filter === item ? "btn-primary text-white" : "bg-white text-ink-secondary border border-line",
             )}
           >
             {item}

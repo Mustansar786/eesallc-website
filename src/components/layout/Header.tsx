@@ -86,9 +86,9 @@ export function Header() {
       >
         <div
           className={cn(
-            "flex items-center justify-between gap-4 border border-transparent bg-white/85 px-4 py-3 backdrop-blur-md transition-all duration-300",
+            "flex items-center justify-between gap-4 border border-transparent bg-white/80 px-4 py-3 backdrop-blur-xl transition-all duration-300",
             scrolled
-              ? "rounded-full border-line shadow-[0_10px_40px_rgba(3,41,71,0.08)]"
+              ? "rounded-full border-electric/20 shadow-[0_12px_40px_rgba(45,98,255,0.12),inset_0_0_0_1px_rgba(45,98,255,0.12)]"
               : "rounded-none border-b-line",
           )}
         >
@@ -109,8 +109,8 @@ export function Header() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-ink-secondary transition hover:bg-ground hover:text-ink",
-                        expanded && "bg-ground text-ink",
+                        "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-ink-secondary transition hover:bg-mint hover:text-ink",
+                        expanded && "bg-mint text-ink",
                       )}
                       aria-expanded={expanded}
                       aria-controls={panelId}
@@ -134,8 +134,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-full px-3 py-2 text-sm font-medium transition hover:bg-ground hover:text-ink",
-                    active ? "text-ink" : "text-ink-secondary",
+                    "rounded-full px-3 py-2 text-sm font-medium transition hover:bg-mint hover:text-ink",
+                    active ? "bg-mint text-ink" : "text-ink-secondary",
                   )}
                 >
                   {item.label}
@@ -147,10 +147,10 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact/"
-              className="hidden items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white sm:inline-flex"
+              className="btn-primary hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white sm:inline-flex"
             >
               Let&apos;s Talk
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-teal" />
+              <span className="pulse-dot live-dot h-1.5 w-1.5 rounded-full" />
             </Link>
             <button
               type="button"
@@ -168,10 +168,10 @@ export function Header() {
             <motion.div
               id={mega === "services" ? servicesId : solutionsId}
               className="absolute left-3 right-3 top-[calc(100%-0.25rem)] hidden lg:block"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.18 }}
+              initial={{ opacity: 0, y: 10, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.99 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
               onMouseEnter={clearTimers}
             >
               <div className="mx-auto max-w-6xl pt-3">

@@ -30,7 +30,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
         >
           <button
             type="button"
-            className="absolute inset-0 bg-navy-950/40"
+            className="absolute inset-0 bg-navy-950/50"
             aria-label="Close menu"
             onClick={onClose}
           />
@@ -141,9 +141,9 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               <Link
                 href="/contact/"
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 rounded-full bg-navy py-2.5 text-sm font-semibold text-white"
+                className="btn-primary flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold text-white"
               >
-                Let&apos;s Talk <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+                Let&apos;s Talk <span className="pulse-dot live-dot h-1.5 w-1.5 rounded-full" />
               </Link>
             </div>
           </motion.aside>

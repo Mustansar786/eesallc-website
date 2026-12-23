@@ -13,13 +13,12 @@ type ButtonProps = {
 };
 
 const styles = {
-  primary:
-    "bg-navy text-white hover:bg-navy-800 shadow-[0_8px_24px_rgba(3,41,71,0.18)]",
-  secondary:
-    "bg-white text-navy border border-line hover:border-teal/50 hover:bg-mint/40",
-  ghost: "bg-transparent text-navy hover:bg-navy/5",
+  primary: "btn-primary text-white",
+  secondary: "btn-secondary",
+  ghost: "bg-transparent text-navy hover:bg-electric/5",
   light: "bg-white text-navy hover:bg-offwhite",
-  whatsapp: "bg-teal text-navy-950 hover:bg-teal-deep hover:text-white",
+  whatsapp:
+    "bg-[linear-gradient(135deg,#16A34A_0%,#25D366_100%)] text-white shadow-[0_12px_28px_-8px_rgba(37,211,102,0.55)] hover:brightness-105",
 };
 
 export function Button({
@@ -33,7 +32,7 @@ export function Button({
   disabled,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:opacity-60",
     styles[variant],
     className,
   );
