@@ -295,13 +295,7 @@ h3 {
 }
 
 .pulse-ring {
-  border: 1.5px solid rgba(11, 11, 12, 0.34);
-  opacity: 0;
-  animation: pulse-ring 3s ease-out infinite;
-}
-
-.pulse-ring-b {
-  animation-delay: 1.5s;
+  animation: pulse-ring 2.4s var(--ease) infinite;
 }
 
 .signal-packet {
@@ -388,16 +382,8 @@ h3 {
 }
 
 @keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-    border-color: rgba(11, 11, 12, 0.34);
-  }
-  100% {
-    transform: scale(1.65);
-    opacity: 0;
-    border-color: rgba(11, 11, 12, 0);
-  }
+  0% { transform: scale(0.86); opacity: 0.7; }
+  100% { transform: scale(1.18); opacity: 0; }
 }
 
 @keyframes packet-x {
@@ -429,8 +415,6 @@ h3 {
   .hb-flow,
   .core-ring,
   .pulse-ring,
-  .pulse-ring-a,
-  .pulse-ring-b,
   .signal-packet,
   .demo-tick,
   .sparkline,
