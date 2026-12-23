@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { useState } from "react";
 import {
   AppWindow,
@@ -111,7 +111,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
               const tint = tints[index % tints.length];
               const Icon = itemIcons[index % itemIcons.length];
               return (
-                <Link
+                <LocaleLink
                   key={item.slug}
                   href={`/services/${current.slug}/#${item.slug}`}
                   onClick={onNavigate}
@@ -129,14 +129,14 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                       {item.description}
                     </span>
                   </span>
-                </Link>
+                </LocaleLink>
               );
             })}
           </div>
         </div>
 
         <div className="mega-rail space-y-3 border-t border-[#e6e6ea] bg-[#fafafa] p-4 lg:border-s lg:border-t-0">
-          <Link
+          <LocaleLink
             href="/services/ai-automation/"
             onClick={onNavigate}
             className="block overflow-hidden rounded-[18px] border border-line bg-white transition hover:border-obsidian/20"
@@ -157,8 +157,8 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
               <p className="text-sm font-semibold text-ink">{messages.mega.aiBlueprint}</p>
               <p className="mt-1 text-xs font-medium text-ink">{messages.mega.seeBlueprint}</p>
             </div>
-          </Link>
-          <Link
+          </LocaleLink>
+          <LocaleLink
             href="/services/enterprise-solutions/"
             onClick={onNavigate}
             className="block overflow-hidden rounded-[18px] border border-line bg-white transition hover:border-obsidian/20"
@@ -179,19 +179,19 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
               <p className="text-sm font-semibold text-ink">{messages.mega.erpBlueprint}</p>
               <p className="mt-1 text-xs font-medium text-ink">{messages.mega.seeBlueprint}</p>
             </div>
-          </Link>
+          </LocaleLink>
           <div className="rounded-[18px] bg-obsidian p-4 text-white">
             <p className="text-sm font-semibold">{messages.mega.discovery}</p>
             <p className="mt-1 text-xs leading-5 text-white/70">
               {messages.mega.discoveryCopy}
             </p>
-            <Link
+            <LocaleLink
               href="/contact/"
               onClick={onNavigate}
               className="mega-keep-white mt-3 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink"
             >
               {messages.mega.contact} <ArrowRight className="rtl-flip h-3 w-3" />
-            </Link>
+            </LocaleLink>
           </div>
         </div>
       </div>
@@ -199,13 +199,13 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
         <p className="text-sm text-ink-secondary">
           {messages.mega.unsureService}
         </p>
-        <Link
+        <LocaleLink
           href="/contact/"
           onClick={onNavigate}
           className="btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
         >
           {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
-        </Link>
+        </LocaleLink>
       </div>
     </div>
   );

@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { usePathname, useRouter } from "next/navigation";
 import { Check, Globe } from "lucide-react";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import type { Locale } from "@/i18n/types";
+import { switchLocaleHref } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
 
 function subscribe() {
@@ -19,6 +21,8 @@ export function LanguageSwitcher({
   inline?: boolean;
 }) {
   const { locale, messages, setLocale } = usePreferences();
+  const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -64,6 +68,8 @@ export function LanguageSwitcher({
   const choose = (next: Locale) => {
     setLocale(next);
     setOpen(false);
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    router.push(switchLocaleHref(pathname || "/", next, hash));
   };
 
   if (inline) {
@@ -72,14 +78,14 @@ export function LanguageSwitcher({
         <button
           type="button"
           className={cn(locale === "en" && "is-active")}
-          onClick={() => setLocale("en")}
+          onClick={() => choose("en")}
         >
           English
         </button>
         <button
           type="button"
           className={cn(locale === "ar" && "is-active")}
-          onClick={() => setLocale("ar")}
+          onClick={() => choose("ar")}
         >
           العربية
         </button>

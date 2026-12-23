@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Phone, MessageCircle } from "lucide-react";
@@ -81,9 +81,9 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
               </button>
             </div>
           </div>
-          <Link href="/" onClick={onClose} className="block py-3 text-base font-medium">
+          <LocaleLink href="/" onClick={onClose} className="block py-3 text-base font-medium">
             {messages.mobile.home}
-          </Link>
+          </LocaleLink>
           <button
             type="button"
             className="flex w-full items-center justify-between py-3 text-base font-medium"
@@ -96,22 +96,22 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
           {servicesOpen ? (
             <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
               {localizedServices.map((service) => (
-                <Link
+                <LocaleLink
                   key={service.slug}
                   href={`/services/${service.slug}/`}
                   onClick={onClose}
                   className="block rounded-[12px] px-3 py-2 text-sm text-ink-secondary"
                 >
                   {service.title}
-                </Link>
+                </LocaleLink>
               ))}
-              <Link
+              <LocaleLink
                 href="/services/"
                 onClick={onClose}
                 className="block rounded-[12px] px-3 py-2 text-sm font-semibold text-ink"
               >
                 {messages.mobile.allServices}
-              </Link>
+              </LocaleLink>
             </div>
           ) : null}
           <button
@@ -126,33 +126,33 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
           {solutionsOpen ? (
             <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
               {localizedSolutions.map((solution) => (
-                <Link
+                <LocaleLink
                   key={solution.slug}
                   href={`/solutions/#${solution.slug}`}
                   onClick={onClose}
                   className="block rounded-xl px-3 py-2 text-sm text-ink-secondary"
                 >
                   {solution.title}
-                </Link>
+                </LocaleLink>
               ))}
-              <Link
+              <LocaleLink
                 href="/solutions/"
                 onClick={onClose}
                 className="block rounded-xl px-3 py-2 text-sm font-semibold text-ink"
               >
                 {messages.mobile.allSolutions}
-              </Link>
+              </LocaleLink>
             </div>
           ) : null}
-          <Link href="/industries/" onClick={onClose} className="block py-3 text-base font-medium">
+          <LocaleLink href="/industries/" onClick={onClose} className="block py-3 text-base font-medium">
             {messages.nav.industries}
-          </Link>
-          <Link href="/about/" onClick={onClose} className="block py-3 text-base font-medium">
+          </LocaleLink>
+          <LocaleLink href="/about/" onClick={onClose} className="block py-3 text-base font-medium">
             {messages.nav.about}
-          </Link>
-          <Link href="/contact/" onClick={onClose} className="block py-3 text-base font-medium">
+          </LocaleLink>
+          <LocaleLink href="/contact/" onClick={onClose} className="block py-3 text-base font-medium">
             {messages.nav.contact}
-          </Link>
+          </LocaleLink>
         </nav>
         <div className="space-y-2 border-t border-line p-4">
           <a
@@ -170,13 +170,13 @@ function MobileNavPanel({ onClose }: { onClose: () => void }) {
           >
             <MessageCircle className="h-4 w-4 text-ink" /> {messages.mobile.whatsapp}
           </a>
-          <Link
+          <LocaleLink
             href="/contact/"
             onClick={onClose}
             className="btn-primary flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold"
           >
             {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
-          </Link>
+          </LocaleLink>
         </div>
       </motion.aside>
     </motion.div>

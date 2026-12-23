@@ -1,0 +1,1 @@
+export const antiFlashScript = `(function(){try{var t=localStorage.getItem("eesa-theme");var theme=t==="dark"?"dark":"light";var path=location.pathname;var lang=path.startsWith("/ar")?"ar":"en";var d=document.documentElement;d.dataset.theme=theme;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";d.style.colorScheme=theme;}catch(e){}})();`;

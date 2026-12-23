@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { useEffect, useRef, useState } from "react";
 import {
   Bot,
@@ -177,12 +177,12 @@ export function StackedServices() {
                           </span>
                         ))}
                       </div>
-                      <Link
+                      <LocaleLink
                         href={`/services/${service.slug}/`}
                         className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-obsidian"
                       >
                         {extra.exploreService} {service.shortTitle}
-                      </Link>
+                      </LocaleLink>
                     </div>
                     <ServiceDemo id={service.id} />
                   </div>

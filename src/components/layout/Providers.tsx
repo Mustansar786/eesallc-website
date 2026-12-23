@@ -6,10 +6,17 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PreferencesProvider } from "@/components/layout/PreferencesProvider";
+import type { Locale } from "@/i18n/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  locale = "en",
+}: {
+  children: React.ReactNode;
+  locale?: Locale;
+}) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
@@ -34,7 +41,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <PreferencesProvider>
+    <PreferencesProvider locale={locale}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </PreferencesProvider>
   );

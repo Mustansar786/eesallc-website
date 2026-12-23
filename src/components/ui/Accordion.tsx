@@ -29,11 +29,14 @@ export function Accordion({ items }: { items: Item[] }) {
                 )}
               />
             </button>
-            {expanded ? (
-              <p className="px-5 pb-5 text-sm leading-7 text-ink-secondary sm:px-6">
-                {item.a}
-              </p>
-            ) : null}
+            <p
+              className={cn(
+                "px-5 pb-5 text-sm leading-7 text-ink-secondary sm:px-6",
+                !expanded && "hidden",
+              )}
+            >
+              {item.a}
+            </p>
           </div>
         );
       })}

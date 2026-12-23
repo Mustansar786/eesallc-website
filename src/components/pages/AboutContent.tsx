@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHero } from "@/components/pages/PageHero";
+import { RelatedLinks } from "@/components/pages/RelatedLinks";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { siteConfig } from "@/config/site";
 
@@ -41,6 +42,7 @@ export function AboutContent() {
           ))}
         </div>
       </section>
+      <RelatedLinks />
     </>
   );
 }

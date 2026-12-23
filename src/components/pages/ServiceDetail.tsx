@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { Accordion } from "@/components/ui/Accordion";
 import { PageHero } from "@/components/pages/PageHero";
+import { RelatedLinks } from "@/components/pages/RelatedLinks";
 import { ServiceDiagram } from "@/components/pages/ServiceDiagram";
 import { getServiceBySlug } from "@/data/services";
 import { industries } from "@/data/industries";
@@ -102,13 +103,13 @@ export function ServiceDetail({ slug }: { slug: string }) {
           <h2 className="text-2xl font-semibold text-ink">{messages.pages.relatedIndustries}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {related.map((industry) => (
-              <Link
+              <LocaleLink
                 key={industry.slug}
                 href={`/industries/#${industry.slug}`}
                 className="rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink-secondary hover:text-ink"
               >
                 {industry.title}
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>
@@ -123,15 +124,16 @@ export function ServiceDetail({ slug }: { slug: string }) {
           <p className="mt-2 max-w-2xl text-sm leading-7 text-white/70">
             {messages.pages.discussCopy}
           </p>
-          <Link
+          <LocaleLink
             href="/contact/"
             className="btn-white mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
           >
             {messages.nav.letsTalk}
             <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-          </Link>
+          </LocaleLink>
         </div>
       </section>
+      <RelatedLinks />
     </>
   );
 }

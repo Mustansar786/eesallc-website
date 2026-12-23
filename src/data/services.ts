@@ -112,6 +112,10 @@ export const services: ServiceCategory[] = [
         q: "Can you work with our in-house developers?",
         a: "Yes. Dedicated engineers and mixed squads are a core engagement model, with shared repositories, reviews, and delivery rituals.",
       },
+      {
+        q: "Do you build web and mobile applications in Dubai for UAE teams?",
+        a: "Yes. We engineer web applications, mobile applications, SaaS products, and APIs in Dubai for organisations in the UAE, GCC, and international markets.",
+      },
     ],
   },
   {
@@ -192,6 +196,10 @@ export const services: ServiceCategory[] = [
         q: "How do you keep AI outputs reliable?",
         a: "We combine retrieval, constrained tools, evaluation sets, and human approval for sensitive actions. Models assist; they do not silently own the process.",
       },
+      {
+        q: "Do you implement RAG, LLM integration, and agentic AI in Dubai?",
+        a: "Yes. We design RAG assistants, LLM integrations, and agentic workflows with retrieval, evaluation, and human approval where the process needs it.",
+      },
     ],
   },
   {
@@ -268,6 +276,10 @@ export const services: ServiceCategory[] = [
         q: "Can you work with an existing cloud setup?",
         a: "Yes. We audit the current estate, identify risk, and improve architecture without forcing an unnecessary rebuild.",
       },
+      {
+        q: "Do you work with AWS, Docker, and Kubernetes for UAE applications?",
+        a: "Yes. Cloud and DevOps work commonly includes AWS architecture, CI/CD, Docker, Kubernetes, monitoring, and documented handover.",
+      },
     ],
   },
   {
@@ -339,6 +351,10 @@ export const services: ServiceCategory[] = [
       {
         q: "Do you only design, or also implement?",
         a: "Both. Product engineering is strongest when design and frontend delivery stay connected.",
+      },
+      {
+        q: "Do you implement React and Next.js product interfaces?",
+        a: "Yes. UI/UX and product engineering includes design systems and React or Next.js front ends that stay connected to the product workflow.",
       },
     ],
   },
@@ -420,6 +436,22 @@ export const services: ServiceCategory[] = [
         q: "Do you provide Microsoft Dynamics 365, Sage, ERPNext, or Xero integration services?",
         a: "Yes. We provide integration services and custom connectivity platforms for supported ERP, CRM, and accounting systems, including Microsoft Dynamics 365, Sage, ERPNext, and Xero.",
       },
+      {
+        q: "Can you integrate Microsoft Dynamics 365 with other business systems?",
+        a: "Yes. Microsoft Dynamics 365 integration work maps the required records, then connects Dynamics 365 to finance, commerce, service, and reporting tools through APIs, webhooks, or custom middleware.",
+      },
+      {
+        q: "Do you provide Sage integration for Dubai and UAE organisations?",
+        a: "Yes. Sage integration covers the accounting and operational flows your team already uses, with reconciliation and audit logs where updates must stay traceable.",
+      },
+      {
+        q: "Can you connect ERPNext or Xero to third-party platforms?",
+        a: "Yes. ERPNext integration and Xero integration can link those systems to e-commerce, payments, banking, e-invoicing, logistics, CRM, and analytics tools.",
+      },
+      {
+        q: "When do you recommend custom middleware instead of a packaged connector?",
+        a: "Custom middleware is used when a packaged connector cannot cover the workflow, the retry rules, or the audit trail your operations team needs.",
+      },
     ],
   },
   {
@@ -491,6 +523,10 @@ export const services: ServiceCategory[] = [
       {
         q: "Do dedicated teams work in our tools?",
         a: "Yes. We work in your repositories, trackers, and communication channels, or set up a clean delivery environment if you prefer.",
+      },
+      {
+        q: "Can we hire dedicated developers in Dubai for a UAE roadmap?",
+        a: "Yes. Dedicated developers and squads can join a UAE, GCC, or international roadmap after alignment on stack, access, and priorities.",
       },
     ],
   },

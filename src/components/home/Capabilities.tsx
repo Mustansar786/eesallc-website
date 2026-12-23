@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { Bot, Cloud, Layers, Code2 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
@@ -33,7 +33,7 @@ export function Capabilities() {
         {messages.capabilities.pillars.map((pillar, index) => {
           const Icon = icons[index];
           return (
-            <Link
+            <LocaleLink
               key={pillar.title}
               href={hrefs[index]}
               className="tr-card rounded-[22px] bg-white p-6 transition hover:bg-[#fafafa]"
@@ -46,7 +46,7 @@ export function Capabilities() {
               </span>
               <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-ink">{pillar.title}</h3>
               <p className="mt-2 text-[15px] leading-6 text-ink-secondary">{pillar.copy}</p>
-            </Link>
+            </LocaleLink>
           );
         })}
       </div>

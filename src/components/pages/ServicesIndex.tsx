@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { PageHero } from "@/components/pages/PageHero";
+import { RelatedLinks } from "@/components/pages/RelatedLinks";
 import { services } from "@/data/services";
 import { getPracticePalette } from "@/data/palette";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
@@ -37,12 +38,12 @@ export function ServicesIndex() {
                       {localized.summary}
                     </p>
                   </div>
-                  <Link
+                  <LocaleLink
                     href={`/services/${service.slug}/`}
                     className="btn-primary inline-flex shrink-0 rounded-full px-4 py-2 text-sm font-semibold"
                   >
                     {messages.pages.viewService}
-                  </Link>
+                  </LocaleLink>
                 </div>
                 <details className="mt-5 rounded-[12px] bg-mist p-4">
                   <summary className="cursor-pointer text-sm font-semibold text-ink">
@@ -50,13 +51,13 @@ export function ServicesIndex() {
                   </summary>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {localized.items.map((item) => (
-                      <Link
+                      <LocaleLink
                         key={item.slug}
                         href={`/services/${service.slug}/#${item.slug}`}
                         className="rounded-[12px] bg-white px-3 py-2 text-sm text-ink-secondary hover:text-ink"
                       >
                         {item.title}
-                      </Link>
+                      </LocaleLink>
                     ))}
                   </div>
                 </details>
@@ -65,6 +66,7 @@ export function ServicesIndex() {
           })}
         </div>
       </section>
+      <RelatedLinks />
     </>
   );
 }

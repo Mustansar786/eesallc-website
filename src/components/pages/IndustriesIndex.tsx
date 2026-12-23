@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHero } from "@/components/pages/PageHero";
+import { RelatedLinks } from "@/components/pages/RelatedLinks";
 import { industries } from "@/data/industries";
 import { industryIcons } from "@/data/industryIcons";
 import { industryTints } from "@/data/palette";
@@ -62,6 +63,7 @@ export function IndustriesIndex() {
           })}
         </div>
       </section>
+      <RelatedLinks />
     </>
   );
 }

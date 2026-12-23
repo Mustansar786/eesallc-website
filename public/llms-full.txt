@@ -1,0 +1,90 @@
+# EESA Information Technology LLC — full summary
+
+## Identity
+
+- Display name: EESA Information Technology LLC
+- Short name: EESA
+- Legal name: E E S A INFORMATION TECHNOLOGY L.L.C S.O.C
+- Website: https://eesallc.com
+- Arabic site: https://eesallc.com/ar/
+- Location: Dubai, United Arab Emirates
+- Area served: United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, and international clients
+
+## Contact
+
+- General email: info@eesallc.com
+- Technical support: support@eesallc.com
+- Phone: +971 50 548 3855
+- Telephone link: tel:+971505483855
+- WhatsApp: https://wa.me/971505483855
+
+No street address, PO box, map coordinates, review scores, awards, client logos, or social media profiles are published on this site.
+
+## What EESA does
+
+EESA Information Technology LLC designs and engineers software for organisations that need production systems. Work covers custom software, web and mobile applications, AI automation, cloud platforms, product engineering, enterprise systems, and dedicated development teams.
+
+Languages: English and Arabic.
+
+## Service pillars
+
+1. Software Development & Engineering — custom software, web applications, mobile applications, SaaS products, APIs, and dedicated engineering teams.
+2. Artificial Intelligence & Automation — generative AI features, agentic workflows, RAG assistants, LLM integration, and governed chatbots.
+3. Cloud & DevOps Solutions — AWS architecture, migration, CI/CD, Docker, Kubernetes, monitoring, and cloud security.
+4. UI/UX & Product Engineering — product design, websites, SaaS and mobile interfaces, design systems, and React or Next.js front ends.
+5. Enterprise Solutions & Digital Transformation — ERP and CRM systems, Microsoft Dynamics 365, Sage, ERPNext, and Xero integration, plus custom connectivity.
+6. Dedicated Development & Technical Consulting — dedicated developers, squads, and architecture consulting.
+
+## ERP, CRM, and middleware
+
+EESA provides integration services and custom connectivity platforms for supported ERP, CRM, and accounting systems, including:
+
+- Microsoft Dynamics 365 integration
+- Sage integration
+- ERPNext integration
+- Xero integration
+- Custom middleware and third-party API connectivity
+
+Typical connections include e-commerce, payment gateways, banks, e-invoicing, logistics, CRM and marketing tools, and analytics or BI. Custom middleware is used when a packaged connector cannot cover the workflow, retry rules, or audit trail.
+
+## Industries
+
+EESA designs software, AI, and enterprise systems for real estate, healthcare, retail and e-commerce, financial services, logistics and transportation, hospitality, professional services, and technology companies.
+
+## Indexable pages
+
+English:
+
+- https://eesallc.com/
+- https://eesallc.com/services/
+- https://eesallc.com/services/software-development/
+- https://eesallc.com/services/ai-automation/
+- https://eesallc.com/services/cloud-devops/
+- https://eesallc.com/services/ui-ux-product-engineering/
+- https://eesallc.com/services/enterprise-solutions/
+- https://eesallc.com/services/dedicated-development/
+- https://eesallc.com/solutions/
+- https://eesallc.com/industries/
+- https://eesallc.com/about/
+- https://eesallc.com/contact/
+
+Arabic:
+
+- https://eesallc.com/ar/
+- https://eesallc.com/ar/services/
+- https://eesallc.com/ar/services/software-development/
+- https://eesallc.com/ar/services/ai-automation/
+- https://eesallc.com/ar/services/cloud-devops/
+- https://eesallc.com/ar/services/ui-ux-product-engineering/
+- https://eesallc.com/ar/services/enterprise-solutions/
+- https://eesallc.com/ar/services/dedicated-development/
+- https://eesallc.com/ar/solutions/
+- https://eesallc.com/ar/industries/
+- https://eesallc.com/ar/about/
+- https://eesallc.com/ar/contact/
+
+## Crawl files
+
+- Sitemap: https://eesallc.com/sitemap.xml
+- Robots: https://eesallc.com/robots.txt
+- Short LLM summary: https://eesallc.com/llms.txt

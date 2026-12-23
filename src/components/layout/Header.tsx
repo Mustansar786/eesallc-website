@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -13,6 +13,7 @@ import { MegaMenuServices } from "@/components/nav/MegaMenuServices";
 import { MegaMenuSolutions } from "@/components/nav/MegaMenuSolutions";
 import { MobileNav } from "@/components/nav/MobileNav";
 import { primaryNav } from "@/data/navigation";
+import { stripLocalePrefix } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
 
 type MegaKey = "services" | "solutions" | null;
@@ -104,9 +105,9 @@ export function Header() {
             scrolled ? "shadow-[inset_0_1px_#ffffffe6,0_30px_60px_-24px_#14141e4d]" : "",
           )}
         >
-          <Link href="/" aria-label="EESA home" className="inline-flex h-10 shrink-0 items-center leading-none" dir="ltr">
+          <LocaleLink href="/" aria-label="EESA home" className="inline-flex h-10 shrink-0 items-center leading-none" dir="ltr">
             <EesaLogo />
-          </Link>
+          </LocaleLink>
 
           <nav className="ms-5 hidden items-center gap-0.5 lg:flex" aria-label={messages.nav.primary}>
             {primaryNav
@@ -140,10 +141,11 @@ export function Header() {
                   );
                 }
 
-                const active = pathname.startsWith(item.href.replace(/\/$/, ""));
+                const barePath = stripLocalePrefix(pathname);
+                const active = barePath.startsWith(item.href.replace(/\/$/, ""));
 
                 return (
-                  <Link
+                  <LocaleLink
                     key={item.href}
                     href={item.href}
                     className={cn(
@@ -154,7 +156,7 @@ export function Header() {
                     )}
                   >
                     {navLabel(item.href, item.label)}
-                  </Link>
+                  </LocaleLink>
                 );
               })}
           </nav>
@@ -164,13 +166,13 @@ export function Header() {
           <div className="hdr-right">
             <LanguageSwitcher />
             <ThemeToggle />
-            <Link
+            <LocaleLink
               href="/contact/"
               className="btn-primary hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium sm:inline-flex"
             >
               {messages.nav.letsTalk}
               <span className="pulse-dot signal-dot h-2.5 w-2.5 rounded-full" />
-            </Link>
+            </LocaleLink>
             <button
               type="button"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line leading-none lg:hidden"

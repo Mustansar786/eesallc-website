@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { EesaLogo } from "@/components/brand/EesaLogo";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { footerNav } from "@/data/navigation";
@@ -52,12 +52,12 @@ export function Footer() {
             ))}
           </ol>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
+            <LocaleLink
               href="/contact/"
               className="btn-white inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold"
             >
               {messages.nav.letsTalk} <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
-            </Link>
+            </LocaleLink>
             <a
               href={siteConfig.whatsappUrl}
               target="_blank"
@@ -111,9 +111,9 @@ export function Footer() {
           <div>
             <p className="text-sm font-semibold">{messages.footer.contact}</p>
             <div className="mt-3 space-y-2 text-sm text-white/70">
-              <Link href="/contact/" className="block hover:text-white">
+              <LocaleLink href="/contact/" className="block hover:text-white">
                 {messages.footer.enquiry}
-              </Link>
+              </LocaleLink>
               {infoHref ? (
                 <a href={infoHref} dir="ltr" className="block hover:text-white">
                   {siteConfig.email}
@@ -162,9 +162,9 @@ function FooterColumn({
       <p className="text-sm font-semibold">{title}</p>
       <div className="mt-3 space-y-2">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className="block text-sm text-[#ffffffb8] hover:text-white">
+          <LocaleLink key={link.href} href={link.href} className="block text-sm text-[#ffffffb8] hover:text-white">
             {link.label}
-          </Link>
+          </LocaleLink>
         ))}
       </div>
     </div>

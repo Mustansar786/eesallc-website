@@ -1,7 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { PageHero } from "@/components/pages/PageHero";
+import { SolutionsFaq } from "@/components/pages/PageFaq";
+import { RelatedLinks } from "@/components/pages/RelatedLinks";
 import { solutions } from "@/data/solutions";
 import { getServiceBySlug } from "@/data/services";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
@@ -59,13 +61,13 @@ export function SolutionsIndex() {
                   {solution.relatedServices.map((slug) => {
                     const service = getServiceBySlug(slug);
                     return (
-                      <Link
+                      <LocaleLink
                         key={slug}
                         href={`/services/${slug}/`}
                         className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
                       >
                         {service ? localizeService(service, locale).shortTitle : extra.relatedService}
-                      </Link>
+                      </LocaleLink>
                     );
                   })}
                 </div>
@@ -74,6 +76,8 @@ export function SolutionsIndex() {
           })}
         </div>
       </section>
+      <SolutionsFaq />
+      <RelatedLinks />
     </>
   );
 }

@@ -340,6 +340,8 @@ export const en: Messages = {
       "Monitoring so finance and operations can see connector health.",
       "Custom middleware when packaged connectors cannot cover the workflow.",
     ],
+    solutionsFaq: "Solutions FAQ",
+    relatedLinks: "Related pages",
   },
   form: {
     fullName: "Full Name",
@@ -400,5 +402,7 @@ export const en: Messages = {
     copy: "The route may have moved. Return home or tell us what you were looking for.",
     home: "Home",
     contact: "Contact",
+    services: "Services",
+    solutions: "Solutions",
   },
 };

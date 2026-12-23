@@ -155,6 +155,8 @@ export type Messages = {
     connectivityTitle: string;
     connectivityCopy: string;
     connectivityPoints: [string, string, string, string];
+    solutionsFaq: string;
+    relatedLinks: string;
   };
   form: {
     fullName: string;
@@ -213,5 +215,7 @@ export type Messages = {
     copy: string;
     home: string;
     contact: string;
+    services: string;
+    solutions: string;
   };
 };

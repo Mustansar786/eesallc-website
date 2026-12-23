@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { Building2 } from "lucide-react";
 import { industries } from "@/data/industries";
 import { industryIcons } from "@/data/industryIcons";
@@ -26,7 +26,7 @@ export function IndustriesGrid() {
             const tint = industryTints[index % industryTints.length];
             const Icon = industryIcons[industry.slug] ?? Building2;
             return (
-              <Link
+              <LocaleLink
                 key={industry.slug}
                 href={`/industries/#${industry.slug}`}
                 className="tr-card rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
@@ -39,7 +39,7 @@ export function IndustriesGrid() {
                 </span>
                 <h3 className="mt-3 font-semibold tracking-[-0.02em] text-ink">{localized.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-secondary">{localized.summary}</p>
-              </Link>
+              </LocaleLink>
             );
           })}
         </div>

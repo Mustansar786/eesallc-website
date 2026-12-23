@@ -1,0 +1,38 @@
+# EESA Information Technology LLC
+
+EESA Information Technology LLC is a software development and AI company based in Dubai, United Arab Emirates. The legal name is E E S A INFORMATION TECHNOLOGY L.L.C S.O.C. The public website is https://eesallc.com.
+
+EESA serves organisations in the UAE, across the GCC (Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman), and international clients.
+
+## Contact
+
+- Email: info@eesallc.com
+- Support: support@eesallc.com
+- Phone: +971 50 548 3855
+- WhatsApp: https://wa.me/971505483855
+- Location: Dubai, UAE
+
+## Services
+
+- Software development and engineering, including web and mobile applications
+- Artificial intelligence and automation, including LLM, RAG, and agentic workflows
+- Cloud and DevOps, including AWS, Docker, and Kubernetes
+- UI/UX and product engineering
+- Enterprise solutions and digital transformation
+- Dedicated development teams and technical consulting
+
+## ERP, CRM, and connectivity
+
+EESA provides ERP and CRM integration services, including Microsoft Dynamics 365 integration, Sage integration, ERPNext integration, and Xero integration. Custom middleware and third-party API connectivity platforms are used when packaged connectors cannot cover the required workflow.
+
+## Key URLs
+
+- https://eesallc.com/
+- https://eesallc.com/services/
+- https://eesallc.com/services/enterprise-solutions/
+- https://eesallc.com/solutions/
+- https://eesallc.com/industries/
+- https://eesallc.com/about/
+- https://eesallc.com/contact/
+- Arabic: https://eesallc.com/ar/
+- Full summary: https://eesallc.com/llms-full.txt

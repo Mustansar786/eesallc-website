@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { cn } from "@/lib/utils";
 
 type ButtonProps = {
@@ -45,9 +45,9 @@ export function Button({
       );
     }
     return (
-      <Link href={href} className={classes}>
+      <LocaleLink href={href} className={classes}>
         {children}
-      </Link>
+      </LocaleLink>
     );
   }
 

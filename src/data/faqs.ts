@@ -1,3 +1,22 @@
+export const solutionFaqs = [
+  {
+    q: "How do EESA solutions differ from a single service engagement?",
+    a: "A solution starts from the business outcome, then combines the software, AI, cloud, and enterprise work needed to reach it. A service engagement can still be scoped to one practice when that is enough.",
+  },
+  {
+    q: "Can a solution include Microsoft Dynamics 365, Sage, ERPNext, or Xero?",
+    a: "Yes. When finance, sales, or operations already run on Microsoft Dynamics 365, Sage, ERPNext, or Xero, we design the surrounding software and custom middleware so those platforms stay connected to the rest of the estate.",
+  },
+  {
+    q: "Do you build custom ERP and CRM systems as well as integrations?",
+    a: "Yes. We build custom ERP and CRM platforms when packaged products do not fit, and we integrate existing ERP and CRM systems when they already match the process.",
+  },
+  {
+    q: "Where can a UAE or GCC team start a solutions conversation?",
+    a: "Email info@eesallc.com, call +971 50 548 3855, or message WhatsApp. Share the outcome, current systems, and any constraints around hosting or timeline.",
+  },
+];
+
 export const homeFaqs = [
   {
     q: "How does an engagement with EESA typically start?",

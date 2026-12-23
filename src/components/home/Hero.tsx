@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
 import { IntelligenceHub } from "@/components/home/IntelligenceHub";
 import { EesaMark } from "@/components/brand/EesaLogo";
+import { LocaleLink } from "@/components/layout/LocaleLink";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { getExtra } from "@/i18n/extra";
 
@@ -53,14 +54,14 @@ export function Hero() {
             ))}
           </ul>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
-            <a
+            <LocaleLink
               href="/contact/"
               className="btn-primary inline-flex h-[54px] items-center gap-2 rounded-full px-5 text-[15px] font-medium"
             >
               {messages.nav.letsTalk}
               <span className="pulse-dot signal-dot h-2.5 w-2.5 rounded-full" />
-            </a>
-            <a
+            </LocaleLink>
+            <LocaleLink
               href="/solutions/"
               className="hb-ghost inline-flex h-[54px] items-center gap-2 rounded-full px-4 text-[15px] font-medium"
             >
@@ -70,7 +71,7 @@ export function Hero() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#5b43b5]" />
               </span>
               {messages.hero.explore}
-            </a>
+            </LocaleLink>
           </div>
         </motion.div>
         <IntelligenceHub />

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { getMessages } from "@/i18n";
 import type { Locale, Messages, Theme } from "@/i18n/types";
+import { localeFromPath } from "@/lib/locale-path";
 
 const THEME_KEY = "eesa-theme";
 const LANG_KEY = "eesa-lang";
@@ -29,18 +30,22 @@ type PreferencesContextValue = Prefs & {
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 const listeners = new Set<() => void>();
-const serverPrefs: Prefs = { theme: "light", locale: "en" };
-let current: Prefs = serverPrefs;
+let current: Prefs = { theme: "light", locale: "en" };
 let hydrated = false;
 
-function readStoredPrefs(): Prefs {
+function readStoredTheme(): Theme {
   try {
-    const theme = window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
-    const locale = window.localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en";
-    return { theme, locale };
+    return window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   } catch {
-    return serverPrefs;
+    return "light";
   }
+}
+
+function readClientPrefs(): Prefs {
+  return {
+    theme: readStoredTheme(),
+    locale: localeFromPath(window.location.pathname),
+  };
 }
 
 function applyPrefs(prefs: Prefs) {
@@ -55,16 +60,31 @@ function emit() {
   listeners.forEach((listener) => listener());
 }
 
+function syncFromBrowser() {
+  const next = readClientPrefs();
+  if (next.theme !== current.theme || next.locale !== current.locale) {
+    current = next;
+    applyPrefs(current);
+    emit();
+  } else {
+    applyPrefs(current);
+  }
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!hydrated) {
-    current = readStoredPrefs();
+    current = readClientPrefs();
     hydrated = true;
     applyPrefs(current);
+  } else {
+    syncFromBrowser();
   }
+  const onNav = () => syncFromBrowser();
+  window.addEventListener("popstate", onNav);
   const onStorage = (event: StorageEvent) => {
     if (event.key === THEME_KEY || event.key === LANG_KEY || event.key === null) {
-      current = readStoredPrefs();
+      current = { ...current, theme: readStoredTheme() };
       applyPrefs(current);
       emit();
     }
@@ -73,42 +93,64 @@ function subscribe(listener: () => void) {
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("popstate", onNav);
   };
 }
 
 function getClientSnapshot() {
+  const locale = localeFromPath(window.location.pathname);
+  if (current.locale !== locale) {
+    current = { ...current, locale };
+  }
   return current;
 }
 
-function getServerSnapshot() {
-  return serverPrefs;
+function getEnglishServerSnapshot() {
+  return { theme: "light" as const, locale: "en" as const };
 }
 
-function persist(next: Prefs) {
-  current = next;
+function getArabicServerSnapshot() {
+  return { theme: "light" as const, locale: "ar" as const };
+}
+
+function persistTheme(theme: Theme) {
+  current = { ...current, theme };
   try {
-    window.localStorage.setItem(THEME_KEY, next.theme);
-    window.localStorage.setItem(LANG_KEY, next.locale);
+    window.localStorage.setItem(THEME_KEY, theme);
   } catch {
     /* ignore quota / private mode */
   }
-  applyPrefs(next);
+  applyPrefs(current);
   emit();
 }
 
-export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const prefs = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
+export function PreferencesProvider({
+  children,
+  locale = "en",
+}: {
+  children: ReactNode;
+  locale?: Locale;
+}) {
+  const prefs = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    locale === "ar" ? getArabicServerSnapshot : getEnglishServerSnapshot,
+  );
 
   const setTheme = useCallback((theme: Theme) => {
-    persist({ ...current, theme });
+    persistTheme(theme);
   }, []);
 
-  const setLocale = useCallback((locale: Locale) => {
-    persist({ ...current, locale });
+  const setLocale = useCallback((next: Locale) => {
+    try {
+      window.localStorage.setItem(LANG_KEY, next);
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   const toggleTheme = useCallback(() => {
-    persist({ ...current, theme: current.theme === "dark" ? "light" : "dark" });
+    persistTheme(current.theme === "dark" ? "light" : "dark");
   }, []);
 
   const value = useMemo<PreferencesContextValue>(
