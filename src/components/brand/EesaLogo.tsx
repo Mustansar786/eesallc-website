@@ -12,14 +12,11 @@ type EesaLogoProps = {
 function EesaMark({
   className,
   title,
-  variant = "light",
 }: {
   className?: string;
   title?: string;
   variant?: LogoVariant;
 }) {
-  const leftFill = variant === "dark" ? "#FFFFFF" : "#0B0B0C";
-
   return (
     <svg
       viewBox="0 0 118 72"
@@ -29,27 +26,15 @@ function EesaMark({
       aria-label={title}
     >
       {title ? <title>{title}</title> : null}
-      <rect x="0" y="0" width="72" height="72" rx="16" fill={leftFill} />
+      <rect x="0" y="0" width="72" height="72" rx="16" fill="#E8423E" fillOpacity={1} />
       <rect
         x="46"
         y="0"
         width="72"
         height="72"
         rx="16"
-        fill="#E8423E"
+        fill="#3AB5A0"
         fillOpacity={0.82}
-        stroke="#E8423E"
-        strokeOpacity={0.35}
-        strokeWidth={1.2}
-      />
-      <rect
-        x="52"
-        y="5"
-        width="58"
-        height="16"
-        rx="8"
-        fill="#FFFFFF"
-        fillOpacity={0.14}
       />
     </svg>
   );
@@ -62,14 +47,14 @@ export function EesaLogo({
   title = "EESA",
 }: EesaLogoProps) {
   if (variant === "icon") {
-    return <EesaMark className={cn("h-9", className)} title={title} variant="light" />;
+    return <EesaMark className={cn("h-9", className)} title={title} />;
   }
 
   const word = variant === "dark" ? "#FFFFFF" : "#0B0B0C";
 
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <EesaMark className={cn("h-8", markClassName)} variant={variant} />
+      <EesaMark className={cn("h-8", markClassName)} />
       <span
         className="relative font-heading text-[1.35rem] font-bold leading-none tracking-[0.16em]"
         style={{ color: word }}

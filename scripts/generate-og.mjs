@@ -25,19 +25,11 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <rect width="1200" height="630" fill="#0B0B0C"/>
   <circle cx="980" cy="120" r="180" fill="#E3261B" opacity="0.12"/>
   <g transform="translate(88,168) scale(1.7)">
-    <rect x="0" y="0" width="72" height="72" rx="14.5" fill="#FFFFFF"/>
-    <rect x="46" y="0" width="72" height="72" rx="14.5" fill="#E3261B"/>
-    <defs>
-      <clipPath id="left">
-        <rect x="0" y="0" width="72" height="72" rx="14.5"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#left)">
-      <rect x="46" y="0" width="72" height="72" rx="14.5" fill="#F4F4F6"/>
-    </g>
+    <rect x="0" y="0" width="72" height="72" rx="16" fill="#E8423E"/>
+    <rect x="46" y="0" width="72" height="72" rx="16" fill="#3AB5A0" fill-opacity="0.82"/>
   </g>
-  <text x="320" y="250" fill="#FFFFFF" font-family="Inter Tight, Arial, Helvetica, sans-serif" font-size="84" font-weight="700">EESA</text>
-  <circle cx="548" cy="188" r="7" fill="#E3261B"/>
+  <text x="320" y="250" fill="#FFFFFF" font-family="Inter Tight, Arial, Helvetica, sans-serif" font-size="84" font-weight="700" letter-spacing="13">EESA</text>
+  <circle cx="568" cy="188" r="7" fill="#E8423E"/>
   <text x="88" y="390" fill="#FFFFFF" font-family="Inter Tight, Arial, Helvetica, sans-serif" font-size="36" font-weight="600">Engineering the Future of Digital Business.</text>
   <text x="88" y="445" fill="#E3261B" font-family="Inter Tight, Arial, Helvetica, sans-serif" font-size="22">Software · AI · Cloud · Enterprise  |  UAE · GCC · International</text>
   <text x="88" y="540" fill="#FFFFFF" opacity="0.7" font-family="Inter Tight, Arial, Helvetica, sans-serif" font-size="20">E E S A INFORMATION TECHNOLOGY L.L.C S.O.C  ·  eesallc.com</text>

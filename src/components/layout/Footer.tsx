@@ -25,8 +25,8 @@ export function Footer() {
             </radialGradient>
           </defs>
           <circle cx="250" cy="130" r="120" fill="url(#eesa-footer-glow)" />
-          <rect x="70" y="48" width="168" height="168" rx="38" fill="none" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="10" />
-          <rect x="168" y="48" width="168" height="168" rx="38" fill="none" stroke="#E8423E" strokeOpacity="0.18" strokeWidth="10" />
+          <rect x="70" y="48" width="168" height="168" rx="38" fill="none" stroke="#E8423E" strokeOpacity="0.22" strokeWidth="10" />
+          <rect x="168" y="48" width="168" height="168" rx="38" fill="none" stroke="#3AB5A0" strokeOpacity="0.2" strokeWidth="10" />
         </svg>
       </div>
 
