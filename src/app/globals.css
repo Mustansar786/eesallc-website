@@ -98,9 +98,10 @@ h1 {
 }
 
 .hero-title {
-  font-size: clamp(44px, 7vw, 72px);
-  line-height: 1.02;
+  font-size: clamp(40px, 4.6vw, 62px);
+  line-height: 1;
   letter-spacing: -0.045em;
+  font-weight: 500;
 }
 
 h2 {
@@ -128,8 +129,12 @@ h3 {
 }
 
 .dot-grid {
-  background-image: radial-gradient(#0b0b0c24 1px, transparent 1px);
-  background-size: 23px 23px;
+  background-image: radial-gradient(#0b0b0c21 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-grid-mask {
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 38%, #000 42%, transparent 100%);
 }
 
 .ambient-hero,
@@ -178,6 +183,49 @@ h3 {
   animation: marquee 38s linear infinite;
 }
 
+.reel-track {
+  animation: reel 22s linear infinite;
+}
+
+.reel-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.hb-flow {
+  stroke-dasharray: 3 6;
+  animation: hb-flow 1.4s linear infinite;
+}
+
+.status-soft {
+  animation: status-soft 2.4s var(--ease) infinite;
+}
+
+.so-tab-bar {
+  transform: scaleX(0);
+  animation: so-tab-progress 7s linear forwards;
+}
+
+.so-tab-bar-paused {
+  animation-play-state: paused;
+}
+
+.dk-win {
+  animation: dk-win-in 0.38s var(--ease);
+}
+
+.dk-cursor {
+  animation: dk-cursor 4.8s var(--ease) infinite;
+}
+
+.sig-stroke {
+  stroke-dasharray: 180;
+  animation: sig-draw 2.6s var(--ease) infinite;
+}
+
+.dk-lane {
+  animation: dk-lane-in 0.45s var(--ease) both;
+}
+
 .core-ring {
   background: conic-gradient(from 0deg, #0b0b0c, #e3261b, #0b0b0c, #8a8c92, #0b0b0c);
   animation: spin-ring 10s linear infinite;
@@ -207,6 +255,45 @@ h3 {
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes reel {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes hb-flow {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes status-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+@keyframes so-tab-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes dk-win-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dk-cursor {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-28px, 18px); }
+}
+
+@keyframes sig-draw {
+  0% { stroke-dashoffset: 180; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes dk-lane-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse-dot {
@@ -259,14 +346,22 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
+  .reel-track,
   .pulse-dot,
   .signal-line,
+  .hb-flow,
   .core-ring,
   .pulse-ring,
   .signal-packet,
   .demo-tick,
   .sparkline,
   .float-card,
+  .status-soft,
+  .so-tab-bar,
+  .dk-win,
+  .dk-cursor,
+  .sig-stroke,
+  .dk-lane,
   .animate-pulse {
     animation: none !important;
   }

@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/pages/PageHero";
 import { industries } from "@/data/industries";
+import { industryIcons } from "@/data/industryIcons";
 import { industryTints } from "@/data/palette";
 import { createMetadata } from "@/lib/seo";
 
@@ -22,6 +23,7 @@ export default function IndustriesPage() {
         <div className="grid gap-5">
           {industries.map((industry, index) => {
             const tint = industryTints[index % industryTints.length];
+            const Icon = industryIcons[industry.slug];
             return (
               <article
                 key={industry.slug}
@@ -29,10 +31,10 @@ export default function IndustriesPage() {
                 className="scroll-mt-28 rounded-[22px] border border-line bg-white p-6"
               >
                 <span
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-[12px] font-semibold"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[11px]"
                   style={{ background: tint.bg, color: tint.ink }}
                 >
-                  {industry.title.slice(0, 1)}
+                  {Icon ? <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} /> : null}
                 </span>
                 <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">{industry.title}</h2>
                 <p className="mt-3 max-w-3xl text-[15px] leading-7 text-ink-secondary">

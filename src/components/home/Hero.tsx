@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Check, Sparkles } from "lucide-react";
 import { IntelligenceHub } from "@/components/home/IntelligenceHub";
+import { EesaMark } from "@/components/brand/EesaLogo";
 
 const highlights = [
   "Architecture before build",
@@ -14,42 +14,64 @@ const highlights = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-white">
-      <div className="dot-grid absolute inset-0 opacity-80" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:pb-20 lg:pt-16">
+      <div className="dot-grid hero-grid-mask absolute inset-0" />
+      <div className="relative mx-auto max-w-[1280px] px-4 pb-3 pt-3 sm:px-6 lg:pb-2 lg:pt-2">
         <motion.div
           className="mx-auto max-w-4xl text-center"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
         >
-          <p className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-ink-secondary">
+          <p className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[12.5px] font-medium text-ink-secondary">
             <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
             <span className="whitespace-nowrap">UAE · GCC · International Technology Partner</span>
           </p>
-          <h1 className="hero-title mt-6 font-heading text-[clamp(44px,7vw,72px)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink">
-            Engineering the Future of Digital Business
-            <span className="text-signal">.</span>
+          <h1 className="hero-title mt-2 font-heading font-medium leading-none tracking-[-0.045em] text-ink">
+            <span className="block">
+              Engineering the{" "}
+              <span className="mx-1 inline-flex h-[0.72em] w-[0.72em] translate-y-[0.06em] items-center justify-center rounded-[0.22em] bg-obsidian align-middle">
+                <EesaMark className="h-[0.42em] w-auto" />
+              </span>{" "}
+              Future of
+            </span>
+            <span className="mt-1 block">
+              <span className="mr-1.5 inline-flex h-[0.72em] w-[0.72em] translate-y-[0.06em] items-center justify-center rounded-[0.22em] bg-[#ece6ff] align-middle text-[#5b43b5]">
+                <Sparkles className="h-[0.38em] w-[0.38em]" strokeWidth={1.75} />
+              </span>
+              Digital Business
+              <span className="text-signal">.</span>
+            </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-[18px] leading-[1.6] text-ink-secondary">
-            We build intelligent software, AI-powered solutions and scalable digital products that
-            help businesses innovate, automate and grow.
+          <p className="mx-auto mt-2 max-w-[660px] text-[15.5px] leading-[1.35] text-[#55575c]">
+            We build intelligent software, AI-powered solutions and scalable digital products that help businesses innovate, automate and grow.
           </p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] text-ink-secondary">
+          <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13.5px] text-[#55575c]">
             {highlights.map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-ink" />
+              <li key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <Check className="h-3.5 w-3.5 text-ink" />
                 {item}
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href="/contact/">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/contact/"
+              className="btn-primary inline-flex h-[44px] items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold text-white"
+            >
               Let&apos;s Talk
               <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
-            </Button>
-            <Button href="/solutions/" variant="secondary">
+            </a>
+            <a
+              href="/solutions/"
+              className="btn-secondary inline-flex h-[44px] items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold"
+            >
+              <span className="flex items-center -space-x-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2f4fa8]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#22744a]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#5b43b5]" />
+              </span>
               Explore Our Solutions
-            </Button>
+            </a>
           </div>
         </motion.div>
         <IntelligenceHub />

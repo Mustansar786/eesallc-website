@@ -1,6 +1,52 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
+
+const demos = {
+  software: {
+    title: "Release board",
+    subtitle: "Build, review, and ship",
+    action: "Approve release →",
+    rows: ["Contract tests", "Preview deploy", "Security scan", "Release tagged"],
+    next: ["Confirm changelog", "Notify stakeholders"],
+  },
+  ai: {
+    title: "Agent run",
+    subtitle: "Retrieve, draft, review",
+    action: "Deploy agent →",
+    rows: ["Retrieve policy pack", "Draft grounded answer", "Route for review", "Human approval"],
+    next: ["Attach citations", "Publish to workspace"],
+  },
+  cloud: {
+    title: "Cluster health",
+    subtitle: "Pipeline and regions",
+    action: "Scale cluster →",
+    rows: ["Build image", "Run tests", "Security gate", "Promote release"],
+    next: ["Watch error budget", "Confirm handover"],
+  },
+  enterprise: {
+    title: "Ledger sync",
+    subtitle: "Invoices and approvals",
+    action: "Post batch →",
+    rows: ["INV-2041 posted", "INV-2042 matched", "INV-2043 review", "INV-2044 queued"],
+    next: ["Lock period", "Export audit pack"],
+  },
+  design: {
+    title: "System tokens",
+    subtitle: "Layout and components",
+    action: "Lock system →",
+    rows: ["Navigation shell", "Form layout", "Dashboard cards", "Empty states"],
+    next: ["Review contrast", "Publish library"],
+  },
+  dedicated: {
+    title: "Sprint board",
+    subtitle: "Queued to reviewed",
+    action: "Start sprint →",
+    rows: ["Auth module", "Billing hooks", "Admin roles", "Release notes"],
+    next: ["Assign reviewers", "Book sign-off"],
+  },
+} as const;
 
 function useCycle(length: number, ms = 1800) {
   const [index, setIndex] = useState(0);
@@ -12,167 +58,69 @@ function useCycle(length: number, ms = 1800) {
   return index;
 }
 
-export function ServiceDemo({ id }: { id: string }) {
-  if (id === "software") return <SoftwareDemo />;
-  if (id === "ai") return <AiDemo />;
-  if (id === "cloud") return <CloudDemo />;
-  if (id === "enterprise") return <EnterpriseDemo />;
-  if (id === "design") return <DesignDemo />;
-  return <DedicatedDemo />;
+function statusFor(index: number, step: number) {
+  if (index < step) return { label: "Done", className: "bg-obsidian text-white" };
+  if (index === step) return { label: "In progress", className: "bg-[#e3ecff] text-[#2f4fa8]" };
+  return { label: "Planned", className: "bg-[#f4f4f6] text-[#55575c]" };
 }
 
-function Shell({ title, chip, children }: { title: string; chip: string; children: React.ReactNode }) {
+export function ServiceDemo({ id }: { id: string }) {
+  const demo = demos[id as keyof typeof demos] ?? demos.software;
+  const step = useCycle(demo.rows.length);
+
   return (
-    <div className="relative min-h-[230px]">
-      <div className="float-card absolute right-0 top-0 w-[94%] rounded-[22px] bg-white p-4 text-ink shadow-xl">
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">{title}</p>
-          <span className="inline-flex items-center gap-1 rounded-full bg-mist px-2 py-0.5 text-[11px] font-medium text-ink">
-            {chip}
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+    <div className="relative min-h-[340px] pb-8">
+      <div className="relative rounded-[18px] bg-white p-5 pt-7 text-[#0b0b0c] shadow-[0_24px_60px_rgba(0,0,0,.35)]">
+        <span className="absolute -top-3 left-4 rounded-full bg-obsidian px-3 py-1 text-[11px] font-medium text-white shadow-lg">
+          Senior architect · Reviews every step
+        </span>
+        <div className="flex items-start gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-obsidian text-white">
+            <Check className="h-4 w-4" strokeWidth={1.75} />
           </span>
+          <div>
+            <p className="text-[15px] font-semibold">{demo.title}</p>
+            <p className="text-[12px] text-[#55575c]">{demo.subtitle}</p>
+          </div>
         </div>
-        <div className="mt-3">{children}</div>
+        <div className="mt-4 space-y-2">
+          {demo.rows.map((row, index) => {
+            const status = statusFor(index, step);
+            return (
+              <div
+                key={row}
+                className={`flex items-center justify-between rounded-[12px] px-3 py-2 text-[13px] ${
+                  index === step ? "bg-mist" : "bg-[#fafafa]"
+                }`}
+              >
+                <span>{row}</span>
+                <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${status.className}`}>
+                  {status.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-[12px] text-[#55575c]">
+          <span>Sign-off ready</span>
+          <span className="font-medium text-ink">Architecture review</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 -mt-5 ml-8 rounded-[16px] border border-[#e6e6ea] bg-white p-4 pb-8 text-[#0b0b0c] shadow-[0_20px_50px_rgba(0,0,0,.3)] sm:ml-14">
+        <p className="text-[13px] font-semibold">Next steps</p>
+        <div className="mt-2 space-y-2">
+          {demo.next.map((item) => (
+            <div key={item} className="rounded-[10px] bg-mist px-3 py-2 text-[12.5px] text-[#55575c]">
+              {item}
+            </div>
+          ))}
+        </div>
+        <span className="absolute -bottom-3 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink shadow-md">
+          {demo.action}
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
+        </span>
       </div>
     </div>
-  );
-}
-
-function SoftwareDemo() {
-  const step = useCycle(4);
-  const rows = ["Lint and typecheck", "Contract tests", "Preview deploy", "Release tagged"];
-  return (
-    <Shell title="Build pipeline" chip="Ship release">
-      <div className="space-y-2">
-        {rows.map((row, index) => (
-          <div key={row} className="flex items-center justify-between rounded-[12px] bg-mist px-3 py-2 text-[13px]">
-            <span>{row}</span>
-            <span className={index <= step ? "text-[#22744a]" : "text-ink-muted"}>
-              {index <= step ? "✓" : "·"}
-            </span>
-          </div>
-        ))}
-      </div>
-      <svg viewBox="0 0 180 36" className="mt-3 h-8 w-full" aria-hidden="true">
-        <polyline
-          className="sparkline"
-          fill="none"
-          stroke="#0b0b0c"
-          strokeWidth="2"
-          points="0,24 20,18 40,22 60,12 80,16 100,8 120,14 140,10 160,6 180,12"
-        />
-      </svg>
-    </Shell>
-  );
-}
-
-function AiDemo() {
-  const step = useCycle(4);
-  const rows = ["Retrieve policy pack", "Draft grounded answer", "Route for review", "Human approval"];
-  return (
-    <Shell title="Agent run log" chip="ai routing">
-      <div className="space-y-2">
-        {rows.map((row, index) => (
-          <div
-            key={row}
-            className={`rounded-[12px] px-3 py-2 text-[13px] ${index === step ? "bg-[#ece6ff] text-[#5b43b5]" : "bg-mist text-ink-secondary"}`}
-          >
-            {row}
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 flex items-center justify-between px-2">
-        {[0, 1, 2, 3].map((node) => (
-          <span
-            key={node}
-            className={`h-2.5 w-2.5 rounded-full ${node <= step ? "bg-signal" : "bg-line"}`}
-          />
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
-function CloudDemo() {
-  const step = useCycle(4, 1600);
-  const stages = ["Build", "Test", "Security", "Deploy"];
-  return (
-    <Shell title="Delivery pipeline" chip="Healthy">
-      <div className="grid grid-cols-4 gap-2">
-        {stages.map((stage, index) => (
-          <div key={stage} className="rounded-[12px] bg-mist px-2 py-3 text-center text-[11px] font-medium">
-            <span className={index <= step ? "text-ink" : "text-ink-muted"}>{stage}</span>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white">
-              <div
-                className="h-full rounded-full bg-[#23885a] transition-all duration-500"
-                style={{ width: index <= step ? "100%" : "18%" }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-3 text-[12px] text-ink-muted">Region health · me-central-1 · eu-west-1</p>
-    </Shell>
-  );
-}
-
-function EnterpriseDemo() {
-  const step = useCycle(3, 2000);
-  const rows = ["INV-2041 · posted", "INV-2042 · matched", "INV-2043 · awaiting approval"];
-  return (
-    <Shell title="Ledger sync" chip="Approve">
-      <div className="space-y-2">
-        {rows.map((row, index) => (
-          <div key={row} className="flex items-center justify-between rounded-[12px] bg-mist px-3 py-2 text-[13px]">
-            <span>{row}</span>
-            <span className={`h-4 w-8 rounded-full ${index <= step ? "bg-obsidian" : "bg-line"}`} />
-          </div>
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
-function DesignDemo() {
-  const step = useCycle(3, 1900);
-  const cards = ["Navigation shell", "Form layout", "Dashboard cards"];
-  return (
-    <Shell title="Component tokens" chip="In review">
-      <div className="grid gap-2">
-        {cards.map((card, index) => (
-          <div
-            key={card}
-            className={`rounded-[12px] border px-3 py-3 text-[13px] ${
-              index === step ? "border-obsidian bg-white" : "border-line bg-mist"
-            }`}
-          >
-            {card}
-          </div>
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
-function DedicatedDemo() {
-  const step = useCycle(3, 1700);
-  const cols = ["Queued", "In Progress", "Reviewed"];
-  return (
-    <Shell title="Sprint board" chip="Sign-off">
-      <div className="grid grid-cols-3 gap-2">
-        {cols.map((col, index) => (
-          <div key={col} className="rounded-[12px] bg-mist p-2">
-            <p className="text-[11px] font-medium text-ink-muted">{col}</p>
-            <div
-              className={`mt-2 rounded-[10px] px-2 py-3 text-[12px] ${
-                index === step ? "bg-white text-ink shadow-sm" : "bg-white/60 text-ink-muted"
-              }`}
-            >
-              Auth module
-            </div>
-          </div>
-        ))}
-      </div>
-    </Shell>
   );
 }

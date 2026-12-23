@@ -1,159 +1,195 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Bot, Check, Cpu, Workflow } from "lucide-react";
 import { EesaMark } from "@/components/brand/EesaLogo";
 import { statusPills } from "@/data/palette";
+import { cn } from "@/lib/utils";
 
-const prompts = [
-  "Automate multi-entity ERP approvals across finance and procurement.",
-  "Launch an AI support agent grounded in our policy documents.",
-  "Ship a SaaS analytics platform with tenant-ready architecture.",
-  "Migrate core applications to AWS with a documented handover.",
-];
+const tabs = [
+  { id: "web", label: "Web App", prompt: "Ship a tenant-ready SaaS analytics web app." },
+  { id: "ai", label: "AI Agent", prompt: "Launch a support agent grounded in policy docs." },
+  { id: "erp", label: "ERP", prompt: "Automate multi-entity ERP approvals." },
+] as const;
 
-const outputs = [
-  { title: "Architecture", lines: ["Domain map", "Service boundaries", "Risk notes"] },
-  { title: "Cloud deploy", lines: ["AWS topology", "CI/CD pipeline", "Observability"] },
-  { title: "Analytics", lines: ["Event model", "Dashboards", "Access roles"] },
-  { title: "Invoice sync", lines: ["ERP connector", "Approval flow", "Audit trail"] },
+const reelCards = [
+  { title: "Bank reconciliation", subtitle: "Ledger matched to statement lines", tone: "#e3ecff", ink: "#2f4fa8" },
+  { title: "Data pipeline", subtitle: "Events landed and quality-checked", tone: "#dff3e6", ink: "#22744a" },
+  { title: "Cloud release", subtitle: "Preview promoted after checks", tone: "#ece6ff", ink: "#5b43b5" },
+  { title: "E-invoice sync", subtitle: "Approval posted to finance", tone: "#fbefd4", ink: "#8a5a12" },
 ];
 
 const workflowRows = [
-  { label: "architecture mapped", pill: statusPills.active },
-  { label: "cloud deploy ready", pill: statusPills.done },
-  { label: "ai routing", pill: statusPills.create },
-  { label: "invoice sync queued", pill: statusPills.run },
+  { key: "api", label: "api · contract checks", pill: statusPills.active, status: "Live" },
+  { key: "rag", label: "rag · grounded retrieval", pill: statusPills.done, status: "Ready" },
+  { key: "cloud", label: "cloud · release train", pill: statusPills.create, status: "Queued" },
+  { key: "erp", label: "erp · invoice sync", pill: statusPills.run, status: "Review" },
 ];
 
 export function IntelligenceHub() {
-  const [promptIndex, setPromptIndex] = useState(0);
+  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("web");
   const [typed, setTyped] = useState("");
-  const [cardIndex, setCardIndex] = useState(0);
   const [rowIndex, setRowIndex] = useState(0);
+  const current = tabs.find((item) => item.id === tab) ?? tabs[0];
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      const id = window.setTimeout(() => setTyped(prompts[0]), 0);
+      const id = window.setTimeout(() => setTyped(current.prompt), 0);
       return () => window.clearTimeout(id);
     }
-    const full = prompts[promptIndex];
     let i = 0;
     const typer = window.setInterval(() => {
       i += 1;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) window.clearInterval(typer);
-    }, 28);
-    const next = window.setTimeout(() => {
-      setPromptIndex((value) => (value + 1) % prompts.length);
+      setTyped(current.prompt.slice(0, i));
+      if (i >= current.prompt.length) window.clearInterval(typer);
+    }, 26);
+    const cycle = window.setTimeout(() => {
+      setTab((value) => {
+        const index = tabs.findIndex((item) => item.id === value);
+        return tabs[(index + 1) % tabs.length].id;
+      });
     }, 4200);
     return () => {
       window.clearInterval(typer);
-      window.clearTimeout(next);
+      window.clearTimeout(cycle);
     };
-  }, [promptIndex]);
+  }, [current.prompt, tab]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      setCardIndex((value) => (value + 1) % outputs.length);
       setRowIndex((value) => (value + 1) % workflowRows.length);
-    }, 2600);
+    }, 2200);
     return () => window.clearInterval(id);
   }, []);
 
-  const card = outputs[cardIndex];
+  const loop = [...reelCards, ...reelCards];
 
   return (
-    <div className="relative mx-auto mt-12 max-w-6xl">
-      <div className="mb-4 flex justify-center">
-        <span className="rounded-full border border-line bg-white px-3 py-1 text-[12px] font-medium text-ink-secondary shadow-sm">
+    <div className="relative mx-auto mt-3 max-w-[1120px]">
+      <div className="mb-2 flex justify-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary shadow-sm">
+          <span className="flex items-center -space-x-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-obsidian text-white">
+              <Cpu className="h-3 w-3" strokeWidth={1.75} />
+            </span>
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#2f4fa8] text-white">
+              <Bot className="h-3 w-3" strokeWidth={1.75} />
+            </span>
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#22744a] text-white">
+              <Workflow className="h-3 w-3" strokeWidth={1.75} />
+            </span>
+          </span>
           EXPERTS · review every architecture
         </span>
       </div>
-      <div className="grid items-center gap-4 lg:grid-cols-[1fr_220px_1fr]">
-        <div className="rounded-[22px] border border-line bg-white p-4 shadow-[0_16px_40px_rgba(11,11,12,0.05)]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-            Request composer
-          </p>
-          <p className="mt-3 min-h-[4.5rem] text-[15px] leading-6 text-ink">
+
+      <div className="relative grid items-center gap-3 lg:grid-cols-[270px_minmax(0,1fr)_370px]">
+        <svg
+          className="pointer-events-none absolute inset-x-[250px] top-1/2 hidden h-8 -translate-y-1/2 lg:block"
+          viewBox="0 0 520 32"
+          aria-hidden="true"
+        >
+          <path d="M8 16 H200" className="hb-flow" stroke="#0b0b0c" strokeWidth="1.5" fill="none" />
+          <path d="M320 16 H512" className="hb-flow" stroke="#e3261b" strokeWidth="1.5" fill="none" />
+        </svg>
+
+        <div className="relative z-10 h-[120px] w-full rounded-[14px] border border-[#e4e4e8] bg-white/90 p-3 backdrop-blur lg:w-[270px]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex gap-1">
+              {tabs.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-[11px] font-medium",
+                    tab === item.id ? "bg-obsidian text-white" : "bg-mist text-ink-secondary",
+                  )}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#22744a]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#22744a]" />
+              Connected
+            </span>
+          </div>
+          <p className="mt-2.5 truncate rounded-[10px] bg-mist px-2.5 py-1.5 text-[12px] text-ink">
             {typed}
-            <span className="ml-0.5 inline-block h-4 w-px animate-pulse bg-obsidian align-middle" />
+            <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-obsidian align-middle" />
           </p>
-          <div className="mt-3 rounded-[12px] bg-mist px-3 py-2 font-mono text-[11px] text-ink-muted">
-            Routing to EESA ENGINE · architecture first
+          <p className="mt-2 font-mono text-[10px] text-ink-muted">Used EESA · Routed to senior engineer</p>
+        </div>
+
+        <div className="relative z-10 mx-auto flex h-[138px] w-[138px] items-center justify-center">
+          <span className="absolute -left-[86px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
+            FROM YOUR BRIEF
+          </span>
+          <span className="absolute -right-[58px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
+            SHIPPED
+          </span>
+          <span className="pulse-ring absolute inset-0 rounded-full border border-signal/25" />
+          <span className="absolute inset-[6px] rounded-full border border-line" />
+          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border border-line bg-white">
+            <EesaMark className="h-6" />
+            <p className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-ink">EESA ENGINE</p>
+            <p className="mt-0.5 text-[10px] text-ink-muted">engineers + AI</p>
           </div>
         </div>
 
-        <div className="relative mx-auto flex h-[220px] w-[220px] items-center justify-center">
-          <div className="core-ring absolute inset-3 rounded-full opacity-80" />
-          <div className="absolute inset-[18px] rounded-full bg-white" />
-          <span className="pulse-ring absolute h-[168px] w-[168px] rounded-full border border-signal/30" />
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 220 220" aria-hidden="true">
-            <path d="M8 110 H46" className="signal-line" stroke="#0b0b0c" strokeWidth="2" fill="none" />
-            <path d="M174 110 H212" className="signal-line" stroke="#e3261b" strokeWidth="2" fill="none" />
-            <path d="M110 8 V46" className="signal-line" stroke="#0b0b0c" strokeWidth="2" fill="none" />
-            <path d="M110 174 V212" className="signal-line" stroke="#e3261b" strokeWidth="2" fill="none" />
-          </svg>
-          <span className="signal-packet absolute left-[10px] top-[106px] h-2 w-2 rounded-full bg-obsidian" />
-          <span className="signal-packet absolute right-[10px] top-[106px] h-2 w-2 rounded-full bg-signal [animation-direction:reverse]" />
-          <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-full border border-line bg-white shadow-[0_0_0_10px_rgba(227,38,27,0.06)]">
-            <EesaMark className="h-8" />
-            <p className="mt-2 font-mono text-[10px] tracking-[0.16em] text-ink">EESA ENGINE</p>
-            <span className="pulse-dot mt-1 h-1.5 w-1.5 rounded-full bg-signal" />
-          </div>
-        </div>
-
-        <div className="rounded-[22px] border border-line bg-white p-4 shadow-[0_16px_40px_rgba(11,11,12,0.05)]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-            Output preview
-          </p>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="mt-3"
-            >
-              <p className="text-lg font-semibold text-ink">{card.title}</p>
-              <ul className="mt-3 space-y-2">
-                {card.lines.map((line) => (
-                  <li
-                    key={line}
-                    className="flex items-center justify-between rounded-[12px] bg-mist px-3 py-2 text-sm text-ink-secondary"
+        <div className="reel-mask relative z-10 h-[120px] overflow-hidden px-2 lg:w-[370px]">
+          <div className="reel-track flex h-full w-max items-center gap-2.5">
+            {loop.map((card, index) => (
+              <article
+                key={`${card.title}-${index}`}
+                className="flex h-[104px] w-[168px] shrink-0 flex-col rounded-[12px] border border-line bg-white p-2.5 shadow-sm"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-[7px]"
+                    style={{ background: card.tone, color: card.ink }}
                   >
-                    {line}
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
+                    <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                  </span>
+                  <span className="flex gap-0.5">
+                    <span className="h-1.5 w-4 rounded-full" style={{ background: card.tone }} />
+                    <span className="h-1.5 w-2.5 rounded-full bg-mist" />
+                  </span>
+                </div>
+                <p className="mt-2 text-[12.5px] font-semibold leading-4 text-ink">✓ {card.title}</p>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-ink-muted">{card.subtitle}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[22px] border border-line bg-white">
-        <div className="border-b border-line px-4 py-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-            AI & engineering workflows
+      <div className="mx-auto mt-1.5 max-w-[380px] rounded-[12px] border border-[#e4e4e8] bg-white/95 px-3 py-1.5 shadow-sm">
+        <div className="flex items-center justify-between">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-ink">
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
+            AI & ENGINEERING WORKFLOWS
           </p>
+          <p className="font-mono text-[10px] text-ink-muted">4 WORKFLOWS</p>
         </div>
-        <div className="divide-y divide-line">
+        <div className="mt-1.5 space-y-1">
           {workflowRows.map((row, index) => (
             <div
-              key={row.label}
-              className={`flex items-center justify-between px-4 py-3 text-sm ${
-                index === rowIndex ? "bg-mist" : "bg-white"
-              }`}
+              key={row.key}
+              className={cn(
+                "flex items-center justify-between rounded-[8px] px-1.5 py-[2px]",
+                index === rowIndex ? "bg-mist" : "",
+              )}
             >
-              <span className="text-ink">{row.label}</span>
+              <span className="font-mono text-[11px] text-ink-secondary">{row.label}</span>
               <span
-                className="rounded-full px-2.5 py-1 text-[12px] font-medium"
+                className="status-soft rounded-full px-2 py-0.5 text-[10px] font-medium"
                 style={{ background: row.pill.bg, color: row.pill.ink }}
               >
-                {index === rowIndex ? "live" : "queued"}
+                {index === rowIndex ? "Active" : row.status}
               </span>
             </div>
           ))}

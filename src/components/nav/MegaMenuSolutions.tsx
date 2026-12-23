@@ -2,11 +2,24 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Building2,
+  Cloud,
+  Layers,
+  RefreshCw,
+  Rocket,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { solutions } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import { industryTints } from "@/data/palette";
 import { cn } from "@/lib/utils";
+
+const solutionIcons: LucideIcon[] = [Bot, Building2, Rocket, Layers, Workflow, Cloud, RefreshCw];
+const outcomeIcons: LucideIcon[] = [Workflow, Layers, RefreshCw, Cloud];
 
 export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
   const [active, setActive] = useState(solutions[0].slug);
@@ -16,8 +29,10 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
     <div className="overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_24px_60px_rgba(11,11,12,0.1)]">
       <div className="grid gap-0 lg:grid-cols-[260px_minmax(0,1fr)_280px]">
         <div className="border-b border-line bg-mist p-3 lg:border-b-0 lg:border-r">
-          {solutions.map((solution) => {
+          {solutions.map((solution, index) => {
             const selected = solution.slug === active;
+            const Icon = solutionIcons[index % solutionIcons.length];
+            const tint = industryTints[index % industryTints.length];
             return (
               <button
                 key={solution.slug}
@@ -25,11 +40,17 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
                 onMouseEnter={() => setActive(solution.slug)}
                 onFocus={() => setActive(solution.slug)}
                 className={cn(
-                  "mb-1 flex w-full rounded-[12px] px-3 py-2.5 text-left text-[14px] font-semibold text-ink transition",
+                  "mb-1 flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition",
                   selected ? "bg-[#e3ecff]" : "hover:bg-white",
                 )}
               >
-                {solution.title}
+                <span
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
+                  style={{ background: tint.bg, color: tint.ink }}
+                >
+                  <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+                </span>
+                <span className="text-[14px] font-semibold text-ink">{solution.title}</span>
               </button>
             );
           })}
@@ -38,58 +59,74 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
           <p className="text-[13px] font-medium text-ink-muted">Business outcomes</p>
           <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-ink">{current.title}</h3>
           <p className="mt-1 text-sm leading-6 text-ink-secondary">{current.summary}</p>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid gap-x-3 sm:grid-cols-2">
             {current.outcomes.map((outcome, index) => {
               const tint = industryTints[index % industryTints.length];
+              const Icon = outcomeIcons[index % outcomeIcons.length];
               return (
                 <Link
                   key={outcome}
                   href={`/solutions/#${current.slug}`}
                   onClick={onNavigate}
-                  className="flex gap-3 rounded-[12px] border border-transparent px-3 py-2.5 transition hover:border-line hover:bg-mist"
+                  className="flex gap-3 border-b border-[#f0f0f3] px-1 py-2.5 transition hover:bg-mist"
                 >
                   <span
-                    className="mt-0.5 h-8 w-8 shrink-0 rounded-[10px]"
-                    style={{ background: tint.bg }}
-                  />
-                  <span className="text-sm font-medium text-ink">{outcome}</span>
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
+                    style={{ background: tint.bg, color: tint.ink }}
+                  >
+                    <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-medium text-ink">{outcome}</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-ink-muted">
+                      Outcome mapped before build
+                    </span>
+                  </span>
                 </Link>
               );
             })}
           </div>
         </div>
         <div className="space-y-3 border-t border-line bg-mist p-4 lg:border-l lg:border-t-0">
-          <div className="rounded-[22px] border border-line bg-white p-4">
-            <p className="text-[12px] font-medium text-ink-muted">Industries</p>
-            <div className="mt-3 space-y-1.5">
-              {industries.slice(0, 5).map((industry) => (
-                <Link
-                  key={industry.slug}
-                  href={`/industries/#${industry.slug}`}
-                  onClick={onNavigate}
-                  className="block rounded-[12px] px-2 py-1.5 text-sm text-ink-secondary hover:bg-mist hover:text-ink"
-                >
-                  {industry.title}
-                </Link>
-              ))}
+          <Link
+            href="/industries/"
+            onClick={onNavigate}
+            className="block overflow-hidden rounded-[18px] border border-line bg-white"
+          >
+            <div className="relative h-[72px] bg-[#12151f] p-3">
+              <div className="absolute right-3 top-3 h-9 w-9 rounded-full bg-[#3d5fd0]/30" />
+              <div className="mt-6 grid grid-cols-4 gap-1.5">
+                <span className="h-6 rounded-[6px] bg-white/10" />
+                <span className="h-6 rounded-[6px] bg-[#2f4fa8]/50" />
+                <span className="h-6 rounded-[6px] bg-white/10" />
+                <span className="h-6 rounded-[6px] bg-[#e3261b]/30" />
+              </div>
             </div>
-            <Link
-              href="/industries/"
-              onClick={onNavigate}
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ink"
-            >
-              All industries <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-          <div className="rounded-[22px] border border-line bg-white p-4">
-            <p className="text-[12px] font-medium text-ink-muted">Delivery</p>
-            <p className="mt-2 text-sm font-semibold text-ink">Architecture before build</p>
-            <p className="mt-1 text-xs leading-5 text-ink-muted">
-              We map the outcome, systems, and constraints before a delivery plan is locked.
-            </p>
-          </div>
-          <div className="rounded-[22px] bg-obsidian p-4 text-white">
-            <p className="text-sm font-semibold">FREE 30-minute discovery call →</p>
+            <div className="p-3">
+              <p className="text-sm font-semibold text-ink">Industry delivery map</p>
+              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+            </div>
+          </Link>
+          <Link
+            href="/solutions/"
+            onClick={onNavigate}
+            className="block overflow-hidden rounded-[18px] border border-line bg-white"
+          >
+            <div className="relative h-[72px] bg-[#15131c] p-3">
+              <div className="absolute right-3 top-3 h-9 w-9 rounded-full bg-[#6d4fd6]/30" />
+              <div className="mt-6 grid grid-cols-3 gap-1.5">
+                <span className="h-6 rounded-[6px] bg-[#5b43b5]/45" />
+                <span className="h-6 rounded-[6px] bg-white/10" />
+                <span className="h-6 rounded-[6px] bg-white/10" />
+              </div>
+            </div>
+            <div className="p-3">
+              <p className="text-sm font-semibold text-ink">Architecture before build</p>
+              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+            </div>
+          </Link>
+          <div className="rounded-[18px] bg-obsidian p-4 text-white">
+            <p className="text-sm font-semibold">FREE · 30-minute discovery call</p>
             <p className="mt-1 text-xs leading-5 text-white/70">
               Share the business outcome and we will recommend the right combination of services.
             </p>
@@ -100,6 +137,18 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
             >
               Let&apos;s Talk
             </Link>
+          </div>
+          <div className="space-y-1">
+            {industries.slice(0, 4).map((industry) => (
+              <Link
+                key={industry.slug}
+                href={`/industries/#${industry.slug}`}
+                onClick={onNavigate}
+                className="flex items-center gap-1 text-sm text-ink-secondary hover:text-ink"
+              >
+                {industry.title} <ArrowRight className="h-3 w-3" />
+              </Link>
+            ))}
           </div>
         </div>
       </div>

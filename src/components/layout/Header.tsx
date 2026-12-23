@@ -78,12 +78,12 @@ export function Header() {
     <header className="sticky top-0 z-50">
       <div
         ref={wrapRef}
-        className="relative mx-auto max-w-7xl px-3 pt-3"
+        className="relative mx-auto max-w-[1280px] px-3 pt-3"
         onMouseLeave={scheduleClose}
       >
         <div
           className={cn(
-            "flex items-center justify-between gap-4 rounded-full border border-line bg-white/90 px-4 py-2.5 backdrop-blur-xl transition-all duration-[280ms]",
+            "flex h-[56px] items-center rounded-full border border-[#e4e4e8] bg-white/92 px-3.5 backdrop-blur-md transition-all duration-[280ms]",
             scrolled ? "shadow-[0_10px_30px_rgba(11,11,12,0.06)]" : "",
           )}
         >
@@ -91,7 +91,7 @@ export function Header() {
             <EesaLogo />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav className="ml-3 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
             {primaryNav
               .filter((item) => item.href !== "/")
               .map((item) => {
@@ -106,8 +106,10 @@ export function Header() {
                       <button
                         type="button"
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-medium text-ink-secondary transition hover:bg-mist hover:text-ink",
-                          expanded && "bg-mist text-ink",
+                          "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[14.5px] font-medium text-ink-secondary transition hover:text-ink",
+                          expanded
+                            ? "border-[#0b0b0c] bg-white text-ink"
+                            : "border-transparent hover:bg-mist",
                         )}
                         aria-expanded={expanded}
                         aria-controls={panelId}
@@ -128,8 +130,10 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "rounded-full px-3 py-2 text-[15px] font-medium transition hover:bg-mist hover:text-ink",
-                      active ? "bg-mist text-ink" : "text-ink-secondary",
+                      "rounded-full border px-3 py-1.5 text-[14.5px] font-medium transition hover:text-ink",
+                      active
+                        ? "border-[#0b0b0c] bg-white text-ink"
+                        : "border-transparent text-ink-secondary hover:bg-mist",
                     )}
                   >
                     {item.label}
@@ -138,10 +142,12 @@ export function Header() {
               })}
           </nav>
 
+          <div className="flex-1" />
+
           <div className="flex items-center gap-2">
             <Link
               href="/contact/"
-              className="btn-primary hidden items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold text-white sm:inline-flex"
+              className="btn-primary hidden h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white sm:inline-flex"
             >
               Let&apos;s Talk
               <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
@@ -168,7 +174,7 @@ export function Header() {
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
               onMouseEnter={clearTimers}
             >
-              <div className="mx-auto max-w-7xl pt-3">
+              <div className="mx-auto max-w-[1280px] pt-3">
                 {mega === "services" ? (
                   <MegaMenuServices onNavigate={() => setMega(null)} />
                 ) : (

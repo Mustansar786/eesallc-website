@@ -40,7 +40,7 @@ export function Footer() {
             Share the outcome, constraints, and current tools. We will help you map a practical
             architecture for software, AI, cloud, or enterprise operations.
           </p>
-          <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-white/75">
+          <ol className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-white/75 lg:flex-nowrap">
             {steps.map((step, index) => (
               <li key={step.n} className="flex items-center gap-2 whitespace-nowrap">
                 <span className="font-mono text-[12px] tabular-nums text-white/50">{step.n}</span>

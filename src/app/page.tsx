@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { TechMarquee } from "@/components/home/TechMarquee";
 import { Capabilities } from "@/components/home/Capabilities";
 import { StackedServices } from "@/components/home/StackedServices";
+import { DepartmentDesktopShowcase } from "@/components/home/DepartmentDesktopShowcase";
 import { AiSpotlight } from "@/components/home/AiSpotlight";
 import { EnterpriseMatrix } from "@/components/home/EnterpriseMatrix";
 import { Approach } from "@/components/home/Approach";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <TechMarquee />
       <Capabilities />
       <StackedServices />
+      <DepartmentDesktopShowcase />
       <AiSpotlight />
       <EnterpriseMatrix />
       <Approach />

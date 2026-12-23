@@ -3,13 +3,21 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  AppWindow,
+  ArrowRight,
   Bot,
+  Boxes,
   Cloud,
   Code2,
+  Database,
   Layers,
   Palette,
+  Plug,
+  RefreshCw,
+  Smartphone,
   Users,
-  ArrowRight,
+  Workflow,
+  type LucideIcon,
 } from "lucide-react";
 import { services } from "@/data/services";
 import { getPracticePalette } from "@/data/palette";
@@ -24,6 +32,27 @@ const icons = {
   dedicated: Users,
 };
 
+const itemIcons: LucideIcon[] = [
+  Code2,
+  AppWindow,
+  Smartphone,
+  Boxes,
+  Layers,
+  Database,
+  Plug,
+  Cloud,
+  RefreshCw,
+  Users,
+  Workflow,
+];
+
+const tints = [
+  { bg: "#e3ecff", ink: "#2f4fa8" },
+  { bg: "#dff3e6", ink: "#22744a" },
+  { bg: "#ece6ff", ink: "#5b43b5" },
+  { bg: "#fbefd4", ink: "#8a5a12" },
+];
+
 export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
   const [active, setActive] = useState(services[0].id);
   const current = services.find((service) => service.id === active) ?? services[0];
@@ -31,8 +60,8 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_24px_60px_rgba(11,11,12,0.1)]">
-      <div className="grid gap-0 lg:grid-cols-[300px_minmax(0,1fr)_260px]">
-        <div className="border-b border-line bg-mist p-3 lg:min-w-[300px] lg:border-b-0 lg:border-r">
+      <div className="grid gap-0 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
+        <div className="border-b border-line bg-mist p-3 lg:border-b-0 lg:border-r">
           {services.map((service) => {
             const Icon = icons[service.id as keyof typeof icons];
             const selected = service.id === active;
@@ -49,10 +78,10 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                 )}
               >
                 <span
-                  className="mt-0.5 rounded-[10px] p-2"
+                  className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-[10px]"
                   style={{ background: palette.iconBg, color: palette.ink }}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
                   <span className="block whitespace-nowrap text-[14px] font-semibold text-ink">
@@ -69,31 +98,33 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
 
         <div className="p-5">
           <p className="text-[13px] font-medium" style={{ color: currentPalette.ink }}>
-            {current.letter} · {current.shortTitle}
+            {current.shortTitle}
           </p>
           <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-ink">{current.title}</h3>
           <p className="mt-1 text-sm leading-6 text-ink-secondary">{current.summary}</p>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid gap-x-3 sm:grid-cols-2">
             {current.items.map((item, index) => {
-              const tints = [
-                { bg: "#e3ecff", ink: "#2f4fa8" },
-                { bg: "#dff3e6", ink: "#22744a" },
-                { bg: "#ece6ff", ink: "#5b43b5" },
-                { bg: "#fbefd4", ink: "#8a5a12" },
-              ];
               const tint = tints[index % tints.length];
+              const Icon = itemIcons[index % itemIcons.length];
               return (
                 <Link
                   key={item.slug}
                   href={`/services/${current.slug}/#${item.slug}`}
                   onClick={onNavigate}
-                  className="flex gap-3 rounded-[12px] border border-transparent px-3 py-2.5 transition hover:border-line hover:bg-mist"
+                  className="flex gap-3 border-b border-[#f0f0f3] px-1 py-2.5 transition hover:bg-mist"
                 >
                   <span
-                    className="mt-0.5 h-8 w-8 shrink-0 rounded-[10px]"
-                    style={{ background: tint.bg }}
-                  />
-                  <span className="text-sm font-medium leading-5 text-ink">{item.title}</span>
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
+                    style={{ background: tint.bg, color: tint.ink }}
+                  >
+                    <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium leading-5 text-ink">{item.title}</span>
+                    <span className="mt-0.5 block truncate text-xs leading-5 text-ink-muted">
+                      {item.description}
+                    </span>
+                  </span>
                 </Link>
               );
             })}
@@ -104,27 +135,49 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
           <Link
             href="/services/ai-automation/"
             onClick={onNavigate}
-            className="block rounded-[22px] border border-line bg-white p-4 transition hover:border-obsidian/20"
+            className="block overflow-hidden rounded-[18px] border border-line bg-white transition hover:border-obsidian/20"
           >
-            <p className="text-[12px] font-medium text-ink-muted">Blueprint</p>
-            <p className="mt-2 text-sm font-semibold text-ink">AI Agents & Automation Blueprint</p>
-            <p className="mt-1 text-xs leading-5 text-ink-muted">
-              Map assistants, retrieval, and workflow steps before a build starts.
-            </p>
+            <div className="relative h-[78px] bg-[#15131c] p-3">
+              <div className="absolute right-3 top-3 h-10 w-10 rounded-full bg-[#6d4fd6]/30" />
+              <div className="flex gap-1.5">
+                <span className="h-2 w-8 rounded-full bg-[#ece6ff]/80" />
+                <span className="h-2 w-5 rounded-full bg-white/20" />
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-1.5">
+                <span className="h-7 rounded-[6px] bg-white/10" />
+                <span className="h-7 rounded-[6px] bg-[#5b43b5]/50" />
+                <span className="h-7 rounded-[6px] bg-white/10" />
+              </div>
+            </div>
+            <div className="p-3">
+              <p className="text-sm font-semibold text-ink">AI Agents & Automation Blueprint</p>
+              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+            </div>
           </Link>
           <Link
             href="/services/enterprise-solutions/"
             onClick={onNavigate}
-            className="block rounded-[22px] border border-line bg-white p-4 transition hover:border-obsidian/20"
+            className="block overflow-hidden rounded-[18px] border border-line bg-white transition hover:border-obsidian/20"
           >
-            <p className="text-[12px] font-medium text-ink-muted">Blueprint</p>
-            <p className="mt-2 text-sm font-semibold text-ink">Enterprise ERP & Cloud Modernization</p>
-            <p className="mt-1 text-xs leading-5 text-ink-muted">
-              Connect operations, finance, and cloud delivery in staged releases.
-            </p>
+            <div className="relative h-[78px] bg-[#12151f] p-3">
+              <div className="absolute right-3 top-3 h-10 w-10 rounded-full bg-[#3d5fd0]/30" />
+              <div className="flex gap-1.5">
+                <span className="h-2 w-8 rounded-full bg-[#e3ecff]/80" />
+                <span className="h-2 w-5 rounded-full bg-white/20" />
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-1.5">
+                <span className="h-7 rounded-[6px] bg-[#2f4fa8]/45" />
+                <span className="h-7 rounded-[6px] bg-white/10" />
+                <span className="h-7 rounded-[6px] bg-[#e3261b]/35" />
+              </div>
+            </div>
+            <div className="p-3">
+              <p className="text-sm font-semibold text-ink">Enterprise ERP & Cloud Modernization</p>
+              <p className="mt-1 text-xs font-medium text-ink">See blueprint →</p>
+            </div>
           </Link>
-          <div className="rounded-[22px] bg-obsidian p-4 text-white">
-            <p className="text-sm font-semibold">FREE 30-minute discovery call →</p>
+          <div className="rounded-[18px] bg-obsidian p-4 text-white">
+            <p className="text-sm font-semibold">FREE · 30-minute discovery call</p>
             <p className="mt-1 text-xs leading-5 text-white/70">
               Tell us the outcome. We will map architecture, risks, and a practical next step.
             </p>

@@ -1,17 +1,22 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/contact")) return null;
+
   return (
     <a
       href={siteConfig.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-3 text-sm font-semibold text-ink shadow-[0_12px_30px_rgba(11,11,12,0.08)] transition hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white text-[#25d366] shadow-[0_12px_30px_rgba(11,11,12,0.08)] transition hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
       aria-label="Chat with EESA on WhatsApp"
     >
-      <MessageCircle className="h-4 w-4 text-ink" />
-      <span className="hidden sm:inline">WhatsApp</span>
+      <MessageCircle className="h-5 w-5" />
     </a>
   );
 }
