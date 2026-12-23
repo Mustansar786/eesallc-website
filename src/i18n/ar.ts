@@ -353,8 +353,16 @@ export const ar: Messages = {
     description: "وصف المشروع",
     placeholder:
       "صفوا النتيجة ومنصات ERP أو CRM الحالية مثل Dynamics 365 أو Sage أو ERPNext أو Xero وأي أنظمة خارجية للربط.",
-    submit: "إعداد الاستفسار",
-    after: "بعد إعداد الاستفسار يمكنكم مراسلة",
+    submit: "إرسال الاستفسار",
+    sending: "جارٍ الإرسال…",
+    after: "نرد من",
+    successTitle: "تم استلام الاستفسار",
+    successBody:
+      "استلمنا استفساركم وسنرد عبر info@eesallc.com أو +971 50 548 3855.",
+    sendAnother: "إرسال استفسار آخر",
+    errorTitle: "تعذّر إرسال الاستفسار",
+    errorBody:
+      "بياناتكم ما زالت هنا. راسلونا بالبريد أو واتساب وسنتابع الاستفسار.",
     summary: "ملخص الاستفسار",
     ready: "جاهز للإرسال",
     emailAction: "البريد",

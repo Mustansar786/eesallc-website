@@ -353,8 +353,16 @@ export const en: Messages = {
     description: "Project Description",
     placeholder:
       "Describe the outcome, current ERP or CRM platforms such as Dynamics 365, Sage, ERPNext, or Xero, and any third-party systems to connect.",
-    submit: "Prepare enquiry",
-    after: "After you prepare the enquiry, you can email",
+    submit: "Send enquiry",
+    sending: "Sending…",
+    after: "We reply from",
+    successTitle: "Enquiry received",
+    successBody:
+      "We received your enquiry and will reply via info@eesallc.com or +971 50 548 3855.",
+    sendAnother: "Send another enquiry",
+    errorTitle: "We could not send the enquiry",
+    errorBody:
+      "Your details are still here. Email or WhatsApp us and we will pick the enquiry up.",
     summary: "Enquiry summary",
     ready: "Ready to send",
     emailAction: "Email",

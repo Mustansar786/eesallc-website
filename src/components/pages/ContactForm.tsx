@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { serviceSelectOptions } from "@/data/services";
-import { enquiryMailto, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { usePreferences } from "@/components/layout/PreferencesProvider";
 import { localizeService } from "@/i18n/content";
@@ -26,13 +26,19 @@ const initial: FormState = {
   description: "",
 };
 
+function englishTopic(service: string) {
+  const match = serviceSelectOptions.find((option) => option.value === service);
+  return match?.label.trim() || service.trim() || "General Enquiry";
+}
+
 export function ContactForm() {
   const { locale, messages } = usePreferences();
   const [values, setValues] = useState<FormState>(initial);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [submitted, setSubmitted] = useState<FormState | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [endpointNote, setEndpointNote] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [succeeded, setSucceeded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const options = useMemo(
     () => [
@@ -49,11 +55,9 @@ export function ContactForm() {
   const validate = (next: FormState) => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
     if (next.fullName.trim().length < 2) nextErrors.fullName = messages.form.errors.fullName;
-    if (next.companyName.trim().length < 2) nextErrors.companyName = messages.form.errors.companyName;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email.trim())) {
       nextErrors.email = messages.form.errors.email;
     }
-    if (next.phone.trim().length < 7) nextErrors.phone = messages.form.errors.phone;
     if (!next.service) nextErrors.service = messages.form.errors.service;
     if (next.description.trim().length < 20) {
       nextErrors.description = messages.form.errors.description;
@@ -61,96 +65,82 @@ export function ContactForm() {
     return nextErrors;
   };
 
-  const summaryText = (next: FormState) => {
-    const serviceLabel =
-      options.find((option) => option.value === next.service)?.label ??
-      serviceSelectOptions.find((option) => option.value === next.service)?.label ??
-      next.service;
-    return [
-      "EESA project enquiry",
-      `Full Name: ${next.fullName}`,
-      `Company Name: ${next.companyName}`,
-      `Email Address: ${next.email}`,
-      `Phone Number: ${next.phone}`,
-      `Service Required: ${serviceLabel}`,
-      `Project Description: ${next.description}`,
-    ].join("\n");
-  };
-
-  const whatsappHref = useMemo(() => {
-    if (!submitted) return siteConfig.whatsappUrl;
-    return `${siteConfig.whatsappUrl}?text=${encodeURIComponent(summaryText(submitted))}`;
-    // summaryText depends on localized option labels
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, options]);
-
-  const mailtoHref = useMemo(() => {
-    if (!submitted) return `mailto:${siteConfig.email}`;
-    return enquiryMailto("EESA project enquiry", summaryText(submitted));
-    // summaryText depends on localized option labels
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, options]);
-
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
+    setFailed(false);
     if (Object.keys(nextErrors).length > 0) return;
 
-    if (siteConfig.contactEndpoint) {
-      try {
-        await fetch(siteConfig.contactEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(values),
-        });
-        setEndpointNote("Enquiry also sent to the configured contact endpoint.");
-      } catch {
-        setEndpointNote(
-          "The optional contact endpoint could not be reached. You can still email or WhatsApp the enquiry.",
-        );
-      }
-    }
+    const payload = {
+      kind: "contact",
+      name: values.fullName.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      company: values.companyName.trim(),
+      topic: englishTopic(values.service),
+      product: "EESA LLC Website",
+      track: "",
+      volume: "",
+      message: values.description.trim(),
+      notes: `Source: eesallc.com | Locale: ${locale}`,
+      page:
+        typeof window !== "undefined"
+          ? window.location.pathname
+          : locale === "ar"
+            ? "/ar/contact/"
+            : "/contact/",
+      website,
+    };
 
-    setSubmitted(values);
+    setSubmitting(true);
+    try {
+      const response = await fetch(siteConfig.leadsEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data: unknown = await response.json().catch(() => null);
+      const ok =
+        response.ok &&
+        typeof data === "object" &&
+        data !== null &&
+        "ok" in data &&
+        (data as { ok: unknown }).ok === true;
+      if (!ok) {
+        setFailed(true);
+        return;
+      }
+      setValues(initial);
+      setWebsite("");
+      setErrors({});
+      setSucceeded(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  if (submitted) {
+  if (succeeded) {
     return (
-      <div className="tr-card rounded-[22px] bg-white p-6">
+      <div className="tr-card rounded-[22px] bg-white p-6" role="status">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-          {messages.form.summary}
+          {messages.pages.contactEyebrow}
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-ink">{messages.form.ready}</h2>
-        <pre className="mt-4 whitespace-pre-wrap rounded-[12px] bg-mist p-4 font-sans text-sm leading-7 text-ink-secondary" dir="ltr">
-          {summaryText(submitted)}
-        </pre>
-        {endpointNote ? <p className="mt-3 text-sm text-ink-secondary">{endpointNote}</p> : null}
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button href={mailtoHref} external>
-            {messages.form.emailAction} {siteConfig.email}
-          </Button>
-          <Button href={whatsappHref} external variant="whatsapp">
-            {messages.form.whatsappAction}
-          </Button>
+        <h2 className="mt-2 text-2xl font-semibold text-ink">{messages.form.successTitle}</h2>
+        <p className="mt-3 text-[15px] leading-7 text-ink-secondary">{messages.form.successBody}</p>
+        <div className="mt-5">
           <Button
             variant="secondary"
-            onClick={async () => {
-              await navigator.clipboard.writeText(summaryText(submitted));
-              setCopied(true);
-            }}
-          >
-            {copied ? messages.form.copied : messages.form.copy}
-          </Button>
-          <Button
-            variant="ghost"
             onClick={() => {
-              setSubmitted(null);
-              setCopied(false);
-              setEndpointNote("");
+              setSucceeded(false);
+              setFailed(false);
             }}
           >
-            {messages.form.edit}
+            {messages.form.sendAnother}
           </Button>
         </div>
       </div>
@@ -158,22 +148,39 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="tr-card rounded-[22px] bg-white p-6" noValidate>
+    <form onSubmit={onSubmit} className="tr-card relative rounded-[22px] bg-white p-6" noValidate>
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label>
+          Website
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+          />
+        </label>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label={messages.form.fullName}
+          name="name"
           value={values.fullName}
           error={errors.fullName}
           onChange={(fullName) => setValues((current) => ({ ...current, fullName }))}
         />
         <Field
           label={messages.form.companyName}
+          name="company"
           value={values.companyName}
           error={errors.companyName}
           onChange={(companyName) => setValues((current) => ({ ...current, companyName }))}
         />
         <Field
           label={messages.form.email}
+          name="email"
           type="email"
           value={values.email}
           error={errors.email}
@@ -181,6 +188,7 @@ export function ContactForm() {
         />
         <Field
           label={messages.form.phone}
+          name="phone"
           value={values.phone}
           error={errors.phone}
           onChange={(phone) => setValues((current) => ({ ...current, phone }))}
@@ -189,6 +197,7 @@ export function ContactForm() {
       <label className="mt-4 block text-sm font-medium text-ink">
         {messages.form.service}
         <select
+          name="service"
           className="mt-1.5 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
           value={values.service}
           onChange={(event) => setValues((current) => ({ ...current, service: event.target.value }))}
@@ -200,11 +209,12 @@ export function ContactForm() {
             </option>
           ))}
         </select>
-        {errors.service ? <span className="mt-1 block text-xs text-red-700">{errors.service}</span> : null}
+        {errors.service ? <span className="mt-1 block text-xs text-signal">{errors.service}</span> : null}
       </label>
       <label className="mt-4 block text-sm font-medium text-ink">
         {messages.form.description}
         <textarea
+          name="message"
           className="mt-1.5 min-h-32 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
           placeholder={messages.form.placeholder}
           value={values.description}
@@ -213,11 +223,32 @@ export function ContactForm() {
           }
         />
         {errors.description ? (
-          <span className="mt-1 block text-xs text-red-700">{errors.description}</span>
+          <span className="mt-1 block text-xs text-signal">{errors.description}</span>
         ) : null}
       </label>
+      {failed ? (
+        <div className="mt-4 rounded-[12px] border border-line bg-mist px-4 py-3" role="alert">
+          <p className="text-sm font-semibold text-ink">{messages.form.errorTitle}</p>
+          <p className="mt-1 text-sm leading-6 text-ink-secondary">{messages.form.errorBody}</p>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm font-medium">
+            <a href={`mailto:${siteConfig.email}`} className="text-ink underline" dir="ltr">
+              {siteConfig.email}
+            </a>
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      ) : null}
       <div className="mt-5">
-        <Button type="submit">{messages.form.submit}</Button>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? messages.form.sending : messages.form.submit}
+        </Button>
       </div>
       <p className="mt-3 text-xs text-ink-muted">
         {messages.form.after}{" "}
@@ -229,12 +260,14 @@ export function ContactForm() {
 
 function Field({
   label,
+  name,
   value,
   onChange,
   error,
   type = "text",
 }: {
   label: string;
+  name: string;
   value: string;
   onChange: (value: string) => void;
   error?: string;
@@ -244,13 +277,14 @@ function Field({
     <label className="block text-sm font-medium text-ink">
       {label}
       <input
+        name={name}
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="mt-1.5 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
         dir={type === "email" ? "ltr" : undefined}
       />
-      {error ? <span className="mt-1 block text-xs text-red-700">{error}</span> : null}
+      {error ? <span className="mt-1 block text-xs text-signal">{error}</span> : null}
     </label>
   );
 }

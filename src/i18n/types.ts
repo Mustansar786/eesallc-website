@@ -168,7 +168,13 @@ export type Messages = {
     description: string;
     placeholder: string;
     submit: string;
+    sending: string;
     after: string;
+    successTitle: string;
+    successBody: string;
+    sendAnother: string;
+    errorTitle: string;
+    errorBody: string;
     summary: string;
     ready: string;
     emailAction: string;

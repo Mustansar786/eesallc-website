@@ -1,21 +1,23 @@
 /**
  * Central site configuration for EESA Information Technology LLC.
  *
- * NEXT_PUBLIC_CONTACT_ENDPOINT
- * ----------------------------
- * Optional HTTPS endpoint that accepts a JSON POST of the contact enquiry.
- * Leave unset for the default mailto / WhatsApp flow. When set, the
- * contact form will also POST the enquiry payload to this URL.
+ * NEXT_PUBLIC_LEADS_ENDPOINT
+ * --------------------------
+ * Public website-leads endpoint used by the contact form.
+ * Override only when pointing the static site at another public form URL.
  *
  * Example:
- *   NEXT_PUBLIC_CONTACT_ENDPOINT=https://api.example.com/eesa/enquiry
+ *   NEXT_PUBLIC_LEADS_ENDPOINT=https://backend-api.ledgerone365.com/api/v1/public/website-leads
  */
 
 export const COMPANY_EMAIL = "info@eesallc.com";
 export const SUPPORT_EMAIL = "support@eesallc.com";
 
-export const CONTACT_ENDPOINT =
-  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() ?? "";
+export const LEADS_ENDPOINT =
+  process.env.NEXT_PUBLIC_LEADS_ENDPOINT ||
+  "https://backend-api.ledgerone365.com/api/v1/public/website-leads";
+
+export const CONTACT_ENDPOINT = LEADS_ENDPOINT;
 
 export const siteConfig = {
   name: "EESA Information Technology LLC",
@@ -33,6 +35,7 @@ export const siteConfig = {
   email: COMPANY_EMAIL,
   supportEmail: SUPPORT_EMAIL,
   contactEndpoint: CONTACT_ENDPOINT,
+  leadsEndpoint: LEADS_ENDPOINT,
   copyrightYear: 2026,
 } as const;
 
