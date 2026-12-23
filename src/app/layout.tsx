@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Rubik } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
@@ -8,10 +8,10 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const rubik = Rubik({
-  variable: "--font-rubik",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: siteConfig.locale,
     url: siteConfig.url,
-    siteName: siteConfig.name,
+    siteName: siteConfig.legalName,
     title: "EESA Information Technology LLC",
     description: siteConfig.description,
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteConfig.name }],
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${rubik.variable} ${jetbrains.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-ground text-ink">
+    <html lang="en" className={`${interTight.variable} ${jetbrains.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-page text-ink">
         <JsonLd />
         <Providers>
           <Header />

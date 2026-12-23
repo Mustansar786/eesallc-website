@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { serviceSelectOptions } from "@/data/services";
-import { hasCompanyEmail, siteConfig } from "@/config/site";
+import { enquiryMailto, siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 
 type FormState = {
@@ -64,6 +64,11 @@ export function ContactForm() {
     return `${siteConfig.whatsappUrl}?text=${encodeURIComponent(summaryText(submitted))}`;
   }, [submitted]);
 
+  const mailtoHref = useMemo(() => {
+    if (!submitted) return `mailto:${siteConfig.email}`;
+    return enquiryMailto("EESA project enquiry", summaryText(submitted));
+  }, [submitted]);
+
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors = validate(values);
@@ -80,7 +85,7 @@ export function ContactForm() {
         setEndpointNote("Enquiry also sent to the configured contact endpoint.");
       } catch {
         setEndpointNote(
-          "The optional contact endpoint could not be reached. You can still send the enquiry on WhatsApp.",
+          "The optional contact endpoint could not be reached. You can still email or WhatsApp the enquiry.",
         );
       }
     }
@@ -90,16 +95,19 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-[28px] border border-line bg-white p-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electric">
+      <div className="rounded-[22px] border border-line bg-white p-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
           Enquiry summary
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-ink">Ready to send</h2>
-        <pre className="mt-4 whitespace-pre-wrap rounded-2xl bg-ground p-4 font-sans text-sm leading-7 text-ink-secondary">
+        <pre className="mt-4 whitespace-pre-wrap rounded-[12px] bg-mist p-4 font-sans text-sm leading-7 text-ink-secondary">
           {summaryText(submitted)}
         </pre>
         {endpointNote ? <p className="mt-3 text-sm text-ink-secondary">{endpointNote}</p> : null}
         <div className="mt-5 flex flex-wrap gap-3">
+          <Button href={mailtoHref} external>
+            Email {siteConfig.email}
+          </Button>
           <Button href={whatsappHref} external variant="whatsapp">
             Send Enquiry on WhatsApp
           </Button>
@@ -128,7 +136,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[28px] border border-line bg-white p-6" noValidate>
+    <form onSubmit={onSubmit} className="rounded-[22px] border border-line bg-white p-6" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Full Name"
@@ -159,7 +167,7 @@ export function ContactForm() {
       <label className="mt-4 block text-sm font-medium text-ink">
         Service Required
         <select
-          className="mt-1.5 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
+          className="mt-1.5 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
           value={values.service}
           onChange={(event) => setValues((current) => ({ ...current, service: event.target.value }))}
         >
@@ -175,7 +183,7 @@ export function ContactForm() {
       <label className="mt-4 block text-sm font-medium text-ink">
         Project Description
         <textarea
-          className="mt-1.5 min-h-32 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
+          className="mt-1.5 min-h-32 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
           value={values.description}
           onChange={(event) =>
             setValues((current) => ({ ...current, description: event.target.value }))
@@ -188,11 +196,9 @@ export function ContactForm() {
       <div className="mt-5">
         <Button type="submit">Prepare enquiry</Button>
       </div>
-      {hasCompanyEmail() ? (
-        <p className="mt-3 text-xs text-ink-muted">
-          You can also email {siteConfig.email}.
-        </p>
-      ) : null}
+      <p className="mt-3 text-xs text-ink-muted">
+        After you prepare the enquiry, you can email {siteConfig.email} or send it on WhatsApp.
+      </p>
     </form>
   );
 }
@@ -217,7 +223,7 @@ function Field({
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 w-full rounded-2xl border border-line bg-pearl px-3 py-2.5 text-sm outline-none focus:border-electric"
+        className="mt-1.5 w-full rounded-[12px] border border-line bg-mist px-3 py-2.5 text-sm outline-none focus:border-obsidian"
       />
       {error ? <span className="mt-1 block text-xs text-red-700">{error}</span> : null}
     </label>

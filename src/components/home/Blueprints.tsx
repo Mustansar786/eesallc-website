@@ -36,7 +36,7 @@ export function Blueprints() {
   const current = blueprints.find((item) => item.id === active) ?? blueprints[0];
 
   return (
-    <section className="band-ivory py-20">
+    <section className="bg-mist py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Selected solution blueprints"
@@ -51,7 +51,7 @@ export function Blueprints() {
               onClick={() => setActive(item.id)}
               className={cn(
                 "rounded-[24px] border p-5 text-left",
-                active === item.id ? "border-transparent text-white btn-primary" : "border-line bg-white",
+                active === item.id ? "border-obsidian bg-obsidian text-white" : "border-line bg-white",
               )}
             >
               <p className="font-semibold">{item.title}</p>
@@ -61,8 +61,8 @@ export function Blueprints() {
             </button>
           ))}
         </div>
-        <div className="mt-6 rounded-[28px] border border-line bg-ground p-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electric">
+        <div className="mt-6 rounded-[22px] border border-line bg-white p-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
             Concept interface
           </p>
           <h3 className="mt-2 text-xl font-semibold text-ink">{current.title}</h3>
@@ -72,7 +72,7 @@ export function Blueprints() {
                 <p className="text-sm font-medium text-ink">{panel}</p>
                 <div className="mt-3 space-y-2">
                   <div className="h-2 rounded-full bg-card" />
-                  <div className="h-2 w-4/5 rounded-full bg-mint" />
+                  <div className="h-2 w-4/5 rounded-full bg-[#e3ecff]" />
                   <div className="h-2 w-2/3 rounded-full bg-card" />
                 </div>
               </div>

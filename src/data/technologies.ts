@@ -47,20 +47,16 @@ export const techFilters = [
 ] as const;
 
 export const marqueeTechnologies = [
-  "React",
   "Next.js",
-  "TypeScript",
+  "React",
+  "React Native",
   "Node.js",
+  "TypeScript",
   "Python",
   "AWS",
   "Docker",
   "Kubernetes",
-  "PostgreSQL",
-  "MongoDB",
-  "GraphQL",
-  "LangGraph",
   "OpenAI",
-  "Flutter",
-  "React Native",
-  "Tailwind CSS",
+  "LangGraph",
+  "PostgreSQL",
 ];

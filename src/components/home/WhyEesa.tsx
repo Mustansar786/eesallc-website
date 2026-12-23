@@ -29,7 +29,7 @@ const reasons = [
 
 export function WhyEesa() {
   return (
-    <section className="band-white py-20">
+    <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Why choose EESA"
@@ -37,7 +37,7 @@ export function WhyEesa() {
         />
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((reason) => (
-            <article key={reason.title} className="rounded-[24px] border border-line bg-pearl p-5">
+            <article key={reason.title} className="rounded-[22px] border border-line bg-mist p-5">
               <h3 className="font-semibold text-ink">{reason.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-secondary">{reason.copy}</p>
             </article>

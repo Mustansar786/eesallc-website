@@ -1,98 +1,99 @@
 import Link from "next/link";
 import { EesaLogo } from "@/components/brand/EesaLogo";
 import { footerNav } from "@/data/navigation";
-import { hasCompanyEmail, mailtoHref, siteConfig } from "@/config/site";
+import { mailtoHref, siteConfig } from "@/config/site";
 
 const steps = [
   { n: "01", label: "Tell us the outcome" },
-  { n: "02", label: "We map the architecture" },
-  { n: "03", label: "Engineers and AI work together" },
-  { n: "04", label: "You receive a system you can own" },
+  { n: "02", label: "Map the architecture" },
+  { n: "03", label: "Build with engineers and AI" },
+  { n: "04", label: "Hand over a system you can own" },
 ];
 
 export function Footer() {
-  const emailHref = mailtoHref();
+  const infoHref = mailtoHref(siteConfig.email);
+  const supportHref = mailtoHref(siteConfig.supportEmail);
 
   return (
-    <footer className="midnight-band relative overflow-hidden text-white">
-      <div className="pointer-events-none absolute -bottom-16 -right-10 hidden opacity-25 lg:block">
-        <svg viewBox="0 0 220 160" className="h-48 w-64" aria-hidden="true">
+    <footer className="relative overflow-hidden bg-obsidian text-white">
+      <div className="pointer-events-none absolute -right-10 top-10 hidden lg:block">
+        <svg viewBox="0 0 420 280" className="h-[22rem] w-[32rem]" aria-hidden="true">
           <defs>
-            <linearGradient id="footer-left" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#2D62FF" />
-              <stop offset="100%" stopColor="#4F46E5" />
-            </linearGradient>
-            <linearGradient id="footer-right" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#00D4B8" />
-              <stop offset="100%" stopColor="#0EA5E9" />
-            </linearGradient>
+            <radialGradient id="eesa-footer-glow" cx="62%" cy="48%" r="42%">
+              <stop offset="0%" stopColor="#e3261b" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#e3261b" stopOpacity="0" />
+            </radialGradient>
           </defs>
-          <rect x="28" y="28" width="92" height="92" rx="22" fill="url(#footer-left)" />
-          <rect x="86" y="28" width="92" height="92" rx="22" fill="url(#footer-right)" opacity="0.9" />
+          <circle cx="250" cy="130" r="120" fill="url(#eesa-footer-glow)" />
+          <rect x="70" y="48" width="168" height="168" rx="38" fill="none" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="10" />
+          <rect x="168" y="48" width="168" height="168" rx="38" fill="none" stroke="#e3261b" strokeOpacity="0.18" strokeWidth="10" />
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 lg:pb-20 lg:pt-24">
-        <div className="max-w-2xl">
-          <h2 className="font-heading text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
-            Ready to engineer the next system your business depends on?
+      <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:pb-24 lg:pt-24">
+        <div className="max-w-5xl">
+          <h2 className="font-heading text-[clamp(32px,5vw,56px)] font-semibold tracking-[-0.04em] text-white">
+            Start building with EESA
+            <span className="text-signal">.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-7 text-white/70">
+          <p className="mt-4 max-w-xl text-[18px] leading-[1.6] text-white/65">
             Share the outcome, constraints, and current tools. We will help you map a practical
             architecture for software, AI, cloud, or enterprise operations.
           </p>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-            {steps.map((step) => (
-              <li key={step.n} className="flex items-center gap-3 text-sm text-white/75">
-                <span className="font-mono text-xs tabular-nums text-cyan">{step.n}</span>
-                {step.label}
+          <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-white/75">
+            {steps.map((step, index) => (
+              <li key={step.n} className="flex items-center gap-2 whitespace-nowrap">
+                <span className="font-mono text-[12px] tabular-nums text-white/50">{step.n}</span>
+                <span>{step.label}</span>
+                {index < steps.length - 1 ? <span className="text-white/25">—</span> : null}
               </li>
             ))}
           </ol>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/contact/"
-              className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+              className="btn-white inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold"
             >
-              Let&apos;s Talk <span className="pulse-dot live-dot h-1.5 w-1.5 rounded-full" />
+              Let&apos;s Talk <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
             </Link>
             <a
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur"
+              className="text-[15px] font-medium text-white/80 hover:text-white"
             >
-              WhatsApp Us
+              WhatsApp us
             </a>
-          </div>
-        </div>
-
-        <div className="mt-6 grid gap-8 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-1">
-            <EesaLogo variant="dark" />
-            <p className="mt-4 text-sm leading-6 text-white/65">
-              Software, AI, cloud, and enterprise systems for organisations in the UAE, GCC, and
-              international markets.
-            </p>
-            <a href={siteConfig.phoneTel} className="mt-4 block text-sm font-semibold text-white">
-              {siteConfig.phoneDisplay}
-            </a>
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 block text-sm text-teal"
-            >
-              WhatsApp
-            </a>
-            {hasCompanyEmail() && emailHref ? (
-              <a href={emailHref} className="mt-1 block text-sm text-white/75">
+            {infoHref ? (
+              <a href={infoHref} className="text-[15px] font-medium text-white/80 hover:text-white">
                 {siteConfig.email}
               </a>
             ) : null}
           </div>
+        </div>
+
+        <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <EesaLogo variant="dark" />
+            <p className="mt-4 text-sm leading-6 text-white/60">
+              Software, AI, cloud, and enterprise systems for organisations in the UAE, GCC, and
+              international markets.
+            </p>
+            {infoHref ? (
+              <a href={infoHref} className="mt-4 block text-sm text-white hover:underline">
+                {siteConfig.email}
+              </a>
+            ) : null}
+            {supportHref ? (
+              <a href={supportHref} className="mt-1 block text-sm text-white/75 hover:text-white">
+                {siteConfig.supportEmail}
+              </a>
+            ) : null}
+            <a href={siteConfig.phoneTel} className="mt-1 block text-sm font-semibold text-white">
+              {siteConfig.phoneDisplay}
+            </a>
+          </div>
           <FooterColumn title="Services" links={footerNav.services} />
-          <FooterColumn title="Ways to work" links={footerNav.work} />
           <FooterColumn title="Company" links={footerNav.company} />
           <div>
             <p className="text-sm font-semibold">Contact</p>
@@ -100,6 +101,16 @@ export function Footer() {
               <Link href="/contact/" className="block hover:text-white">
                 Project enquiry
               </Link>
+              {infoHref ? (
+                <a href={infoHref} className="block hover:text-white">
+                  {siteConfig.email}
+                </a>
+              ) : null}
+              {supportHref ? (
+                <a href={supportHref} className="block hover:text-white">
+                  {siteConfig.supportEmail}
+                </a>
+              ) : null}
               <a href={siteConfig.phoneTel} className="block hover:text-white">
                 {siteConfig.phoneDisplay}
               </a>
@@ -115,8 +126,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.copyrightYear} EESA Information Technology LLC. All rights reserved.</p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {siteConfig.copyrightYear} {siteConfig.legalName}. All rights reserved.</p>
           <p>Engineered for UAE, GCC, and international teams.</p>
         </div>
       </div>

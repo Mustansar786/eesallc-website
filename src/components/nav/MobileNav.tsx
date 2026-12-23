@@ -30,7 +30,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
         >
           <button
             type="button"
-            className="absolute inset-0 bg-navy-950/50"
+            className="absolute inset-0 bg-obsidian/40"
             aria-label="Close menu"
             onClick={onClose}
           />
@@ -70,13 +70,13 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 <ChevronDown className={cn("h-4 w-4 transition", servicesOpen && "rotate-180")} />
               </button>
               {servicesOpen ? (
-                <div className="mb-2 space-y-1 rounded-2xl bg-ground p-2">
+                <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
                   {services.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}/`}
                       onClick={onClose}
-                      className="block rounded-xl px-3 py-2 text-sm text-ink-secondary"
+                      className="block rounded-[12px] px-3 py-2 text-sm text-ink-secondary"
                     >
                       {service.title}
                     </Link>
@@ -84,7 +84,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   <Link
                     href="/services/"
                     onClick={onClose}
-                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-teal-deep"
+                    className="block rounded-[12px] px-3 py-2 text-sm font-semibold text-ink"
                   >
                     All services
                   </Link>
@@ -100,7 +100,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 <ChevronDown className={cn("h-4 w-4 transition", solutionsOpen && "rotate-180")} />
               </button>
               {solutionsOpen ? (
-                <div className="mb-2 space-y-1 rounded-2xl bg-ground p-2">
+                <div className="mb-2 space-y-1 rounded-[12px] bg-mist p-2">
                   {solutions.map((solution) => (
                     <Link
                       key={solution.slug}
@@ -117,7 +117,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 Industries
               </Link>
               <Link href="/about/" onClick={onClose} className="block py-3 text-base font-medium">
-                About Us
+                About
               </Link>
               <Link href="/contact/" onClick={onClose} className="block py-3 text-base font-medium">
                 Contact
@@ -136,14 +136,14 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full border border-line py-2.5 text-sm font-semibold"
               >
-                <MessageCircle className="h-4 w-4 text-teal-deep" /> WhatsApp
+                <MessageCircle className="h-4 w-4 text-ink" /> WhatsApp
               </a>
               <Link
                 href="/contact/"
                 onClick={onClose}
                 className="btn-primary flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold text-white"
               >
-                Let&apos;s Talk <span className="pulse-dot live-dot h-1.5 w-1.5 rounded-full" />
+                Let&apos;s Talk <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
               </Link>
             </div>
           </motion.aside>

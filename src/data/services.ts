@@ -44,7 +44,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Custom software, web and mobile applications, SaaS products, ERP/CRM platforms, APIs, and dedicated engineering teams built for production use.",
     hero: "We design and engineer software that fits how your organisation actually operates — from customer-facing products to internal platforms that keep teams moving.",
-    stackTone: "#0D1B3E",
+    stackTone: "#12151f",
     items: items([
       [
         "Custom Software Development",
@@ -124,7 +124,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Generative AI, agentic systems, RAG assistants, LLM integrations, and workflow automation that reduce manual work without losing control.",
     hero: "We implement AI where it earns its place: grounded assistants, agent workflows, and automation that plugs into the systems your teams already trust.",
-    stackTone: "#1A1038",
+    stackTone: "#15131c",
     items: items([
       [
         "Generative AI Solutions",
@@ -204,7 +204,7 @@ export const services: ServiceCategory[] = [
     summary:
       "AWS architecture, migration, CI/CD, containers, monitoring, and cloud security so applications stay available, observable, and ready to hand over.",
     hero: "We design cloud foundations that are secure, documented, and operable — whether you are launching a new product or moving existing workloads to AWS.",
-    stackTone: "#082536",
+    stackTone: "#111815",
     items: items([
       [
         "AWS Cloud Solutions",
@@ -280,7 +280,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Product design, websites, SaaS and mobile UI, prototypes, design systems, frontend engineering, and performance work that users can feel.",
     hero: "We shape products that are clear to use and disciplined to build — from first prototype to a frontend that stays fast as the product grows.",
-    stackTone: "#261136",
+    stackTone: "#15161b",
     items: items([
       [
         "UI/UX Design",
@@ -352,7 +352,7 @@ export const services: ServiceCategory[] = [
     summary:
       "ERP, CRM, HR and payroll, accounting, inventory, business management systems, integrations, and transformation consulting for growing organisations.",
     hero: "We connect the systems that run the business — finance, people, inventory, customers, and operations — so leadership can see and act on one reliable picture.",
-    stackTone: "#092622",
+    stackTone: "#18150f",
     items: items([
       [
         "ERP Solutions",
@@ -428,7 +428,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Dedicated developers, full-stack teams, mobile and AI engineers, technical project management, architecture consulting, and long-term partnerships.",
     hero: "When you need capacity with senior judgement, we provide engineers and technical leadership who can join your cadence and stay accountable for delivery.",
-    stackTone: "#19192D",
+    stackTone: "#191416",
     items: items([
       [
         "Dedicated Software Developers",

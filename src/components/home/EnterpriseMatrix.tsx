@@ -48,7 +48,7 @@ export function EnterpriseMatrix() {
   const current = modules.find((item) => item.id === active) ?? modules[0];
 
   return (
-    <section className="band-pearl py-20">
+    <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <SectionHeading
         eyebrow="Enterprise solutions"
@@ -65,8 +65,8 @@ export function EnterpriseMatrix() {
               className={cn(
                 "rounded-3xl border p-5 text-left transition",
                 active === item.id
-                  ? "border-electric bg-mint/70"
-                  : "border-line bg-white hover:border-electric/30",
+                  ? "border-obsidian bg-mist"
+                  : "border-line bg-white hover:border-obsidian/20",
               )}
             >
               <p className="font-semibold text-ink">{item.title}</p>
@@ -74,8 +74,8 @@ export function EnterpriseMatrix() {
             </button>
           ))}
         </div>
-        <div className="midnight-band rounded-[28px] p-5 text-white">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
+        <div className="rounded-[22px] bg-obsidian p-5 text-white">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
             Module preview
           </p>
           <h3 className="mt-2 text-xl font-semibold">{current.title}</h3>

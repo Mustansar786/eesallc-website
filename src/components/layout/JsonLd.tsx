@@ -5,8 +5,10 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.legalName,
+    alternateName: siteConfig.name,
     url: siteConfig.url,
     telephone: siteConfig.phoneE164,
+    email: siteConfig.email,
   };
 
   return (

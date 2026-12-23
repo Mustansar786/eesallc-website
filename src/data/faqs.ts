@@ -21,6 +21,6 @@ export const homeFaqs = [
   },
   {
     q: "We are in the UAE or GCC. Can we speak with you directly?",
-    a: "Yes. Call +971 50 548 3855 or message us on WhatsApp. We work with organisations in the UAE, across the GCC, and with international clients who need a technology partner in this region.",
+    a: "Yes. Email info@eesallc.com, call +971 50 548 3855, or message us on WhatsApp. Technical support is available at support@eesallc.com. We work with organisations in the UAE, across the GCC, and with international clients who need a technology partner in this region.",
   },
 ];

@@ -15,10 +15,9 @@ type ButtonProps = {
 const styles = {
   primary: "btn-primary text-white",
   secondary: "btn-secondary",
-  ghost: "bg-transparent text-navy hover:bg-electric/5",
-  light: "bg-white text-navy hover:bg-offwhite",
-  whatsapp:
-    "bg-[linear-gradient(135deg,#16A34A_0%,#25D366_100%)] text-white shadow-[0_12px_28px_-8px_rgba(37,211,102,0.55)] hover:brightness-105",
+  ghost: "bg-transparent text-ink hover:bg-mist",
+  light: "bg-white text-ink hover:bg-mist",
+  whatsapp: "bg-white text-ink border border-line hover:bg-mist",
 };
 
 export function Button({
@@ -32,7 +31,7 @@ export function Button({
   disabled,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian disabled:opacity-60",
     styles[variant],
     className,
   );

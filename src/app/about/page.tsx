@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/pages/PageHero";
 import { createMetadata } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "About EESA Information Technology LLC",
@@ -35,22 +36,20 @@ export default function AboutPage() {
         title="EESA Information Technology LLC engineers software for businesses that need it to last."
         description="We are a technology partner for custom software, AI automation, cloud platforms, and enterprise systems. Our work is measured by clarity, reliability, and whether the client can operate what we deliver."
       />
-      <section className="band-white mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
-          <article className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6">
-            <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#2D62FF,#0EA5E9)]" />
+          <article className="rounded-[22px] border border-line bg-white p-6">
             <h2 className="text-2xl font-semibold text-ink">What we stand for</h2>
-            <p className="mt-3 text-sm leading-7 text-ink-secondary">
+            <p className="mt-3 text-[15px] leading-7 text-ink-secondary">
               EESA exists to turn operational intent into working systems: products, platforms,
               automations, and enterprise tools. We combine senior engineering judgement with
               practical delivery, and we stay close to the business outcome rather than treating
               technology as an isolated exercise.
             </p>
           </article>
-          <article className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6">
-            <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#8B5CF6,#00D4B8)]" />
+          <article className="rounded-[22px] border border-line bg-white p-6">
             <h2 className="text-2xl font-semibold text-ink">How we work</h2>
-            <p className="mt-3 text-sm leading-7 text-ink-secondary">
+            <p className="mt-3 text-[15px] leading-7 text-ink-secondary">
               Engagements typically move through discovery, architecture, design, engineering, and
               deployment. Depending on the need, we deliver a scoped project, embed a dedicated
               team, or support a longer transformation programme. Communication stays direct, and
@@ -58,9 +57,10 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
+        <p className="mt-6 text-sm text-ink-muted">{siteConfig.legalName}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {principles.map((item) => (
-            <article key={item.title} className="rounded-[24px] border border-line bg-pearl p-5">
+            <article key={item.title} className="rounded-[22px] border border-line bg-mist p-5">
               <h3 className="font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-secondary">{item.copy}</p>
             </article>

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { industries } from "@/data/industries";
+import { industryTints } from "@/data/palette";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const accents = ["#2D62FF", "#8B5CF6", "#06B6D4", "#EC4899", "#10B981", "#D4A853", "#4F46E5", "#0EA5E9"];
 
 export function IndustriesGrid() {
   return (
-    <section className="band-ivory py-20">
+    <section id="industries" className="bg-mist py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Industries we serve"
@@ -15,19 +14,20 @@ export function IndustriesGrid() {
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((industry, index) => {
-            const accent = accents[index % accents.length];
+            const tint = industryTints[index % industryTints.length];
             return (
               <Link
                 key={industry.slug}
                 href={`/industries/#${industry.slug}`}
-                className="group relative overflow-hidden rounded-[24px] border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(45,98,255,0.1)]"
+                className="rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
               >
-                <span className="absolute inset-x-0 top-0 h-1" style={{ background: accent }} />
                 <span
-                  className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 blur-2xl transition group-hover:opacity-70"
-                  style={{ background: accent }}
-                />
-                <h3 className="font-semibold tracking-[-0.02em] text-ink">{industry.title}</h3>
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-[12px] font-semibold"
+                  style={{ background: tint.bg, color: tint.ink }}
+                >
+                  {industry.title.slice(0, 1)}
+                </span>
+                <h3 className="mt-3 font-semibold tracking-[-0.02em] text-ink">{industry.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-secondary">{industry.summary}</p>
               </Link>
             );

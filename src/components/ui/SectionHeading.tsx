@@ -20,20 +20,20 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em]",
+            "mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px] font-medium",
             invert
-              ? "border-white/15 bg-white/5 text-cyan"
-              : "border-electric/20 bg-white/80 text-electric",
+              ? "border-white/15 bg-white/5 text-white/80"
+              : "border-line bg-white text-ink-secondary",
           )}
         >
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-teal" />
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
           {eyebrow}
         </p>
       ) : null}
       <h2
         className={cn(
-          "font-heading text-3xl font-semibold tracking-[-0.03em] sm:text-4xl",
-          invert ? "text-offwhite" : "text-ink",
+          "font-heading text-[clamp(28px,4vw,40px)] font-semibold tracking-[-0.035em]",
+          invert ? "text-white" : "text-ink",
         )}
       >
         {title}
@@ -41,7 +41,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "mt-4 text-base leading-7 sm:text-lg",
+            "mt-4 text-[18px] leading-[1.6]",
             invert ? "text-white/70" : "text-ink-secondary",
           )}
         >

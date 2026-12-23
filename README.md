@@ -92,17 +92,18 @@ Edit `src/config/site.ts`.
 
 ### Company email
 
-Official email was not provided at launch:
+Official addresses:
 
 ```ts
-export const COMPANY_EMAIL = "";
+export const COMPANY_EMAIL = "info@eesallc.com";
+export const SUPPORT_EMAIL = "support@eesallc.com";
 ```
 
-Leave this empty until a verified address exists. Email links render only when the value is non-empty. Do not invent an address.
+General inquiries go to `info@eesallc.com`. Technical support goes to `support@eesallc.com`.
 
 ### Optional form backend
 
-The contact form works without a server: it validates, shows a summary, and can open WhatsApp with a pre-filled message.
+The contact form works without a server: it validates, shows a summary, and can open a prefilled email to `info@eesallc.com` or WhatsApp with the enquiry.
 
 To also POST the enquiry JSON to an API or SES-backed endpoint, set:
 
@@ -127,8 +128,8 @@ Phone and WhatsApp are already configured:
 
 The inline `EesaLogo` component recreates the official overlapping-square mark:
 
-- Navy `#032947`
-- Teal `#3BB5A0`
-- Overlap `#196571`
+- Obsidian `#0b0b0c`
+- Signal red `#e3261b`
+- Overlap `#161618` on light surfaces and `#f4f4f6` on dark surfaces
 
-On dark surfaces the wordmark switches to `#F4F7FA`. Favicon: `src/app/icon.svg`. Social card: `public/og-image.png`.
+On dark surfaces the wordmark switches to `#ffffff` with a signal-red accent dot. Favicon: `src/app/icon.svg`. Social card: `public/og-image.png`. Typography is Inter Tight.

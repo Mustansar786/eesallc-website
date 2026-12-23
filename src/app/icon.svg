@@ -1,24 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 72" fill="none">
+  <rect x="0" y="0" width="72" height="72" rx="14.5" fill="#0B0B0C"/>
+  <rect x="46" y="0" width="72" height="72" rx="14.5" fill="#E3261B"/>
   <defs>
-    <linearGradient id="left" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2D62FF"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
-    </linearGradient>
-    <linearGradient id="right" x1="46" y1="0" x2="118" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00D4B8"/>
-      <stop offset="100%" stop-color="#0EA5E9"/>
-    </linearGradient>
-    <linearGradient id="overlap" x1="46" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1DA8F0"/>
-      <stop offset="100%" stop-color="#67E8F9"/>
-    </linearGradient>
     <clipPath id="leftClip">
       <rect x="0" y="0" width="72" height="72" rx="14.5"/>
     </clipPath>
   </defs>
-  <rect x="0" y="0" width="72" height="72" rx="14.5" fill="url(#left)"/>
-  <rect x="46" y="0" width="72" height="72" rx="14.5" fill="url(#right)"/>
   <g clip-path="url(#leftClip)">
-    <rect x="46" y="0" width="72" height="72" rx="14.5" fill="url(#overlap)" opacity="0.92"/>
+    <rect x="46" y="0" width="72" height="72" rx="14.5" fill="#161618"/>
   </g>
 </svg>

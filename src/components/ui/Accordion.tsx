@@ -10,7 +10,7 @@ export function Accordion({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+    <div className="divide-y divide-line overflow-hidden rounded-[22px] border border-line bg-white">
       {items.map((item, index) => {
         const expanded = open === index;
         return (

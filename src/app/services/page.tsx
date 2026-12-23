@@ -19,29 +19,22 @@ export default function ServicesPage() {
         title="A complete engineering catalogue, organised for real projects."
         description="Six practices covering software, AI, cloud, product design, enterprise systems, and dedicated teams. Every capability below is delivered as professional engineering work, not a slide-deck promise."
       />
-      <section className="band-pearl mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-5">
           {services.map((service) => {
             const palette = getPracticePalette(service.id);
             return (
-              <article
-                key={service.slug}
-                className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6"
-              >
-                <span
-                  className="absolute inset-x-0 top-0 h-1"
-                  style={{ background: `linear-gradient(90deg, ${palette.orb}, ${palette.to})` }}
-                />
+              <article key={service.slug} className="rounded-[22px] border border-line bg-white p-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div>
                     <p
-                      className="inline-flex rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em]"
+                      className="inline-flex rounded-full px-2.5 py-1 text-[13px] font-medium"
                       style={{ background: palette.chip, color: palette.ink }}
                     >
                       {service.letter} · {service.shortTitle}
                     </p>
                     <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink">{service.title}</h2>
-                    <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-secondary">
+                    <p className="mt-2 max-w-3xl text-[15px] leading-7 text-ink-secondary">
                       {service.summary}
                     </p>
                   </div>
@@ -52,7 +45,7 @@ export default function ServicesPage() {
                     View service
                   </Link>
                 </div>
-                <details className="mt-5 rounded-2xl bg-pearl p-4">
+                <details className="mt-5 rounded-[12px] bg-mist p-4">
                   <summary className="cursor-pointer text-sm font-semibold text-ink">
                     Capabilities
                   </summary>
@@ -61,7 +54,7 @@ export default function ServicesPage() {
                       <Link
                         key={item.slug}
                         href={`/services/${service.slug}/#${item.slug}`}
-                        className="rounded-xl bg-white px-3 py-2 text-sm text-ink-secondary hover:text-ink"
+                        className="rounded-[12px] bg-white px-3 py-2 text-sm text-ink-secondary hover:text-ink"
                       >
                         {item.title}
                       </Link>
