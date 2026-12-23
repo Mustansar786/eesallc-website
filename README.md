@@ -128,8 +128,8 @@ Phone and WhatsApp are already configured:
 
 The inline `EesaLogo` component recreates the official overlapping-square mark:
 
-- Obsidian `#0b0b0c`
-- Signal red `#e3261b`
-- Overlap `#161618` on light surfaces and `#f4f4f6` on dark surfaces
+- Obsidian `#0b0b0c` on light surfaces, `#ffffff` on dark surfaces
+- Translucent logo red `#E8423E` at 82% opacity, so the overlap lens shows the left square through
+- Wordmark tracking `0.16em`
 
-On dark surfaces the wordmark switches to `#ffffff` with a signal-red accent dot. Favicon: `src/app/icon.svg`. Social card: `public/og-image.png`. Typography is Inter Tight.
+On dark surfaces the wordmark switches to `#ffffff` with a `#E8423E` accent dot. Favicon: `src/app/icon.svg`. Social card: `public/og-image.png`. Typography is Inter Tight.

@@ -30,7 +30,7 @@ export function Hero() {
             <span className="block">
               Engineering the{" "}
               <span className="mx-1 inline-flex h-[0.72em] w-[0.72em] translate-y-[0.06em] items-center justify-center rounded-[0.22em] bg-obsidian align-middle">
-                <EesaMark className="h-[0.42em] w-auto" />
+                <EesaMark className="h-[0.42em] w-auto" variant="dark" />
               </span>{" "}
               Future of
             </span>

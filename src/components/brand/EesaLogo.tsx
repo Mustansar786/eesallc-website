@@ -1,6 +1,3 @@
-"use client";
-
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 type LogoVariant = "light" | "dark" | "icon";
@@ -21,11 +18,7 @@ function EesaMark({
   title?: string;
   variant?: LogoVariant;
 }) {
-  const uid = useId().replace(/:/g, "");
-  const leftClip = `eesa-left-${uid}`;
   const leftFill = variant === "dark" ? "#FFFFFF" : "#0B0B0C";
-  const rightFill = "#E3261B";
-  const overlapFill = variant === "dark" ? "#F4F4F6" : "#161618";
 
   return (
     <svg
@@ -36,16 +29,28 @@ function EesaMark({
       aria-label={title}
     >
       {title ? <title>{title}</title> : null}
-      <defs>
-        <clipPath id={leftClip}>
-          <rect x="0" y="0" width="72" height="72" rx="14.5" />
-        </clipPath>
-      </defs>
-      <rect x="0" y="0" width="72" height="72" rx="14.5" fill={leftFill} />
-      <rect x="46" y="0" width="72" height="72" rx="14.5" fill={rightFill} />
-      <g clipPath={`url(#${leftClip})`}>
-        <rect x="46" y="0" width="72" height="72" rx="14.5" fill={overlapFill} />
-      </g>
+      <rect x="0" y="0" width="72" height="72" rx="16" fill={leftFill} />
+      <rect
+        x="46"
+        y="0"
+        width="72"
+        height="72"
+        rx="16"
+        fill="#E8423E"
+        fillOpacity={0.82}
+        stroke="#E8423E"
+        strokeOpacity={0.35}
+        strokeWidth={1.2}
+      />
+      <rect
+        x="52"
+        y="5"
+        width="58"
+        height="16"
+        rx="8"
+        fill="#FFFFFF"
+        fillOpacity={0.14}
+      />
     </svg>
   );
 }
@@ -66,11 +71,11 @@ export function EesaLogo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <EesaMark className={cn("h-8", markClassName)} variant={variant} />
       <span
-        className="relative font-heading text-[1.35rem] font-bold leading-none tracking-[-0.04em]"
+        className="relative font-heading text-[1.35rem] font-bold leading-none tracking-[0.16em]"
         style={{ color: word }}
       >
         EESA
-        <span className="absolute -right-1.5 top-0 h-1.5 w-1.5 rounded-full bg-[#E3261B]" />
+        <span className="absolute -right-1 top-0 h-1.5 w-1.5 rounded-full bg-[#E8423E]" />
       </span>
       <span className="sr-only">{title}</span>
     </span>

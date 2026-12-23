@@ -20,13 +20,13 @@ export function Footer() {
         <svg viewBox="0 0 420 280" className="h-[22rem] w-[32rem]" aria-hidden="true">
           <defs>
             <radialGradient id="eesa-footer-glow" cx="62%" cy="48%" r="42%">
-              <stop offset="0%" stopColor="#e3261b" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#e3261b" stopOpacity="0" />
+              <stop offset="0%" stopColor="#E8423E" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#E8423E" stopOpacity="0" />
             </radialGradient>
           </defs>
           <circle cx="250" cy="130" r="120" fill="url(#eesa-footer-glow)" />
           <rect x="70" y="48" width="168" height="168" rx="38" fill="none" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="10" />
-          <rect x="168" y="48" width="168" height="168" rx="38" fill="none" stroke="#e3261b" strokeOpacity="0.18" strokeWidth="10" />
+          <rect x="168" y="48" width="168" height="168" rx="38" fill="none" stroke="#E8423E" strokeOpacity="0.18" strokeWidth="10" />
         </svg>
       </div>
 
