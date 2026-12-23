@@ -20,7 +20,7 @@ function EesaMark({
   return (
     <svg
       viewBox="0 0 118 72"
-      className={cn("h-8 w-auto shrink-0", className)}
+      className={cn("block h-8 w-auto shrink-0", className)}
       role="img"
       aria-hidden={title ? undefined : true}
       aria-label={title}
@@ -53,7 +53,7 @@ export function EesaLogo({
   const word = variant === "dark" ? "#FFFFFF" : "#0B0B0C";
 
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-2.5 leading-none", className)}>
       <EesaMark className={cn("h-8", markClassName)} />
       <span
         className="relative font-heading text-[1.35rem] font-bold leading-none tracking-[0.16em]"

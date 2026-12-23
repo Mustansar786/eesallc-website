@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EesaLogo } from "@/components/brand/EesaLogo";
 import { MegaMenuServices } from "@/components/nav/MegaMenuServices";
@@ -90,7 +90,7 @@ export function Header() {
             scrolled ? "shadow-[inset_0_1px_#ffffffe6,0_30px_60px_-24px_#14141e4d]" : "",
           )}
         >
-          <Link href="/" aria-label="EESA home" className="shrink-0">
+          <Link href="/" aria-label="EESA home" className="inline-flex h-10 shrink-0 items-center leading-none">
             <EesaLogo />
           </Link>
 
@@ -157,11 +157,13 @@ export function Header() {
             </Link>
             <button
               type="button"
-              className="rounded-full border border-line p-2 lg:hidden"
-              aria-label="Open navigation"
-              onClick={() => setMobileOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line leading-none lg:hidden"
+              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen((value) => !value)}
             >
-              <Menu className="h-5 w-5" />
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
