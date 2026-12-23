@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --navy: #032947;
+  --navy-950: #061524;
+  --navy-900: #0a1d2f;
+  --navy-800: #0e2438;
+  --teal: #3bb5a0;
+  --teal-deep: #268f7e;
+  --teal-bridge: #196571;
+  --mint: #e6f6f3;
+  --mint-border: #bce6de;
+  --ground: #f6f7f5;
+  --elevated: #ffffff;
+  --card: #eef1f3;
+  --line: #dfe4e9;
+  --ink: #0a1a2b;
+  --ink-secondary: #4b5a6a;
+  --ink-muted: #6e7d8c;
+  --offwhite: #f4f7fa;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-bridge: var(--teal-bridge);
+  --color-mint: var(--mint);
+  --color-mint-border: var(--mint-border);
+  --color-ground: var(--ground);
+  --color-elevated: var(--elevated);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-offwhite: var(--offwhite);
+  --font-sans: var(--font-inter-tight);
+  --font-heading: var(--font-inter-tight);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 6.5rem;
+}
+
+html,
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.font-heading {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+::selection {
+  background: #bce6de;
+  color: #032947;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(3, 41, 71, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.ambient-hero {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 18%, rgba(59, 181, 160, 0.16), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 18% 30%, rgba(3, 41, 71, 0.08), transparent 55%),
+    radial-gradient(ellipse 35% 30% at 82% 28%, rgba(25, 101, 113, 0.1), transparent 55%),
+    var(--ground);
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes signal-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.signal-line {
+  stroke-dasharray: 6 10;
+  animation: signal-flow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .pulse-dot,
+  .signal-line {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
