@@ -24,7 +24,7 @@ export default function ServicesPage() {
           {services.map((service) => {
             const palette = getPracticePalette(service.id);
             return (
-              <article key={service.slug} className="rounded-[22px] border border-line bg-white p-6">
+              <article key={service.slug} className="tr-card rounded-[22px] bg-white p-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div>
                     <p

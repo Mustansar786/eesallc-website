@@ -15,7 +15,7 @@ export function Footer() {
   const supportHref = mailtoHref(siteConfig.supportEmail);
 
   return (
-    <footer className="relative overflow-hidden bg-obsidian text-white">
+    <footer className="relative overflow-hidden bg-[#111113] text-white">
       <div className="pointer-events-none absolute -right-10 top-10 hidden lg:block">
         <svg viewBox="0 0 420 280" className="h-[22rem] w-[32rem]" aria-hidden="true">
           <defs>
@@ -32,7 +32,7 @@ export function Footer() {
 
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:pb-24 lg:pt-24">
         <div className="max-w-5xl">
-          <h2 className="font-heading text-[clamp(32px,5vw,56px)] font-semibold tracking-[-0.04em] text-white">
+          <h2 className="font-heading text-[clamp(32px,5vw,56px)] font-medium tracking-[-0.04em] text-white">
             Start building with EESA
             <span className="text-signal">.</span>
           </h2>
@@ -60,19 +60,19 @@ export function Footer() {
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[15px] font-medium text-white/80 hover:text-white"
+              className="text-[15px] font-medium text-[#ffffffb8] hover:text-white"
             >
               WhatsApp us
             </a>
             {infoHref ? (
-              <a href={infoHref} className="text-[15px] font-medium text-white/80 hover:text-white">
+              <a href={infoHref} className="text-[15px] font-medium text-[#ffffffb8] hover:text-white">
                 {siteConfig.email}
               </a>
             ) : null}
           </div>
         </div>
 
-        <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-10 border-t border-[#ffffff1f] pt-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <EesaLogo variant="dark" />
             <p className="mt-4 text-sm leading-6 text-white/60">
@@ -126,7 +126,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-[#ffffff1f] pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {siteConfig.copyrightYear} {siteConfig.legalName}. All rights reserved.</p>
           <p>Engineered for UAE, GCC, and international teams.</p>
         </div>
@@ -147,7 +147,7 @@ function FooterColumn({
       <p className="text-sm font-semibold">{title}</p>
       <div className="mt-3 space-y-2">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className="block text-sm text-white/70 hover:text-white">
+          <Link key={link.href} href={link.href} className="block text-sm text-[#ffffffb8] hover:text-white">
             {link.label}
           </Link>
         ))}

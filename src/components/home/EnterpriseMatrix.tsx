@@ -48,7 +48,7 @@ export function EnterpriseMatrix() {
   const current = modules.find((item) => item.id === active) ?? modules[0];
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <SectionHeading
         eyebrow="Enterprise solutions"
@@ -66,7 +66,7 @@ export function EnterpriseMatrix() {
                 "rounded-3xl border p-5 text-left transition",
                 active === item.id
                   ? "border-obsidian bg-mist"
-                  : "border-line bg-white hover:border-obsidian/20",
+                  : "border-[#e6e6ea] bg-white hover:border-obsidian/20",
               )}
             >
               <p className="font-semibold text-ink">{item.title}</p>

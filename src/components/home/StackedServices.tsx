@@ -54,8 +54,13 @@ export function StackedServices() {
     document.getElementById(`service-stack-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const activeIndex = Math.max(
+    0,
+    services.findIndex((service) => service.id === active),
+  );
+
   return (
-    <section ref={rootRef} className="bg-mist py-20">
+    <section ref={rootRef} className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Featured services"
@@ -120,15 +125,19 @@ export function StackedServices() {
             {services.map((service, index) => {
               const palette = getPracticePalette(service.id);
               const Icon = icons[service.id as keyof typeof icons];
+              const collapsed = index < activeIndex;
               return (
                 <article
                   key={service.id}
                   id={`service-stack-${service.id}`}
                   data-stack-card={service.id}
+                  data-collapsed={collapsed ? "true" : "false"}
                   className="ss-card sticky mb-8 overflow-hidden rounded-[26px] text-white shadow-[0_18px_40px_rgba(11,11,12,0.18)]"
                   style={{
                     top: `calc(92px + ${index} * 44px)`,
                     zIndex: index + 1,
+                    ["--i" as string]: String(index),
+                    ["--a" as string]: String(activeIndex),
                     background: `radial-gradient(circle at 92% 8%, ${palette.orb}55, transparent 32%), linear-gradient(145deg, ${palette.from}, ${palette.to})`,
                   }}
                 >
@@ -141,7 +150,7 @@ export function StackedServices() {
                       </span>
                     </div>
                   </div>
-                  <div className="grid gap-8 px-5 pb-8 sm:px-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+                  <div className="ss-body grid gap-8 px-5 pb-8 sm:px-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
                     <div>
                       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
                         {service.shortTitle}

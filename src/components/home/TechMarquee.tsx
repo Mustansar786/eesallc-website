@@ -3,7 +3,7 @@ import { marqueeTechnologies } from "@/data/technologies";
 export function TechMarquee() {
   const loop = [...marqueeTechnologies, ...marqueeTechnologies];
   return (
-    <section className="border-y border-line bg-white py-3">
+    <section className="border-y border-[#e4e4e8] bg-[#f3f4f6] py-3">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="text-center text-[12px] font-medium uppercase tracking-[0.16em] text-ink-muted">
           Core Technologies

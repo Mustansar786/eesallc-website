@@ -49,11 +49,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${interTight.variable} ${jetbrains.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-page text-ink">
+      <body className="flex min-h-full flex-col bg-[#f3f4f6] text-ink">
         <JsonLd />
         <Providers>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-[86px]">{children}</main>
           <Footer />
           <WhatsAppFloat />
         </Providers>

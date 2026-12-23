@@ -95,7 +95,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-[22px] border border-line bg-white p-6">
+      <div className="tr-card rounded-[22px] bg-white p-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
           Enquiry summary
         </p>
@@ -136,7 +136,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[22px] border border-line bg-white p-6" noValidate>
+    <form onSubmit={onSubmit} className="tr-card rounded-[22px] bg-white p-6" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Full Name"

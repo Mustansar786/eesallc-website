@@ -64,7 +64,7 @@ export default async function ServiceDetailPage({
                 <article
                   key={item.slug}
                   id={item.slug}
-                  className="scroll-mt-28 rounded-[22px] border border-line bg-white p-4"
+                  className="tr-card scroll-mt-28 rounded-[22px] bg-white p-4"
                 >
                   <h3 className="font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-ink-secondary">{item.description}</p>
@@ -74,7 +74,7 @@ export default async function ServiceDetailPage({
           </div>
           <div className="space-y-5">
             <ServiceDiagram slug={service.slug} />
-            <div className="rounded-[28px] border border-line bg-white p-5">
+            <div className="tr-card rounded-[28px] bg-white p-5">
               <h2 className="text-lg font-semibold text-ink">Architecture highlights</h2>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-secondary">
                 {service.highlights.map((item) => (
@@ -82,7 +82,7 @@ export default async function ServiceDetailPage({
                 ))}
               </ul>
             </div>
-            <div className="rounded-[28px] border border-line bg-white p-5">
+            <div className="tr-card rounded-[28px] bg-white p-5">
               <h2 className="text-lg font-semibold text-ink">Engagement models</h2>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-secondary">
                 {service.engagement.map((item) => (

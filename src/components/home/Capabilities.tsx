@@ -54,7 +54,7 @@ export function Capabilities() {
             <Link
               key={pillar.title}
               href={pillar.href}
-              className="rounded-[22px] border border-line bg-white p-6 transition hover:bg-mist"
+              className="tr-card rounded-[22px] bg-white p-6 transition hover:bg-[#fafafa]"
             >
               <span
                 className="inline-flex rounded-[12px] p-3"

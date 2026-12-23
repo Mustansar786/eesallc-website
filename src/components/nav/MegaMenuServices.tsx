@@ -59,9 +59,9 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
   const currentPalette = getPracticePalette(current.id);
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_24px_60px_rgba(11,11,12,0.1)]">
+    <div className="overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]">
       <div className="grid gap-0 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
-        <div className="border-b border-line bg-mist p-3 lg:border-b-0 lg:border-r">
+        <div className="border-b border-[#e6e6ea] bg-[#fafafa] p-3 lg:border-b-0 lg:border-r">
           {services.map((service) => {
             const Icon = icons[service.id as keyof typeof icons];
             const selected = service.id === active;
@@ -84,7 +84,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                   <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block whitespace-nowrap text-[14px] font-semibold text-ink">
+                  <span className={cn("block whitespace-nowrap text-[14px] font-semibold", selected ? "text-[#2f4fa8]" : "text-ink")}>
                     {service.shortTitle}
                   </span>
                   <span className="mt-0.5 block text-[12px] text-ink-muted">
@@ -111,7 +111,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
                   key={item.slug}
                   href={`/services/${current.slug}/#${item.slug}`}
                   onClick={onNavigate}
-                  className="flex gap-3 border-b border-[#f0f0f3] px-1 py-2.5 transition hover:bg-mist"
+                  className="flex gap-3 border-b border-[#e4e4e8] px-1 py-2.5 transition hover:bg-[#fafafa]"
                 >
                   <span
                     className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
@@ -131,7 +131,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-line bg-mist p-4 lg:border-l lg:border-t-0">
+        <div className="space-y-3 border-t border-[#e6e6ea] bg-[#fafafa] p-4 lg:border-l lg:border-t-0">
           <Link
             href="/services/ai-automation/"
             onClick={onNavigate}
@@ -191,7 +191,7 @@ export function MegaMenuServices({ onNavigate }: { onNavigate: () => void }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-start justify-between gap-3 border-t border-line bg-white px-5 py-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 border-t border-[#e6e6ea] bg-white px-5 py-3 sm:flex-row sm:items-center">
         <p className="text-sm text-ink-secondary">
           Not sure where your project fits? Describe your goal and we&apos;ll map the architecture.
         </p>

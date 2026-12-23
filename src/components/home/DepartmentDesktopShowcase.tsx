@@ -196,7 +196,7 @@ export function DepartmentDesktopShowcase() {
   };
 
   return (
-    <section id="team" className="bg-white py-20">
+    <section id="team" className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="How the work gets done"
@@ -247,7 +247,7 @@ export function DepartmentDesktopShowcase() {
           </div>
         </div>
 
-        <div id="team-showcase" className="mt-5 rounded-[22px] border border-[#e4e4e8] bg-white p-4 shadow-[0_12px_40px_-20px_rgba(11,11,12,.14)] sm:p-5">
+        <div id="team-showcase" className="tr-card mt-5 rounded-[22px] bg-white p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <span
@@ -335,7 +335,7 @@ export function DepartmentDesktopShowcase() {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between rounded-[14px] border border-[#e4e4e8] bg-white px-4 py-3">
+          <div className="mt-3 flex items-center justify-between rounded-[14px] border border-[#e6e6ea] bg-white px-4 py-3">
             <div className="flex items-center gap-3">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-mist text-[12px] font-semibold text-ink">
                 {current.role}
@@ -367,11 +367,11 @@ function Scene({ id }: { id: TabId }) {
 }
 
 function SoftwareScene() {
-  const [visible, setVisible] = useState(codeLines.length);
+  const [activeLine, setActiveLine] = useState(3);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      setVisible((value) => (value >= codeLines.length ? 3 : value + 1));
+      setActiveLine((value) => (value + 1) % codeLines.length);
     }, 700);
     return () => window.clearInterval(id);
   }, []);
@@ -396,10 +396,13 @@ function SoftwareScene() {
           <p>tests/</p>
         </aside>
         <div className="px-3 py-3 font-mono text-[12px] leading-6">
-          {codeLines.slice(0, visible).map((line) => (
-            <p key={line.n} className="flex gap-3">
+          {codeLines.map((line, index) => (
+            <p
+              key={line.n}
+              className={cn("flex gap-3 rounded-[4px] px-1", index === activeLine ? "bg-white/8" : "")}
+            >
               <span className="w-4 text-white/30">{line.n}</span>
-              <span className={line.text.includes("import") || line.text.includes("export") ? "text-[#c4b5fd]" : "text-[#d6d7dc]"}>
+              <span className={line.text.includes("import") || line.text.includes("export") ? "text-[#c4b5fd]" : line.text.includes("const") ? "text-[#93c5fd]" : "text-[#d6d7dc]"}>
                 {line.text || " "}
               </span>
             </p>
@@ -531,13 +534,15 @@ function ErpScene() {
           <div className="h-2 w-2/3 rounded-full bg-mist" />
         </div>
         <div className="mt-8 flex items-end justify-between">
-          <svg viewBox="0 0 160 36" className="h-9 w-36">
+          <svg viewBox="0 0 220 48" className="h-11 w-44">
             <path
               className="sig-stroke"
-              d="M4 24 C 28 8, 42 30, 64 18 S 104 8, 128 22 S 148 28, 156 16"
+              d="M8 34 C 14 18, 22 10, 20 26 C 18 36, 28 20, 34 16 C 42 12, 38 30, 46 32 C 56 34, 58 14, 68 18 C 78 22, 74 34, 84 30 C 96 26, 98 12, 110 16 C 122 20, 118 32, 130 28 C 144 24, 150 14, 164 20 C 176 25, 184 18, 198 22 C 206 24, 210 18, 214 16"
               fill="none"
-              stroke="#2f4fa8"
+              stroke="#1d3169"
               strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
           <span className="text-[12px] font-medium text-[#22744a]">Signed</span>

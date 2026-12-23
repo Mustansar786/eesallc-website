@@ -26,9 +26,9 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
   const current = solutions.find((solution) => solution.slug === active) ?? solutions[0];
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_24px_60px_rgba(11,11,12,0.1)]">
+    <div className="overflow-hidden rounded-[22px] border border-[#fffffff2] bg-white shadow-[0_30px_60px_-24px_#14141e4d]">
       <div className="grid gap-0 lg:grid-cols-[260px_minmax(0,1fr)_280px]">
-        <div className="border-b border-line bg-mist p-3 lg:border-b-0 lg:border-r">
+        <div className="border-b border-[#e6e6ea] bg-[#fafafa] p-3 lg:border-b-0 lg:border-r">
           {solutions.map((solution, index) => {
             const selected = solution.slug === active;
             const Icon = solutionIcons[index % solutionIcons.length];
@@ -50,7 +50,7 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
                 >
                   <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                 </span>
-                <span className="text-[14px] font-semibold text-ink">{solution.title}</span>
+                <span className={cn("text-[14px] font-semibold", selected ? "text-[#2f4fa8]" : "text-ink")}>{solution.title}</span>
               </button>
             );
           })}
@@ -68,7 +68,7 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
                   key={outcome}
                   href={`/solutions/#${current.slug}`}
                   onClick={onNavigate}
-                  className="flex gap-3 border-b border-[#f0f0f3] px-1 py-2.5 transition hover:bg-mist"
+                  className="flex gap-3 border-b border-[#e4e4e8] px-1 py-2.5 transition hover:bg-[#fafafa]"
                 >
                   <span
                     className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
@@ -87,7 +87,7 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
             })}
           </div>
         </div>
-        <div className="space-y-3 border-t border-line bg-mist p-4 lg:border-l lg:border-t-0">
+        <div className="space-y-3 border-t border-[#e6e6ea] bg-[#fafafa] p-4 lg:border-l lg:border-t-0">
           <Link
             href="/industries/"
             onClick={onNavigate}
@@ -152,7 +152,7 @@ export function MegaMenuSolutions({ onNavigate }: { onNavigate: () => void }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-start justify-between gap-3 border-t border-line bg-white px-5 py-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 border-t border-[#e6e6ea] bg-white px-5 py-3 sm:flex-row sm:items-center">
         <p className="text-sm text-ink-secondary">
           Not sure which outcome to start with? Describe the goal and we&apos;ll map the architecture.
         </p>

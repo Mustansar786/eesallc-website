@@ -56,7 +56,7 @@ export const practicePalettes: Record<string, PracticePalette> = {
   },
   dedicated: {
     id: "dedicated",
-    from: "#191416",
+    from: "#1a1416",
     to: "#2b2124",
     orb: "#e3261b",
     chip: "#fbefd4",

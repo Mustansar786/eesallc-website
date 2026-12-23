@@ -25,7 +25,7 @@ export default function SolutionsPage() {
             <article
               key={solution.slug}
               id={solution.slug}
-              className="scroll-mt-28 rounded-[22px] border border-line bg-white p-6"
+              className="tr-card scroll-mt-28 rounded-[22px] bg-white p-6"
             >
               <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink">{solution.title}</h2>
               <p className="mt-3 max-w-3xl text-[15px] leading-7 text-ink-secondary">

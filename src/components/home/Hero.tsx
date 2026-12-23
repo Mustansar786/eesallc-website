@@ -13,20 +13,20 @@ const highlights = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative overflow-hidden bg-[#f3f4f6]">
       <div className="dot-grid hero-grid-mask absolute inset-0" />
-      <div className="relative mx-auto max-w-[1280px] px-4 pb-3 pt-3 sm:px-6 lg:pb-2 lg:pt-2">
+      <div className="relative mx-auto max-w-[1280px] px-4 pb-3 pt-1 sm:px-6 lg:pb-2 lg:pt-0">
         <motion.div
           className="mx-auto max-w-4xl text-center"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <p className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[12.5px] font-medium text-ink-secondary">
+          <p className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#e4e4e8] bg-white/80 px-3 py-1 text-[13.5px] font-medium text-[#0b0b0c]">
             <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
             <span className="whitespace-nowrap">UAE · GCC · International Technology Partner</span>
           </p>
-          <h1 className="hero-title mt-2 font-heading font-medium leading-none tracking-[-0.045em] text-ink">
+          <h1 className="hero-title mt-2 font-heading font-medium leading-none tracking-[-0.05em] text-[#0b0b0c]">
             <span className="block">
               Engineering the{" "}
               <span className="mx-1 inline-flex h-[0.72em] w-[0.72em] translate-y-[0.06em] items-center justify-center rounded-[0.22em] bg-obsidian align-middle">
@@ -45,7 +45,7 @@ export function Hero() {
           <p className="mx-auto mt-2 max-w-[660px] text-[15.5px] leading-[1.35] text-[#55575c]">
             We build intelligent software, AI-powered solutions and scalable digital products that help businesses innovate, automate and grow.
           </p>
-          <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13.5px] text-[#55575c]">
+          <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[14.5px] text-[#55575c]">
             {highlights.map((item) => (
               <li key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <Check className="h-3.5 w-3.5 text-ink" />
@@ -56,14 +56,14 @@ export function Hero() {
           <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
             <a
               href="/contact/"
-              className="btn-primary inline-flex h-[44px] items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold text-white"
+              className="btn-primary inline-flex h-[54px] items-center gap-2 rounded-full px-5 text-[15px] font-medium text-white"
             >
               Let&apos;s Talk
-              <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
+              <span className="pulse-dot signal-dot h-2.5 w-2.5 rounded-full" />
             </a>
             <a
               href="/solutions/"
-              className="btn-secondary inline-flex h-[44px] items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold"
+              className="hb-ghost inline-flex h-[54px] items-center gap-2 rounded-full px-4 text-[15px] font-medium"
             >
               <span className="flex items-center -space-x-1">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#2f4fa8]" />

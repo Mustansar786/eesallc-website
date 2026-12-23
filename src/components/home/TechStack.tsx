@@ -34,7 +34,7 @@ export function TechStack() {
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {visible.map((item) => (
-          <div key={item.name} className="rounded-2xl border border-line bg-white px-4 py-3">
+          <div key={item.name} className="tr-card rounded-2xl bg-white px-4 py-3">
             <p className="font-medium text-ink">{item.name}</p>
             <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               {item.category}

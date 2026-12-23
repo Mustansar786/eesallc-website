@@ -25,21 +25,21 @@ export default function ContactPage() {
         <aside className="space-y-4">
           <a
             href={infoHref ?? "mailto:info@eesallc.com"}
-            className="block rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
+            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
           >
             <p className="text-[13px] font-medium text-ink-muted">General inquiries</p>
             <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.email}</p>
           </a>
           <a
             href={supportHref ?? "mailto:support@eesallc.com"}
-            className="block rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
+            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
           >
             <p className="text-[13px] font-medium text-ink-muted">Technical support</p>
             <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.supportEmail}</p>
           </a>
           <a
             href={siteConfig.phoneTel}
-            className="block rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
+            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
           >
             <p className="text-[13px] font-medium text-ink-muted">Phone</p>
             <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.phoneDisplay}</p>
@@ -48,12 +48,12 @@ export default function ContactPage() {
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
+            className="tr-card block rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
           >
             <p className="text-[13px] font-medium text-ink-muted">WhatsApp</p>
             <p className="mt-2 text-lg font-semibold text-ink">{siteConfig.phoneDisplay}</p>
           </a>
-          <div className="rounded-[22px] border border-line bg-mist p-5">
+          <div className="tr-card rounded-[22px] bg-white p-5">
             <h2 className="text-lg font-semibold text-ink">What happens next</h2>
             <ol className="mt-3 space-y-2 text-sm leading-6 text-ink-secondary">
               <li>01 · We review the outcome and constraints.</li>

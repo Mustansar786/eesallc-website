@@ -28,7 +28,7 @@ export default function IndustriesPage() {
               <article
                 key={industry.slug}
                 id={industry.slug}
-                className="scroll-mt-28 rounded-[22px] border border-line bg-white p-6"
+                className="tr-card scroll-mt-28 rounded-[22px] bg-white p-6"
               >
                 <span
                   className="inline-flex h-10 w-10 items-center justify-center rounded-[11px]"

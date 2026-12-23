@@ -44,7 +44,7 @@ export function AiSpotlight() {
   const current = tabs.find((tab) => tab.id === active) ?? tabs[0];
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="AI & intelligent automation"
@@ -66,14 +66,14 @@ export function AiSpotlight() {
             </button>
           ))}
         </div>
-        <div className="mt-6 grid gap-6 rounded-[22px] border border-line bg-mist p-6 lg:grid-cols-[1fr_1.1fr]">
+        <div className="tr-card mt-6 grid gap-6 rounded-[22px] bg-white p-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{current.label}</h3>
             <p className="mt-3 text-[15px] leading-7 text-ink-secondary">{current.copy}</p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
             {current.steps.map((step, index) => (
-              <li key={step} className="rounded-[22px] border border-line bg-white p-4">
+              <li key={step} className="rounded-[22px] border border-[#e6e6ea] bg-[#fafafa] p-4">
                 <span
                   className="inline-flex rounded-full px-2 py-0.5 font-mono text-xs tabular-nums"
                   style={{ background: current.chip, color: current.ink }}

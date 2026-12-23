@@ -32,7 +32,7 @@ export function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "font-heading text-[clamp(28px,4vw,40px)] font-semibold tracking-[-0.035em]",
+          "font-heading text-[clamp(30px,3.6vw,54px)] font-medium leading-[1.05] tracking-[-0.035em]",
           invert ? "text-white" : "text-ink",
         )}
       >
@@ -41,7 +41,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "mt-4 text-[18px] leading-[1.6]",
+            "mt-4 text-[17px] leading-[1.5]",
             invert ? "text-white/70" : "text-ink-secondary",
           )}
         >

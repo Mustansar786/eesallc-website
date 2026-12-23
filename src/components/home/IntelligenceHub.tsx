@@ -69,7 +69,7 @@ export function IntelligenceHub() {
   return (
     <div className="relative mx-auto mt-3 max-w-[1120px]">
       <div className="mb-2 flex justify-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary shadow-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#e4e4e8] bg-white/80 px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary">
           <span className="flex items-center -space-x-1.5">
             <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-obsidian text-white">
               <Cpu className="h-3 w-3" strokeWidth={1.75} />
@@ -95,7 +95,7 @@ export function IntelligenceHub() {
           <path d="M320 16 H512" className="hb-flow" stroke="#e3261b" strokeWidth="1.5" fill="none" />
         </svg>
 
-        <div className="relative z-10 h-[120px] w-full rounded-[14px] border border-[#e4e4e8] bg-white/90 p-3 backdrop-blur lg:w-[270px]">
+        <div className="hb-card relative z-10 h-[120px] w-full rounded-[16px] bg-white p-3 lg:w-[270px]">
           <div className="flex items-center justify-between gap-2">
             <div className="flex gap-1">
               {tabs.map((item) => (
@@ -131,9 +131,9 @@ export function IntelligenceHub() {
           <span className="absolute -right-[58px] top-1 hidden font-mono text-[9px] tracking-[0.12em] text-ink-muted xl:block">
             SHIPPED
           </span>
-          <span className="pulse-ring absolute inset-0 rounded-full border border-signal/25" />
-          <span className="absolute inset-[6px] rounded-full border border-line" />
-          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border border-line bg-white">
+          <span className="pulse-ring absolute inset-0 rounded-full border border-[#e4e4e8]" />
+          <span className="absolute inset-[6px] rounded-full border border-[#e4e4e8]" />
+          <div className="relative flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full border border-[#e4e4e8] bg-[#f3f4f6]">
             <EesaMark className="h-6" />
             <p className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-ink">EESA ENGINE</p>
             <p className="mt-0.5 text-[10px] text-ink-muted">engineers + AI</p>
@@ -145,7 +145,7 @@ export function IntelligenceHub() {
             {loop.map((card, index) => (
               <article
                 key={`${card.title}-${index}`}
-                className="flex h-[104px] w-[168px] shrink-0 flex-col rounded-[12px] border border-line bg-white p-2.5 shadow-sm"
+                className="hb-card flex h-[104px] w-[168px] shrink-0 flex-col rounded-[14px] bg-white p-2.5"
               >
                 <div className="flex items-center justify-between">
                   <span
@@ -167,7 +167,7 @@ export function IntelligenceHub() {
         </div>
       </div>
 
-      <div className="mx-auto mt-1.5 max-w-[380px] rounded-[12px] border border-[#e4e4e8] bg-white/95 px-3 py-1.5 shadow-sm">
+      <div className="hb-card mx-auto mt-1.5 max-w-[380px] rounded-[16px] bg-white px-3 py-1.5">
         <div className="flex items-center justify-between">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-ink">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />

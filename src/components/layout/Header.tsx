@@ -75,23 +75,26 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="hdr">
+      {mega ? (
+        <div className="pointer-events-none fixed inset-0 z-40 bg-[rgba(11,11,12,0.06)]" aria-hidden="true" />
+      ) : null}
       <div
         ref={wrapRef}
-        className="relative mx-auto max-w-[1280px] px-3 pt-3"
+        className="relative z-50 pointer-events-auto"
         onMouseLeave={scheduleClose}
       >
         <div
           className={cn(
-            "flex h-[56px] items-center rounded-full border border-[#e4e4e8] bg-white/92 px-3.5 backdrop-blur-md transition-all duration-[280ms]",
-            scrolled ? "shadow-[0_10px_30px_rgba(11,11,12,0.06)]" : "",
+            "hdr-in flex w-full items-center backdrop-blur-[24px] backdrop-saturate-[1.6] transition-all duration-[280ms]",
+            scrolled ? "shadow-[inset_0_1px_#ffffffe6,0_30px_60px_-24px_#14141e4d]" : "",
           )}
         >
           <Link href="/" aria-label="EESA home" className="shrink-0">
             <EesaLogo />
           </Link>
 
-          <nav className="ml-3 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="ml-5 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
             {primaryNav
               .filter((item) => item.href !== "/")
               .map((item) => {
@@ -106,10 +109,10 @@ export function Header() {
                       <button
                         type="button"
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[14.5px] font-medium text-ink-secondary transition hover:text-ink",
+                          "inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[14px] font-medium text-[#0b0b0c] transition hover:text-ink",
                           expanded
                             ? "border-[#0b0b0c] bg-white text-ink"
-                            : "border-transparent hover:bg-mist",
+                            : "border-transparent hover:bg-white/70",
                         )}
                         aria-expanded={expanded}
                         aria-controls={panelId}
@@ -130,10 +133,10 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "rounded-full border px-3 py-1.5 text-[14.5px] font-medium transition hover:text-ink",
+                      "rounded-full border px-3 py-1.5 text-[14px] font-medium transition hover:text-ink",
                       active
                         ? "border-[#0b0b0c] bg-white text-ink"
-                        : "border-transparent text-ink-secondary hover:bg-mist",
+                        : "border-transparent text-[#0b0b0c] hover:bg-white/70",
                     )}
                   >
                     {item.label}
@@ -147,10 +150,10 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact/"
-              className="btn-primary hidden h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white sm:inline-flex"
+              className="btn-primary hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-white sm:inline-flex"
             >
               Let&apos;s Talk
-              <span className="pulse-dot signal-dot h-1.5 w-1.5 rounded-full" />
+              <span className="pulse-dot signal-dot h-2.5 w-2.5 rounded-full" />
             </Link>
             <button
               type="button"
@@ -167,14 +170,14 @@ export function Header() {
           {mega ? (
             <motion.div
               id={mega === "services" ? servicesId : solutionsId}
-              className="absolute left-3 right-3 top-[calc(100%-0.25rem)] hidden lg:block"
+              className="absolute left-0 right-0 top-[calc(100%-0.25rem)] hidden lg:block"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
               onMouseEnter={clearTimers}
             >
-              <div className="mx-auto max-w-[1280px] pt-3">
+              <div className="pt-3">
                 {mega === "services" ? (
                   <MegaMenuServices onNavigate={() => setMega(null)} />
                 ) : (

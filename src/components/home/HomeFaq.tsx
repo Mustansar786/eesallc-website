@@ -4,7 +4,7 @@ import { homeFaqs } from "@/data/faqs";
 
 export function HomeFaq() {
   return (
-    <section className="bg-white py-20">
+    <section className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading

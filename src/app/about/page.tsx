@@ -38,7 +38,7 @@ export default function AboutPage() {
       />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[22px] border border-line bg-white p-6">
+          <article className="tr-card rounded-[22px] bg-white p-6">
             <h2 className="text-2xl font-semibold text-ink">What we stand for</h2>
             <p className="mt-3 text-[15px] leading-7 text-ink-secondary">
               EESA exists to turn operational intent into working systems: products, platforms,
@@ -47,7 +47,7 @@ export default function AboutPage() {
               technology as an isolated exercise.
             </p>
           </article>
-          <article className="rounded-[22px] border border-line bg-white p-6">
+          <article className="tr-card rounded-[22px] bg-white p-6">
             <h2 className="text-2xl font-semibold text-ink">How we work</h2>
             <p className="mt-3 text-[15px] leading-7 text-ink-secondary">
               Engagements typically move through discovery, architecture, design, engineering, and
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <p className="mt-6 text-sm text-ink-muted">{siteConfig.legalName}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {principles.map((item) => (
-            <article key={item.title} className="rounded-[22px] border border-line bg-mist p-5">
+            <article key={item.title} className="tr-card rounded-[22px] bg-white p-5">
               <h3 className="font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-secondary">{item.copy}</p>
             </article>

@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function IndustriesGrid() {
   return (
-    <section id="industries" className="bg-mist py-20">
+    <section id="industries" className="bg-[#f3f4f6] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Industries we serve"
@@ -22,7 +22,7 @@ export function IndustriesGrid() {
               <Link
                 key={industry.slug}
                 href={`/industries/#${industry.slug}`}
-                className="rounded-[22px] border border-line bg-white p-5 transition hover:bg-mist"
+                className="tr-card rounded-[22px] bg-white p-5 transition hover:bg-[#fafafa]"
               >
                 <span
                   className="inline-flex h-10 w-10 items-center justify-center rounded-[11px]"
