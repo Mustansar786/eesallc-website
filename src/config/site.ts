@@ -3,11 +3,11 @@
  *
  * NEXT_PUBLIC_LEADS_ENDPOINT
  * --------------------------
- * Public website-leads endpoint used by the contact form.
+ * Public eesa-leads endpoint used by the contact form.
  * Override only when pointing the static site at another public form URL.
  *
  * Example:
- *   NEXT_PUBLIC_LEADS_ENDPOINT=https://backend-api.ledgerone365.com/api/v1/public/website-leads
+ *   NEXT_PUBLIC_LEADS_ENDPOINT=https://backend-api.ledgerone365.com/api/v1/public/eesa-leads
  */
 
 export const COMPANY_EMAIL = "info@eesallc.com";
@@ -15,7 +15,7 @@ export const SUPPORT_EMAIL = "support@eesallc.com";
 
 export const LEADS_ENDPOINT =
   process.env.NEXT_PUBLIC_LEADS_ENDPOINT ||
-  "https://backend-api.ledgerone365.com/api/v1/public/website-leads";
+  "https://backend-api.ledgerone365.com/api/v1/public/eesa-leads";
 
 export const CONTACT_ENDPOINT = LEADS_ENDPOINT;
 
